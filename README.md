@@ -1,1 +1,2 @@
-# DBMS_logic_bugs
+# Automated Detection of DBMS Logic Bugs through Semantic Window Function
+ 
