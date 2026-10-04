@@ -1,4 +1,4 @@
-# Window Function Metamorphic Testing for DBMS Logic Bugs
+# Automated Detection of DBMS Logic Bugs through Semantic Window Functions
 
 > **Project status:** Research proposal / implementation in progress
 > **Framework:** SQLancer (planned)
