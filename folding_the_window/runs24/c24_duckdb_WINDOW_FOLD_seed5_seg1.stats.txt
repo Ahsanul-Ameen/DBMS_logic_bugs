@@ -1,0 +1,18 @@
+
+==== window oracle summary (86399 s) ====
+       2  duckdb FOLD | MISMATCH | Q is not deterministic
+ 3812035  duckdb FOLD | attempted
+  422101  duckdb FOLD | checked GROUP BY helper
+  260874  duckdb FOLD | checked aggregate helper
+ 1334084  duckdb FOLD | checked row-key helper
+ 2017059  duckdb FOLD | compared
+     841  duckdb FOLD | float sum compared for NULL-ness only (no error bound)
+  115880  duckdb FOLD | float sum compared within its error bound
+   82769  duckdb FOLD | helper rows 0
+  467737  duckdb FOLD | helper rows 1
+  696485  duckdb FOLD | helper rows 10+
+  770135  duckdb FOLD | helper rows 2-9
+ 1089766  duckdb FOLD | ignored (error in setup query)
+      66  duckdb FOLD | ignored (expected error on one side)
+    1496  duckdb FOLD | ignored (too many rows)
+   34030  duckdb FOLD | FIRST SEEN | Q is not deterministic

@@ -1,0 +1,481 @@
+java.lang.AssertionError: CREATE TABLE IF NOT EXISTS t1 (c0 BLOB CHECK ( c0)  CHECK ( (((((((('k(GF}
+')AND(CASE c0  WHEN c0 THEN '1768001311' WHEN c0 THEN c0 WHEN c0 THEN 0.9875347244623418 END)))AND(c0 COLLATE NOCASE)))AND(load_extension(c0, c0))))OR(((((c0)AND(c0)))AND(c0))))));
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 14 more
+--java.lang.AssertionError: CREATE TABLE IF NOT EXISTS t1 (c0 BLOB CHECK ( c0)  CHECK ( (((((((('k(GF}
+--')AND(CASE c0  WHEN c0 THEN '1768001311' WHEN c0 THEN c0 WHEN c0 THEN 0.9875347244623418 END)))AND(c0 COLLATE NOCASE)))AND(load_extension(c0, c0))))OR(((((c0)AND(c0)))AND(c0))))));
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+--	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+--	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+--	at org.sqlite.core.DB.throwex(DB.java:1153)
+--	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+--	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+--	at org.sqlite.core.DB.prepare(DB.java:265)
+--	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+--	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+--	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 14 more
+--
+-- Time: 2026/10/05 23:28:46
+-- Database: database0
+-- Database version: 3.54.0
+-- seed value: 3001
+PRAGMA cache_size = 50000;
+PRAGMA temp_store=MEMORY;
+PRAGMA synchronous=off;
+PRAGMA encoding = 'UTF-16le';
+CREATE VIRTUAL TABLE vt0 USING fts5(c0 UNINDEXED);
+
+java.lang.AssertionError: CREATE TABLE t0 (c0 INTEGER , c1 INT , c2 BLOB CHECK ( load_extension(json_patch(NULL, c1), ''))  CHECK ( 0.8844411696480762));
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 14 more
+--java.lang.AssertionError: CREATE TABLE t0 (c0 INTEGER , c1 INT , c2 BLOB CHECK ( load_extension(json_patch(NULL, c1), ''))  CHECK ( 0.8844411696480762));
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+--	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+--	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+--	at org.sqlite.core.DB.throwex(DB.java:1153)
+--	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+--	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+--	at org.sqlite.core.DB.prepare(DB.java:265)
+--	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+--	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+--	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 14 more
+--
+-- Time: 2026/10/05 23:37:30
+-- Database: database1
+-- Database version: 3.54.0
+-- seed value: 3002
+PRAGMA cache_size = 50000;
+PRAGMA temp_store=MEMORY;
+PRAGMA synchronous=off;
+PRAGMA encoding = 'UTF-16';
+
+java.lang.AssertionError: CREATE TABLE t1 (c0 REAL  CHECK ( ((((c0) ISNULL))>>(load_extension(c0)))));
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 14 more
+--java.lang.AssertionError: CREATE TABLE t1 (c0 REAL  CHECK ( ((((c0) ISNULL))>>(load_extension(c0)))));
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+--	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+--	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+--	at org.sqlite.core.DB.throwex(DB.java:1153)
+--	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+--	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+--	at org.sqlite.core.DB.prepare(DB.java:265)
+--	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+--	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+--	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 14 more
+--
+-- Time: 2026/10/05 23:38:03
+-- Database: database2
+-- Database version: 3.54.0
+-- seed value: 3003
+PRAGMA cache_size = 50000;
+PRAGMA temp_store=MEMORY;
+PRAGMA synchronous=off;
+CREATE TEMPORARY TABLE t0 (c0 TEXT );
+
+java.lang.AssertionError: CREATE TABLE t0 (c0 INT UNIQUE CHECK ( load_extension(c2, ((c0) BETWEEN (c2) AND (c1)))) NOT NULL , c1 INTEGER , c2 TEXT );
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 14 more
+--java.lang.AssertionError: CREATE TABLE t0 (c0 INT UNIQUE CHECK ( load_extension(c2, ((c0) BETWEEN (c2) AND (c1)))) NOT NULL , c1 INTEGER , c2 TEXT );
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+--	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+--	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+--	at org.sqlite.core.DB.throwex(DB.java:1153)
+--	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+--	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+--	at org.sqlite.core.DB.prepare(DB.java:265)
+--	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+--	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+--	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 14 more
+--
+-- Time: 2026/10/05 23:38:17
+-- Database: database3
+-- Database version: 3.54.0
+-- seed value: 3004
+PRAGMA cache_size = 50000;
+PRAGMA temp_store=MEMORY;
+PRAGMA synchronous=off;
+PRAGMA case_sensitive_like=ON;
+
+java.lang.AssertionError: CREATE TABLE t0 (c0 INT , c1 INTEGER , c2 INTEGER  CHECK ( ((c1) NOT BETWEEN (load_extension(c2)) AND (CAST(c2 AS NUMERIC)))));
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 14 more
+--java.lang.AssertionError: CREATE TABLE t0 (c0 INT , c1 INTEGER , c2 INTEGER  CHECK ( ((c1) NOT BETWEEN (load_extension(c2)) AND (CAST(c2 AS NUMERIC)))));
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+--	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+--	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+--	at org.sqlite.core.DB.throwex(DB.java:1153)
+--	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+--	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+--	at org.sqlite.core.DB.prepare(DB.java:265)
+--	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+--	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+--	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 14 more
+--
+-- Time: 2026/10/05 23:53:31
+-- Database: database4
+-- Database version: 3.54.0
+-- seed value: 3005
+PRAGMA cache_size = 50000;
+PRAGMA temp_store=MEMORY;
+PRAGMA synchronous=off;
+
+java.lang.AssertionError: CREATE TABLE IF NOT EXISTS t1 (c0 INT , c1 TEXT , c2 BLOB  CHECK ( load_extension('-142921843')));
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 14 more
+--java.lang.AssertionError: CREATE TABLE IF NOT EXISTS t1 (c0 INT , c1 TEXT , c2 BLOB  CHECK ( load_extension('-142921843')));
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+--	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+--	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+--	at org.sqlite.core.DB.throwex(DB.java:1153)
+--	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+--	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+--	at org.sqlite.core.DB.prepare(DB.java:265)
+--	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+--	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+--	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 14 more
+--
+-- Time: 2026/10/06 00:02:40
+-- Database: database5
+-- Database version: 3.54.0
+-- seed value: 3006
+PRAGMA cache_size = 50000;
+PRAGMA temp_store=MEMORY;
+PRAGMA synchronous=off;
+PRAGMA encoding = 'UTF-16le';
+CREATE TEMPORARY TABLE t0 (c0 TEXT , c1 INTEGER , c2 INTEGER );
+
+java.lang.AssertionError: CREATE TABLE t1 (c0 INT , c1 REAL NOT NULL CHECK ( load_extension(((c0) BETWEEN (c1) AND (c0)))) , c2 TEXT UNIQUE NOT NULL PRIMARY KEY DESC ) WITHOUT ROWID;
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 14 more
+--java.lang.AssertionError: CREATE TABLE t1 (c0 INT , c1 REAL NOT NULL CHECK ( load_extension(((c0) BETWEEN (c1) AND (c0)))) , c2 TEXT UNIQUE NOT NULL PRIMARY KEY DESC ) WITHOUT ROWID;
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+--	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+--	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+--	at org.sqlite.core.DB.throwex(DB.java:1153)
+--	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+--	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+--	at org.sqlite.core.DB.prepare(DB.java:265)
+--	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+--	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+--	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 14 more
+--
+-- Time: 2026/10/06 00:07:39
+-- Database: database6
+-- Database version: 3.54.0
+-- seed value: 3007
+PRAGMA cache_size = 50000;
+PRAGMA temp_store=MEMORY;
+PRAGMA synchronous=off;
+PRAGMA case_sensitive_like=ON;
+CREATE VIRTUAL TABLE rt0 USING rtree(c0, c1, c2);
+
+exit code 255, 3601 s

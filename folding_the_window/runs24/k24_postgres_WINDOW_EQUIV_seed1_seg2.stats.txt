@@ -1,0 +1,33 @@
+
+==== window oracle summary (1335 s) ====
+   32300  postgres EQUIV | attempted
+    1067  postgres EQUIV | checked: 3-row SUM = 2 preceding rows + current row
+    1026  postgres EQUIV | checked: AVG = SUM / COUNT
+    1028  postgres EQUIV | checked: COUNT(*) = SUM(1)
+    1074  postgres EQUIV | checked: CUME_DIST = running COUNT / n
+    1021  postgres EQUIV | checked: FILTER = CASE inside the aggregate
+    1030  postgres EQUIV | checked: FIRST_VALUE = LAST_VALUE in reverse order
+     988  postgres EQUIV | checked: LAG = MAX over the previous row
+    1064  postgres EQUIV | checked: LEAD(v, 2) = MIN over the row 2 ahead
+    1073  postgres EQUIV | checked: MAX = -MIN(-v)
+    1054  postgres EQUIV | checked: NTH_VALUE(v, 1) = FIRST_VALUE
+    1053  postgres EQUIV | checked: PARTITION BY a = PARTITION BY a, a
+    1002  postgres EQUIV | checked: PARTITION BY a = PARTITION BY a, a beside PARTITION BY a, b
+    1001  postgres EQUIV | checked: PERCENT_RANK = (RANK - 1) / (n - 1)
+    1023  postgres EQUIV | checked: RANK = running COUNT - peers + 1
+    1040  postgres EQUIV | checked: ROW_NUMBER = running COUNT
+    1028  postgres EQUIV | checked: ROW_NUMBER forward + backward = n + 1
+    1050  postgres EQUIV | checked: default frame = GROUPS up to the current group
+    1050  postgres EQUIV | checked: empty frame: COUNT = 0
+    1041  postgres EQUIV | checked: inline window = named window
+     978  postgres EQUIV | checked: partition SUM = SUM over the full ROWS frame
+    1049  postgres EQUIV | checked: partition SUM = running SUM + SUM of the following rows
+    1041  postgres EQUIV | checked: running SUM: RANGE = ROWS when the order is unique
+     977  postgres EQUIV | checked: single-row frame = the row's own value
+   23758  postgres EQUIV | compared
+    2855  postgres EQUIV | ignored (both sides fail)
+    2787  postgres EQUIV | ignored (query error)
+    4299  postgres EQUIV | rows 0
+    4766  postgres EQUIV | rows 1
+    3014  postgres EQUIV | rows 10+
+   11679  postgres EQUIV | rows 2-9

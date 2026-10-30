@@ -1,0 +1,17 @@
+
+==== window oracle summary (954 s) ====
+       3  sqlite3 FOLD | MISMATCH | PARTITION / GROUP BY helper / filter
+       1  sqlite3 FOLD | MISMATCH | PARTITION / GROUP BY helper / projection
+ 1383300  sqlite3 FOLD | attempted
+  136826  sqlite3 FOLD | checked GROUP BY helper
+   68919  sqlite3 FOLD | checked aggregate helper
+  303184  sqlite3 FOLD | checked row-key helper
+  508929  sqlite3 FOLD | compared
+  108878  sqlite3 FOLD | helper rows 0
+  132336  sqlite3 FOLD | helper rows 1
+  124683  sqlite3 FOLD | helper rows 10+
+  143032  sqlite3 FOLD | helper rows 2-9
+    4285  sqlite3 FOLD | ignored (error in setup query)
+     186  sqlite3 FOLD | ignored (too many rows)
+     419  sqlite3 FOLD | FIRST SEEN | PARTITION / GROUP BY helper / filter
+     419  sqlite3 FOLD | FIRST SEEN | PARTITION / GROUP BY helper / projection

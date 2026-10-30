@@ -1,0 +1,12 @@
+
+==== window oracle summary (86398 s) ====
+ 2145634  duckdb PEER | attempted
+ 1207642  duckdb PEER | compared
+  636430  duckdb PEER | ignored (both sides fail)
+  138961  duckdb PEER | ignored (expected error on one side)
+ 1091982  duckdb PEER | per-row result also equal
+  115660  duckdb PEER | per-row result differs (ties)
+   54583  duckdb PEER | rows 0
+  131113  duckdb PEER | rows 1
+  491410  duckdb PEER | rows 10+
+  530536  duckdb PEER | rows 2-9

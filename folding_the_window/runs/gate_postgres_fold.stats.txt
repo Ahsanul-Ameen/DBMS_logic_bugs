@@ -1,0 +1,14 @@
+
+==== window oracle summary (449 s) ====
+    6013  postgres FOLD | attempted
+     582  postgres FOLD | checked GROUP BY helper
+     339  postgres FOLD | checked aggregate helper
+    2079  postgres FOLD | checked row-key helper
+    3000  postgres FOLD | compared
+     499  postgres FOLD | helper rows 0
+     856  postgres FOLD | helper rows 1
+     430  postgres FOLD | helper rows 10+
+    1225  postgres FOLD | helper rows 2-9
+     803  postgres FOLD | ignored (error in setup query)
+      10  postgres FOLD | ignored (expected error on one side)
+       2  postgres FOLD | ignored (too many rows)

@@ -1,0 +1,37 @@
+
+==== window oracle summary (29 s) ====
+      30  duckdb EQUIV | MISMATCH | empty frame: COUNT = 0 / one query
+      22  duckdb EQUIV | MISMATCH | empty frame: COUNT = 0 / two queries
+    2880  duckdb EQUIV | attempted
+      72  duckdb EQUIV | checked: 3-row SUM = 2 preceding rows + current row
+      85  duckdb EQUIV | checked: AVG = SUM / COUNT
+      82  duckdb EQUIV | checked: COUNT(*) = SUM(1)
+      74  duckdb EQUIV | checked: CUME_DIST = running COUNT / n
+      76  duckdb EQUIV | checked: FILTER = CASE inside the aggregate
+      90  duckdb EQUIV | checked: FIRST_VALUE = LAST_VALUE in reverse order
+      61  duckdb EQUIV | checked: LAG = MAX over the previous row
+      73  duckdb EQUIV | checked: LEAD(v, 2) = MIN over the row 2 ahead
+      90  duckdb EQUIV | checked: MAX = -MIN(-v)
+      85  duckdb EQUIV | checked: NTH_VALUE(v, 1) = FIRST_VALUE
+      74  duckdb EQUIV | checked: PARTITION BY a = PARTITION BY a, a
+      98  duckdb EQUIV | checked: PARTITION BY a = PARTITION BY a, a beside PARTITION BY a, b
+      66  duckdb EQUIV | checked: PERCENT_RANK = (RANK - 1) / (n - 1)
+      84  duckdb EQUIV | checked: RANK = running COUNT - peers + 1
+      72  duckdb EQUIV | checked: ROW_NUMBER = running COUNT
+      63  duckdb EQUIV | checked: ROW_NUMBER forward + backward = n + 1
+      62  duckdb EQUIV | checked: default frame = GROUPS up to the current group
+      45  duckdb EQUIV | checked: empty frame: COUNT = 0
+      79  duckdb EQUIV | checked: inline window = named window
+      83  duckdb EQUIV | checked: partition SUM = SUM over the full ROWS frame
+      75  duckdb EQUIV | checked: partition SUM = running SUM + SUM of the following rows
+      83  duckdb EQUIV | checked: running SUM: RANGE = ROWS when the order is unique
+      76  duckdb EQUIV | checked: single-row frame = the row's own value
+    1800  duckdb EQUIV | compared
+     421  duckdb EQUIV | ignored (both sides fail)
+     419  duckdb EQUIV | ignored (query error)
+     105  duckdb EQUIV | rows 0
+     283  duckdb EQUIV | rows 1
+     504  duckdb EQUIV | rows 10+
+     856  duckdb EQUIV | rows 2-9
+       0  duckdb EQUIV | FIRST SEEN | empty frame: COUNT = 0 / one query
+       0  duckdb EQUIV | FIRST SEEN | empty frame: COUNT = 0 / two queries

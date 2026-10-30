@@ -1,0 +1,18 @@
+
+==== window oracle summary (29 s) ====
+      47  duckdb FENCE | MATERIALIZED CTE DIFFERS from the real table
+     437  duckdb FENCE | MATERIALIZED CTE agrees with the real table
+    2024  duckdb FENCE | attempted
+     127  duckdb FENCE | checked: SQLancer table / filter on the window value
+     115  duckdb FENCE | checked: SQLancer table / random predicate on the table's columns
+     180  duckdb FENCE | checked: SQLancer table / value-distinguishing filter on the partition column
+     148  duckdb FENCE | checked: designed table / filter on the window value
+     456  duckdb FENCE | checked: designed table / value-distinguishing filter on the partition column
+    1026  duckdb FENCE | compared
+     278  duckdb FENCE | ignored (both sides fail)
+     345  duckdb FENCE | ignored (error in setup query)
+      67  duckdb FENCE | ignored (expected error on one side)
+     390  duckdb FENCE | truth rows 0
+     100  duckdb FENCE | truth rows 1
+     175  duckdb FENCE | truth rows 10+
+     361  duckdb FENCE | truth rows 2-9

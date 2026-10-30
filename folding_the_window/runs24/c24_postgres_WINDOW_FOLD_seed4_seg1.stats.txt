@@ -1,0 +1,21 @@
+
+==== window oracle summary (86399 s) ====
+       2  postgres FOLD | MISMATCH | PARTITION / GROUP BY helper / filter
+       3  postgres FOLD | MISMATCH | PARTITION / GROUP BY helper / projection
+ 1845300  postgres FOLD | attempted
+  180671  postgres FOLD | checked GROUP BY helper
+  121836  postgres FOLD | checked aggregate helper
+  711974  postgres FOLD | checked row-key helper
+ 1014481  postgres FOLD | compared
+     586  postgres FOLD | float sum compared for NULL-ness only (no error bound)
+   46583  postgres FOLD | float sum compared within its error bound
+  167042  postgres FOLD | helper rows 0
+  306292  postgres FOLD | helper rows 1
+  112473  postgres FOLD | helper rows 10+
+  431244  postgres FOLD | helper rows 2-9
+       2  postgres FOLD | ignored (both sides fail)
+  268537  postgres FOLD | ignored (error in setup query)
+    2568  postgres FOLD | ignored (expected error on one side)
+     402  postgres FOLD | ignored (too many rows)
+   19465  postgres FOLD | FIRST SEEN | PARTITION / GROUP BY helper / filter
+   18280  postgres FOLD | FIRST SEEN | PARTITION / GROUP BY helper / projection

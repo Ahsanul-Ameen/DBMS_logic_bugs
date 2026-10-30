@@ -1,0 +1,20 @@
+
+==== window oracle summary (49814 s) ====
+62971300  sqlite3 SELFJOIN | attempted
+ 2100510  sqlite3 SELFJOIN | checked: COUNT(*) over a ROWS frame
+ 2097580  sqlite3 SELFJOIN | checked: COUNT(*) over the partition
+ 2101628  sqlite3 SELFJOIN | checked: DENSE_RANK
+ 2100780  sqlite3 SELFJOIN | checked: FIRST_VALUE
+ 2100069  sqlite3 SELFJOIN | checked: LAG
+ 2097913  sqlite3 SELFJOIN | checked: LEAD
+ 2101063  sqlite3 SELFJOIN | checked: RANK
+ 2098189  sqlite3 SELFJOIN | checked: ROW_NUMBER
+ 2097454  sqlite3 SELFJOIN | checked: aggregate over a ROWS frame
+ 2096689  sqlite3 SELFJOIN | checked: aggregate over the partition
+ 2099598  sqlite3 SELFJOIN | checked: running aggregate (default frame)
+23091473  sqlite3 SELFJOIN | compared
+  431127  sqlite3 SELFJOIN | ignored (too many rows)
+ 5201785  sqlite3 SELFJOIN | rows 0
+ 3016919  sqlite3 SELFJOIN | rows 1
+ 7587308  sqlite3 SELFJOIN | rows 10+
+ 7285461  sqlite3 SELFJOIN | rows 2-9

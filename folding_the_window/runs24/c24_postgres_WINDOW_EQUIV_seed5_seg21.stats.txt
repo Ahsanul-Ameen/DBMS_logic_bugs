@@ -1,0 +1,3 @@
+
+==== window oracle summary (3 s) ====
+       1  postgres EQUIV | attempted

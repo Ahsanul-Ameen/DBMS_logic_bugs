@@ -1,0 +1,34 @@
+
+==== window oracle summary (3599 s) ====
+  141900  duckdb EQUIV | attempted
+    3808  duckdb EQUIV | checked: 3-row SUM = 2 preceding rows + current row
+    3843  duckdb EQUIV | checked: AVG = SUM / COUNT
+    3894  duckdb EQUIV | checked: COUNT(*) = SUM(1)
+    3871  duckdb EQUIV | checked: CUME_DIST = running COUNT / n
+    3917  duckdb EQUIV | checked: FILTER = CASE inside the aggregate
+    3809  duckdb EQUIV | checked: FIRST_VALUE = LAST_VALUE in reverse order
+    3855  duckdb EQUIV | checked: LAG = MAX over the previous row
+    3995  duckdb EQUIV | checked: LEAD(v, 2) = MIN over the row 2 ahead
+    3899  duckdb EQUIV | checked: MAX = -MIN(-v)
+    3890  duckdb EQUIV | checked: NTH_VALUE(v, 1) = FIRST_VALUE
+    3947  duckdb EQUIV | checked: PARTITION BY a = PARTITION BY a, a
+    3834  duckdb EQUIV | checked: PARTITION BY a = PARTITION BY a, a beside PARTITION BY a, b
+    3970  duckdb EQUIV | checked: PERCENT_RANK = (RANK - 1) / (n - 1)
+    3864  duckdb EQUIV | checked: RANK = running COUNT - peers + 1
+    3888  duckdb EQUIV | checked: ROW_NUMBER = running COUNT
+    3885  duckdb EQUIV | checked: ROW_NUMBER forward + backward = n + 1
+    3739  duckdb EQUIV | checked: default frame = GROUPS up to the current group
+    3790  duckdb EQUIV | checked: empty frame: COUNT = 0
+    3883  duckdb EQUIV | checked: inline window = named window
+    3905  duckdb EQUIV | checked: partition SUM = SUM over the full ROWS frame
+    3954  duckdb EQUIV | checked: partition SUM = running SUM + SUM of the following rows
+    3808  duckdb EQUIV | checked: running SUM: RANGE = ROWS when the order is unique
+    3927  duckdb EQUIV | checked: single-row frame = the row's own value
+   89179  duckdb EQUIV | compared
+   21917  duckdb EQUIV | ignored (both sides fail)
+       1  duckdb EQUIV | ignored (expected error on one side)
+   20203  duckdb EQUIV | ignored (query error)
+    4089  duckdb EQUIV | rows 0
+   10781  duckdb EQUIV | rows 1
+   36515  duckdb EQUIV | rows 10+
+   37790  duckdb EQUIV | rows 2-9

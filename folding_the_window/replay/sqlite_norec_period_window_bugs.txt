@@ -1,0 +1,32 @@
+﻿499 bugs; keys: ['date', 'dbms', 'links', 'oracle', 'reporter', 'status', 'test', 'title']
+----- crash | fixed | 15/08/2019 | Null pointer dereference caused by window functions in result-set of EXISTS(SELECT ...)
+   links: {'bugtracker': 'https://www.sqlite.org/src/tktview?name=256741a16b', 'fix': 'https://www.sqlite.org/src/info/4f5b2d938194fab7'}
+   CREATE TABLE t0(c0);
+   INSERT INTO t0(c0) VALUES (0);
+   SELECT * FROM t0 WHERE EXISTS (SELECT MIN(c0)  OVER (), CUME_DIST() OVER () FROM t0) BETWEEN 1 AND 1;
+----- crash | fixed | 22/12/2019 | Debug assertion sqlite3VdbeExec: Assertion `memIsValid(pRec)' failed
+   links: {'bugreport': 'https://sqlite.org/src/tktview?name=f00d096cae', 'fix': 'https://sqlite.org/src/info/8c856404b4e98d29'}
+   CREATE TABLE t0(c0 UNIQUE);
+   INSERT INTO t0 VALUES(0);
+   SELECT * FROM t0 WHERE (0, t0.c0) IN(SELECT DENSE_RANK() OVER(), LAG(0) OVER() FROM t0); -- sqlite3.c:87244: sqlite3VdbeExec: Assertion `memIsValid(pRec)' failed.
+----- crash | fixed | 22/12/2019 | SELECT on window function causes a segfault
+   links: {'bugreport': 'https://sqlite.org/src/tktview?name=d9ed4ebef1', 'fix': 'https://www.sqlite.org/src/info/0b1dbd60f5db3abe'}
+   CREATE TABLE t0(c0 UNIQUE);
+   SELECT * FROM t0 WHERE(c0, 0) IN(SELECT FIRST_VALUE(0) OVER(), 0); -- Segmentation fault
+----- crash | fixed | 23/12/2019 | Debug assertion sqlite3VdbeExec: Assertion `pC!=0' failed
+   links: {'bugreport': 'https://www.sqlite.org/src/tktview?name=3ab4a9f02c', 'fix': 'https://www.sqlite.org/src/info/0b1dbd60'}
+   CREATE TABLE t0(c0 UNIQUE);
+   SELECT * FROM t0 WHERE (t0.c0, 1) IN(SELECT NTILE(1) OVER(), 0 FROM t0); -- sqlite3.c:90197: sqlite3VdbeExec: Assertion `pC!=0' failed.
+----- error | fixed (in documentation) | 23/12/2019 | UPDATE with complex WHERE condition on rtree results in "database table is locked" error
+   links: {'bugreport': 'https://www.sqlite.org/src/tktview?name=cafeafe605'}
+   CREATE VIRTUAL TABLE rt0 USING rtree(c0, c1, c2);
+   INSERT INTO rt0(c0) VALUES (0), (1), (2);
+   UPDATE rt0 SET c0 = 0 WHERE(SELECT ROW_NUMBER() OVER() FROM rt0); -- database table is locked
+----- crash | fixed | 25/12/2019 | Debug assertion sqlite3TableColumnAffinity: Assertion `iCol<pTab->nCol' failed.
+   links: {'bugreport': 'https://www.sqlite.org/src/tktview?name=d87336c81c', 'fix': 'https://www.sqlite.org/src/info/fa58aad48a788802'}
+   CREATE VIRTUAL TABLE t0 USING rtree(c0, c1, c2);
+   SELECT * FROM t0 WHERE ((0, 0) IN (SELECT COUNT(*), LAG(5) OVER(PARTITION BY 0) FROM t0), 0) <= (t0.c1, 0); -- sqlite3.c:98053: sqlite3TableColumnAffinity: Assertion `iCol<pTab->nCol' failed.
+----- crash | fixed | 28/12/2019 | Debug assertion exprSrcCount: Assertion `0' failed
+   links: {'bugreport': 'https://sqlite.org/src/tktview?name=36ffedcb9a', 'fix': 'https://sqlite.org/src/info/597896ed0ae9e296'}
+   CREATE TABLE t0(c0);
+   SELECT (0, 0) IN(SELECT MIN(c0), NTILE(0) OVER()) FROM t0; -- sqlite3.c:103486: exprSrcCount: Assertion `0' failed.

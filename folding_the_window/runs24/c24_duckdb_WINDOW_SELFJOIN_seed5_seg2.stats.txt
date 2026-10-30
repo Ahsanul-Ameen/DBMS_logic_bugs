@@ -1,0 +1,30 @@
+
+==== window oracle summary (27788 s) ====
+      41  duckdb SELFJOIN | MISMATCH | FIRST_VALUE
+      24  duckdb SELFJOIN | MISMATCH | LAG
+      34  duckdb SELFJOIN | MISMATCH | LEAD
+      39  duckdb SELFJOIN | MISMATCH | aggregate over a ROWS frame
+      47  duckdb SELFJOIN | MISMATCH | running aggregate (default frame)
+  963000  duckdb SELFJOIN | attempted
+   80599  duckdb SELFJOIN | checked: COUNT(*) over a ROWS frame
+   80317  duckdb SELFJOIN | checked: COUNT(*) over the partition
+   80560  duckdb SELFJOIN | checked: DENSE_RANK
+   80592  duckdb SELFJOIN | checked: FIRST_VALUE
+   80398  duckdb SELFJOIN | checked: LAG
+   80509  duckdb SELFJOIN | checked: LEAD
+   80071  duckdb SELFJOIN | checked: RANK
+   80073  duckdb SELFJOIN | checked: ROW_NUMBER
+   80290  duckdb SELFJOIN | checked: aggregate over a ROWS frame
+   80558  duckdb SELFJOIN | checked: aggregate over the partition
+   80419  duckdb SELFJOIN | checked: running aggregate (default frame)
+  884386  duckdb SELFJOIN | compared
+    1114  duckdb SELFJOIN | ignored (too many rows)
+   63145  duckdb SELFJOIN | rows 0
+  110060  duckdb SELFJOIN | rows 1
+  322182  duckdb SELFJOIN | rows 10+
+  388999  duckdb SELFJOIN | rows 2-9
+    5000  duckdb SELFJOIN | FIRST SEEN | FIRST_VALUE
+    3174  duckdb SELFJOIN | FIRST SEEN | LAG
+    5000  duckdb SELFJOIN | FIRST SEEN | LEAD
+    4999  duckdb SELFJOIN | FIRST SEEN | aggregate over a ROWS frame
+    4999  duckdb SELFJOIN | FIRST SEEN | running aggregate (default frame)

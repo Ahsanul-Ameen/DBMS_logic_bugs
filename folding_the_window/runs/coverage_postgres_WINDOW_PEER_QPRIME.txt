@@ -1,0 +1,6 @@
+
+==== window oracle summary (306 s) ====
+    2100  postgres PEER | attempted
+    2000  postgres PEER | compared
+     389  postgres PEER | side query failed
+exit code 0, 341 s

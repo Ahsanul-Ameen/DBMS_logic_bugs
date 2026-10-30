@@ -1,0 +1,17 @@
+
+==== window oracle summary (3599 s) ====
+   22087  postgres FENCE | MATERIALIZED CTE agrees with the real table
+   71900  postgres FENCE | attempted
+    5346  postgres FENCE | checked: SQLancer table / filter on the window value
+    7501  postgres FENCE | checked: SQLancer table / random predicate on the table's columns
+    7567  postgres FENCE | checked: SQLancer table / value-distinguishing filter on the partition column
+    4647  postgres FENCE | checked: designed table / filter on the window value
+   19324  postgres FENCE | checked: designed table / value-distinguishing filter on the partition column
+   44385  postgres FENCE | compared
+    5392  postgres FENCE | ignored (both sides fail)
+    6270  postgres FENCE | ignored (error in setup query)
+      15  postgres FENCE | ignored (expected error on one side)
+   21608  postgres FENCE | truth rows 0
+    4510  postgres FENCE | truth rows 1
+    3340  postgres FENCE | truth rows 10+
+   14927  postgres FENCE | truth rows 2-9

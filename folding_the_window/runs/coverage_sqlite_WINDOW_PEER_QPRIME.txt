@@ -1,0 +1,6 @@
+
+==== window oracle summary (5 s) ====
+    4700  sqlite3 PEER | attempted
+    2000  sqlite3 PEER | compared
+      19  sqlite3 PEER | side query failed
+exit code 0, 6 s

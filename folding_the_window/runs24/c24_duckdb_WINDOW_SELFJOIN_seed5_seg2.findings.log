@@ -1,0 +1,1295 @@
+==== duckdb SELFJOIN | LAG | +3174s
+window   : LAG((length(CAST(t37.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t37.c0 ORDER BY t37.c0, t37.rowid) -> 35 rows: [12, NULL] [13, 13] [14, 13] [15, 13] [16, 13] [17, 13] [18, 13] [19, 13] [20, 13] [21, 13] [22, 13] [23, 13] ...
+self-join: 35 rows: [12, NULL] [13, 13] [14, 13] [15, 13] [16, 13] [17, 13] [18, 13] [19, 13] [20, 13] [21, 13] [22, 13] [23, 13] ...
+SELECT COUNT(*) FROM t37 WHERE 1=1;
+SELECT t37.rowid, LAG((length(CAST(t37.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t37.c0 ORDER BY t37.c0, t37.rowid) FROM t37 WHERE 1=1;
+SELECT t37.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t37 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t37.c0 AND (SELECT COUNT(*) FROM t37 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t37 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM t37.c0 AND ((wc.c0 < t37.c0 OR (wc.c0 IS NOT NULL AND t37.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t37.c0 AND ((wc.rowid < t37.rowid))))) - 1) FROM t37 WHERE 1=1;
+
+==== duckdb SELFJOIN | LAG | +3175s
+window   : LAG((length(CAST(t37.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t37.c0 DESC, t37.rowid) -> 35 rows: [12, 12] [13, 13] [14, 13] [15, 13] [16, 13] [17, 13] [18, 13] [19, 13] [20, 13] [21, 13] [22, 13] [23, 13] ...
+self-join: 35 rows: [12, 12] [13, 13] [14, 13] [15, 13] [16, 13] [17, 13] [18, 13] [19, 13] [20, 13] [21, 13] [22, 13] [23, 13] ...
+SELECT COUNT(*) FROM t37 WHERE (length(CAST(t37.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t37.rowid, LAG((length(CAST(t37.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t37.c0 DESC, t37.rowid) FROM t37 WHERE (length(CAST(t37.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t37.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t37 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t37 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t37 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > t37.c0 OR (wc.c0 IS NOT NULL AND t37.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t37.c0 AND ((wc.rowid < t37.rowid))))) - 1) FROM t37 WHERE (length(CAST(t37.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +4999s
+window   : MAX((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid ROWS BETWEEN 1 PRECEDING AND 2 FOLLOWING) -> 6 rows: [0, 13] [1, 3] [2, 18] [3, 12] [4, 3] [5, 12]
+self-join: 6 rows: [0, 13] [1, 3] [2, 18] [3, 12] [4, 4] [5, 12]
+SELECT COUNT(*) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, MAX((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid ROWS BETWEEN 1 PRECEDING AND 2 FOLLOWING) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.c0 > t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) BETWEEN -1 AND 2) FROM t1 WHERE t1.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +4999s
+window   : MIN((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0) -> 6 rows: [0, 13] [1, 3] [2, 3] [3, 12] [4, 3] [5, 3]
+self-join: 6 rows: [0, 13] [1, 3] [2, 4] [3, 12] [4, 4] [5, 3]
+SELECT COUNT(*) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, MIN((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND ((wb.c0 < t1.c0 OR (wb.c0 IS NOT NULL AND t1.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t1.c0)) FROM t1 WHERE t1.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +5000s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid) -> 6 rows: [0, 13] [1, 3] [2, 18] [3, 12] [4, 3] [5, 12]
+self-join: 6 rows: [0, 13] [1, 3] [2, 18] [3, 12] [4, 4] [5, 12]
+SELECT COUNT(*) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE t1.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +5000s
+window   : MAX((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) -> 6 rows: [0, 13] [1, 3] [2, 18] [3, 12] [4, 3] [5, 12]
+self-join: 6 rows: [0, 13] [1, 3] [2, 18] [3, 12] [4, 4] [5, 12]
+SELECT COUNT(*) FROM t1 WHERE 1=1;
+SELECT t1.rowid, MAX((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) FROM t1 WHERE 1=1;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND ((wb.c0 < t1.c0 OR (wb.c0 IS NOT NULL AND t1.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t1.c0)) FROM t1 WHERE 1=1;
+
+==== duckdb SELFJOIN | LEAD | +5000s
+window   : LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC, t1.rowid) -> 6 rows: [0, NULL] [1, 18] [2, 3] [3, 13] [4, 12] [5, 3]
+self-join: 6 rows: [0, NULL] [1, 18] [2, 4] [3, 13] [4, 12] [5, 3]
+SELECT COUNT(*) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC, t1.rowid) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 > t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) + 1) FROM t1 WHERE t1.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +5000s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid) -> 6 rows: [0, 13] [1, 3] [2, 18] [3, 12] [4, 3] [5, 12]
+self-join: 6 rows: [0, 13] [1, 3] [2, 18] [3, 12] [4, 4] [5, 12]
+SELECT COUNT(*) FROM t1 WHERE 1=1;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid) FROM t1 WHERE 1=1;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE 1=1;
+
+==== duckdb SELFJOIN | LEAD | +5000s
+window   : LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) -> 4 rows: [2, 12] [3, 3] [4, 18] [5, NULL]
+self-join: 4 rows: [2, 12] [3, 4] [4, 18] [5, NULL]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 < t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) + 1) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +5000s
+window   : SUM((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0) -> 6 rows: [0, 13] [1, 49] [2, 46] [3, 25] [4, 28] [5, 61]
+self-join: 6 rows: [0, 13] [1, 50] [2, 47] [3, 25] [4, 29] [5, 62]
+SELECT COUNT(*) FROM t1 WHERE 1=1;
+SELECT t1.rowid, SUM((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0) FROM t1 WHERE 1=1;
+SELECT t1.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (1=1) AND 1=1 AND ((wb.c0 < t1.c0 OR (wb.c0 IS NOT NULL AND t1.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t1.c0)) FROM t1 WHERE 1=1;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +5001s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid) -> 4 rows: [2, 18] [3, 12] [4, 3] [5, 12]
+self-join: 4 rows: [2, 18] [3, 12] [4, 4] [5, 12]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +6479s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.rowid) -> 6 rows: [9, 3] [10, 4] [11, 20] [14, 12] [16, 12] [20, 18]
+self-join: 6 rows: [9, 4] [10, 4] [11, 20] [14, 12] [16, 12] [20, 18]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.rowid) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +6480s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid) -> 14 rows: [9, 3] [10, 4] [11, 20] [12, 3] [13, 3] [14, 12] [15, 13] [16, 12] [17, 19] [18, 17] [19, 13] [20, 18] ...
+self-join: 14 rows: [9, 4] [10, 4] [11, 20] [12, 3] [13, 3] [14, 12] [15, 13] [16, 12] [17, 19] [18, 17] [19, 13] [20, 18] ...
+SELECT COUNT(*) FROM t1 WHERE 1=1;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid) FROM t1 WHERE 1=1;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE 1=1;
+
+==== duckdb SELFJOIN | LEAD | +6480s
+window   : LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) -> 6 rows: [9, NULL] [10, 12] [11, 18] [14, 12] [16, 20] [20, 3]
+self-join: 6 rows: [9, NULL] [10, 12] [11, 18] [14, 12] [16, 20] [20, 4]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 < t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) + 1) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +6480s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.rowid) -> 14 rows: [9, 3] [10, 4] [11, 20] [12, 3] [13, 3] [14, 12] [15, 13] [16, 12] [17, 19] [18, 17] [19, 13] [20, 18] ...
+self-join: 14 rows: [9, 4] [10, 4] [11, 20] [12, 3] [13, 3] [14, 12] [15, 13] [16, 12] [17, 19] [18, 17] [19, 13] [20, 18] ...
+SELECT COUNT(*) FROM t1 WHERE 1=1;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.rowid) FROM t1 WHERE 1=1;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE 1=1;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +6480s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.rowid) -> 14 rows: [9, 3] [10, 4] [11, 20] [12, 3] [13, 3] [14, 12] [15, 13] [16, 12] [17, 19] [18, 17] [19, 13] [20, 18] ...
+self-join: 14 rows: [9, 4] [10, 4] [11, 20] [12, 3] [13, 3] [14, 12] [15, 13] [16, 12] [17, 19] [18, 17] [19, 13] [20, 18] ...
+SELECT COUNT(*) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.rowid) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE t1.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +6480s
+window   : MIN((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC) -> 14 rows: [9, 3] [10, 3] [11, 3] [12, 3] [13, 3] [14, 3] [15, 3] [16, 3] [17, 3] [18, 3] [19, 3] [20, 3] ...
+self-join: 14 rows: [9, 4] [10, 3] [11, 3] [12, 3] [13, 3] [14, 3] [15, 3] [16, 3] [17, 3] [18, 3] [19, 3] [20, 3] ...
+SELECT COUNT(*) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, MIN((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND ((wb.c0 > t1.c0 OR (wb.c0 IS NOT NULL AND t1.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t1.c0)) FROM t1 WHERE t1.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +6480s
+window   : MAX((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) -> 14 rows: [9, 3] [10, 4] [11, 20] [12, 3] [13, 3] [14, 12] [15, 13] [16, 12] [17, 19] [18, 17] [19, 13] [20, 18] ...
+self-join: 14 rows: [9, 4] [10, 4] [11, 20] [12, 3] [13, 3] [14, 12] [15, 13] [16, 12] [17, 19] [18, 17] [19, 13] [20, 18] ...
+SELECT COUNT(*) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, MAX((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND ((wb.c0 < t1.c0 OR (wb.c0 IS NOT NULL AND t1.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t1.c0)) FROM t1 WHERE t1.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +6480s
+window   : SUM((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0) -> 14 rows: [9, 161] [10, 4] [11, 87] [12, 90] [13, 147] [14, 55] [15, 30] [16, 67] [17, 144] [18, 107] [19, 17] [20, 125] ...
+self-join: 14 rows: [9, 162] [10, 4] [11, 87] [12, 90] [13, 147] [14, 55] [15, 30] [16, 67] [17, 144] [18, 107] [19, 17] [20, 125] ...
+SELECT COUNT(*) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, SUM((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND ((wb.c0 < t1.c0 OR (wb.c0 IS NOT NULL AND t1.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t1.c0)) FROM t1 WHERE t1.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +6481s
+window   : MIN((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC) -> 14 rows: [9, 3] [10, 4] [11, 20] [12, 3] [13, 3] [14, 12] [15, 13] [16, 12] [17, 19] [18, 17] [19, 13] [20, 18] ...
+self-join: 14 rows: [9, 4] [10, 4] [11, 20] [12, 3] [13, 3] [14, 12] [15, 13] [16, 12] [17, 19] [18, 17] [19, 13] [20, 18] ...
+SELECT COUNT(*) FROM t1 WHERE 1=1;
+SELECT t1.rowid, MIN((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC) FROM t1 WHERE 1=1;
+SELECT t1.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND ((wb.c0 > t1.c0 OR (wb.c0 IS NOT NULL AND t1.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t1.c0)) FROM t1 WHERE 1=1;
+
+==== duckdb SELFJOIN | LEAD | +9175s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) -> 17 rows: [14, 11] [15, 10] [16, 12] [17, 12] [18, 12] [19, 12] [20, 13] [21, 11] [22, 12] [23, 3] [24, NULL] [25, 3] ...
+self-join: 17 rows: [14, 11] [15, 10] [16, 12] [17, 12] [18, 12] [19, 12] [20, 13] [21, 11] [22, 12] [23, 3] [24, NULL] [25, 4] ...
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +9175s
+window   : MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN 3 PRECEDING AND 1 FOLLOWING) -> 17 rows: [14, 11] [15, 3] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+self-join: 17 rows: [14, 11] [15, 4] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN 3 PRECEDING AND 1 FOLLOWING) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) BETWEEN -3 AND 1) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +9175s
+window   : MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 3 PRECEDING AND CURRENT ROW) -> 17 rows: [14, 11] [15, 3] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+self-join: 17 rows: [14, 11] [15, 4] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 3 PRECEDING AND CURRENT ROW) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) BETWEEN -3 AND 0) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +9175s
+window   : SUM((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN 1 PRECEDING AND 2 FOLLOWING) -> 10 rows: [15, 37] [17, 48] [18, 48] [19, 48] [21, 39] [24, 34] [26, 36] [27, 37] [29, 24] [30, 37]
+self-join: 10 rows: [15, 38] [17, 48] [18, 48] [19, 48] [21, 40] [24, 34] [26, 36] [27, 38] [29, 24] [30, 38]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, SUM((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN 1 PRECEDING AND 2 FOLLOWING) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) BETWEEN -1 AND 2) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +9175s
+window   : AVG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 3 PRECEDING AND 1 FOLLOWING) -> 17 rows: [14, 11.0] [15, 3.0] [16, 11.0] [17, 12.0] [18, 12.0] [19, 12.0] [20, 13.0] [21, 12.0] [22, 13.0] [23, 9.0] [24, 12.0] [25, 11.0] ...
+self-join: 17 rows: [14, 11.0] [15, 4.0] [16, 11.0] [17, 12.0] [18, 12.0] [19, 12.0] [20, 13.0] [21, 12.0] [22, 13.0] [23, 9.0] [24, 12.0] [25, 11.0] ...
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, AVG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 3 PRECEDING AND 1 FOLLOWING) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) BETWEEN -3 AND 1) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | LEAD | +9175s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) -> 17 rows: [14, 11] [15, 10] [16, 12] [17, 12] [18, 12] [19, 12] [20, 13] [21, 11] [22, 12] [23, 3] [24, NULL] [25, 3] ...
+self-join: 17 rows: [14, 11] [15, 10] [16, 12] [17, 12] [18, 12] [19, 12] [20, 13] [21, 11] [22, 12] [23, 3] [24, NULL] [25, 4] ...
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +9175s
+window   : SUM((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) -> 10 rows: [15, 3] [17, 12] [18, 12] [19, 12] [21, 12] [24, 12] [26, 12] [27, 10] [29, 12] [30, 12]
+self-join: 10 rows: [15, 4] [17, 12] [18, 12] [19, 12] [21, 12] [24, 12] [26, 12] [27, 10] [29, 12] [30, 12]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, SUM((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +9176s
+window   : FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) -> 17 rows: [14, 11] [15, 3] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+self-join: 17 rows: [14, 11] [15, 4] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +9176s
+window   : MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) -> 10 rows: [15, 3] [17, 12] [18, 12] [19, 12] [21, 3] [24, 12] [26, 12] [27, 3] [29, 12] [30, 10]
+self-join: 10 rows: [15, 4] [17, 12] [18, 12] [19, 12] [21, 4] [24, 12] [26, 12] [27, 4] [29, 12] [30, 10]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) BETWEEN -1 AND 1) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +9176s
+window   : FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid) -> 17 rows: [14, 11] [15, 3] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+self-join: 17 rows: [14, 11] [15, 4] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | LAG | +9176s
+window   : LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) -> 17 rows: [14, 11] [15, 10] [16, 12] [17, 12] [18, 12] [19, 12] [20, 13] [21, 11] [22, 12] [23, 3] [24, NULL] [25, 3] ...
+self-join: 17 rows: [14, 11] [15, 10] [16, 12] [17, 12] [18, 12] [19, 12] [20, 13] [21, 11] [22, 12] [23, 3] [24, NULL] [25, 4] ...
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) - 1) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +9176s
+window   : FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid) -> 17 rows: [14, 11] [15, 3] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+self-join: 17 rows: [14, 11] [15, 4] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +9176s
+window   : SUM((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 3 PRECEDING AND 2 FOLLOWING) -> 17 rows: [14, 11] [15, 3] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+self-join: 17 rows: [14, 11] [15, 4] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, SUM((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 3 PRECEDING AND 2 FOLLOWING) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) BETWEEN -3 AND 2) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +9176s
+window   : AVG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC) -> 17 rows: [14, 11.5] [15, 8.875] [16, 11.666666666666666] [17, 10.0] [18, 9.833333333333334] [19, 9.636363636363637] [20, 10.588235294117647] [21, 9.4] [22, 10.4375] [23, 9.666666666666666] [24, 12.0] [25, 9.11111111111111] ...
+self-join: 17 rows: [14, 11.5] [15, 9.0] [16, 11.666666666666666] [17, 10.076923076923077] [18, 9.916666666666666] [19, 9.727272727272727] [20, 10.647058823529411] [21, 9.5] [22, 10.5] [23, 9.666666666666666] [24, 12.0] [25, 9.222222222222221] ...
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, AVG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND 1=1 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +9176s
+window   : FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) -> 17 rows: [14, 11] [15, 3] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+self-join: 17 rows: [14, 11] [15, 4] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | LEAD | +9176s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) -> 17 rows: [14, 3] [15, 11] [16, 11] [17, 12] [18, 12] [19, 12] [20, NULL] [21, 12] [22, 13] [23, 10] [24, 12] [25, 12] ...
+self-join: 17 rows: [14, 3] [15, 11] [16, 11] [17, 12] [18, 12] [19, 12] [20, NULL] [21, 12] [22, 13] [23, 10] [24, 12] [25, 12] ...
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +9176s
+window   : FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) -> 10 rows: [15, 3] [17, 12] [18, 12] [19, 12] [21, 12] [24, 12] [26, 12] [27, 10] [29, 12] [30, 12]
+self-join: 10 rows: [15, 4] [17, 12] [18, 12] [19, 12] [21, 12] [24, 12] [26, 12] [27, 10] [29, 12] [30, 12]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +9176s
+window   : AVG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN 3 PRECEDING AND 2 FOLLOWING) -> 17 rows: [14, 11.0] [15, 3.0] [16, 11.0] [17, 12.0] [18, 12.0] [19, 12.0] [20, 13.0] [21, 12.0] [22, 13.0] [23, 9.0] [24, 12.0] [25, 11.0] ...
+self-join: 17 rows: [14, 11.0] [15, 4.0] [16, 11.0] [17, 12.0] [18, 12.0] [19, 12.0] [20, 13.0] [21, 12.0] [22, 13.0] [23, 9.0] [24, 12.0] [25, 11.0] ...
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, AVG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN 3 PRECEDING AND 2 FOLLOWING) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) BETWEEN -3 AND 2) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +9176s
+window   : FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) -> 17 rows: [14, 11] [15, 3] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+self-join: 17 rows: [14, 11] [15, 4] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | LAG | +9176s
+window   : LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) -> 17 rows: [14, 11] [15, 10] [16, 12] [17, 12] [18, 12] [19, 12] [20, 13] [21, 11] [22, 12] [23, 3] [24, NULL] [25, 3] ...
+self-join: 17 rows: [14, 11] [15, 10] [16, 12] [17, 12] [18, 12] [19, 12] [20, 13] [21, 11] [22, 12] [23, 3] [24, NULL] [25, 4] ...
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) - 1) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | LAG | +9176s
+window   : LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) -> 17 rows: [14, 3] [15, 11] [16, 11] [17, 12] [18, 12] [19, 12] [20, NULL] [21, 12] [22, 13] [23, 10] [24, 12] [25, 12] ...
+self-join: 17 rows: [14, 3] [15, 11] [16, 11] [17, 12] [18, 12] [19, 12] [20, NULL] [21, 12] [22, 13] [23, 10] [24, 12] [25, 12] ...
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) - 1) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +9177s
+window   : FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) -> 17 rows: [14, 11] [15, 3] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+self-join: 17 rows: [14, 11] [15, 4] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +9177s
+window   : AVG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC) -> 17 rows: [14, 11.5] [15, 8.875] [16, 11.666666666666666] [17, 10.0] [18, 9.833333333333334] [19, 9.636363636363637] [20, 10.588235294117647] [21, 9.4] [22, 10.4375] [23, 9.666666666666666] [24, 12.0] [25, 9.11111111111111] ...
+self-join: 17 rows: [14, 11.5] [15, 9.0] [16, 11.666666666666666] [17, 10.076923076923077] [18, 9.916666666666666] [19, 9.727272727272727] [20, 10.647058823529411] [21, 9.5] [22, 10.5] [23, 9.666666666666666] [24, 12.0] [25, 9.222222222222221] ...
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, AVG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | LAG | +9177s
+window   : LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) -> 17 rows: [14, 3] [15, 11] [16, 11] [17, 12] [18, 12] [19, 12] [20, NULL] [21, 12] [22, 13] [23, 10] [24, 12] [25, 12] ...
+self-join: 17 rows: [14, 3] [15, 11] [16, 11] [17, 12] [18, 12] [19, 12] [20, NULL] [21, 12] [22, 13] [23, 10] [24, 12] [25, 12] ...
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) - 1) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +9177s
+window   : MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) -> 10 rows: [15, 3] [17, 12] [18, 12] [19, 12] [21, 12] [24, 12] [26, 12] [27, 10] [29, 12] [30, 12]
+self-join: 10 rows: [15, 4] [17, 12] [18, 12] [19, 12] [21, 12] [24, 12] [26, 12] [27, 10] [29, 12] [30, 12]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) BETWEEN -1 AND 0) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +9177s
+window   : MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) -> 17 rows: [14, 11] [15, 3] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+self-join: 17 rows: [14, 11] [15, 4] [16, 11] [17, 12] [18, 12] [19, 12] [20, 13] [21, 12] [22, 13] [23, 9] [24, 12] [25, 11] ...
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | LEAD | +9177s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) -> 10 rows: [15, 12] [17, 12] [18, 12] [19, 12] [21, 12] [24, 12] [26, 12] [27, 3] [29, NULL] [30, 10]
+self-join: 10 rows: [15, 12] [17, 12] [18, 12] [19, 12] [21, 12] [24, 12] [26, 12] [27, 4] [29, NULL] [30, 10]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +9177s
+window   : AVG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING) -> 17 rows: [14, 11.0] [15, 3.0] [16, 11.0] [17, 12.0] [18, 12.0] [19, 12.0] [20, 13.0] [21, 12.0] [22, 13.0] [23, 9.0] [24, 12.0] [25, 11.0] ...
+self-join: 17 rows: [14, 11.0] [15, 4.0] [16, 11.0] [17, 12.0] [18, 12.0] [19, 12.0] [20, 13.0] [21, 12.0] [22, 13.0] [23, 9.0] [24, 12.0] [25, 11.0] ...
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, AVG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) BETWEEN 0 AND 1) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | LEAD | +9658s
+window   : LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC, t1.rowid) -> 2 rows: [0, NULL] [1, 3]
+self-join: 2 rows: [0, NULL] [1, 4]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC, t1.rowid) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) + 1) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +9658s
+window   : AVG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC) -> 2 rows: [0, 7.5] [1, 12.0]
+self-join: 2 rows: [0, 8.0] [1, 12.0]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, AVG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wb.c0 > t1.c0 OR (wb.c0 IS NOT NULL AND t1.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t1.c0)) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +9659s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid) -> 2 rows: [0, 3] [1, 12]
+self-join: 2 rows: [0, 4] [1, 12]
+SELECT COUNT(*) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE t1.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +9659s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) -> 2 rows: [0, 3] [1, 3]
+self-join: 2 rows: [0, 4] [1, 4]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +9660s
+window   : MAX((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.rowid ROWS BETWEEN 1 PRECEDING AND 3 FOLLOWING) -> 2 rows: [0, 3] [1, 12]
+self-join: 2 rows: [0, 4] [1, 12]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, MAX((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.rowid ROWS BETWEEN 1 PRECEDING AND 3 FOLLOWING) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.c0 < t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) BETWEEN -1 AND 3) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +9660s
+window   : SUM((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) -> 2 rows: [0, 3] [1, 12]
+self-join: 2 rows: [0, 4] [1, 12]
+SELECT COUNT(*) FROM t1 WHERE 1=1;
+SELECT t1.rowid, SUM((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) FROM t1 WHERE 1=1;
+SELECT t1.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND ((wb.c0 < t1.c0 OR (wb.c0 IS NOT NULL AND t1.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t1.c0)) FROM t1 WHERE 1=1;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +9660s
+window   : SUM((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC, t1.rowid ROWS BETWEEN 3 PRECEDING AND 3 FOLLOWING) -> 2 rows: [0, 15] [1, 15]
+self-join: 2 rows: [0, 16] [1, 16]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, SUM((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC, t1.rowid ROWS BETWEEN 3 PRECEDING AND 3 FOLLOWING) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) BETWEEN -3 AND 3) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +9660s
+window   : AVG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) -> 2 rows: [0, 3.0] [1, 12.0]
+self-join: 2 rows: [0, 4.0] [1, 12.0]
+SELECT COUNT(*) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, AVG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND ((wb.c0 < t1.c0 OR (wb.c0 IS NOT NULL AND t1.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t1.c0)) FROM t1 WHERE t1.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +9660s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid) -> 2 rows: [0, 3] [1, 12]
+self-join: 2 rows: [0, 4] [1, 12]
+SELECT COUNT(*) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE t1.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | LEAD | +12266s
+window   : LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) -> 7 rows: [0, 18] [3, 12] [4, NULL] [5, 18] [7, 12] [12, 18] [13, 3]
+self-join: 7 rows: [0, 18] [3, 12] [4, NULL] [5, 18] [7, 12] [12, 18] [13, 4]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 < t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) + 1) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | LEAD | +12267s
+window   : LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC, t1.rowid) -> 12 rows: [0, 12] [1, 13] [3, 11] [4, 12] [5, 18] [7, 18] [8, 13] [9, 13] [10, 18] [12, 3] [13, 13] [15, NULL]
+self-join: 12 rows: [0, 12] [1, 13] [3, 11] [4, 12] [5, 18] [7, 18] [8, 13] [9, 13] [10, 18] [12, 4] [13, 13] [15, NULL]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC, t1.rowid) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) + 1) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +13668s
+window   : FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid) -> 9 rows: [30, 19] [31, 20] [32, 3] [33, 20] [34, 13] [35, 12] [36, 19] [37, 19] [38, 3]
+self-join: 9 rows: [30, 19] [31, 20] [32, 4] [33, 20] [34, 13] [35, 12] [36, 19] [37, 19] [38, 3]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +13668s
+window   : MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC) -> 4 rows: [31, 3] [32, 3] [33, 3] [35, 3]
+self-join: 4 rows: [31, 4] [32, 4] [33, 4] [35, 4]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +13668s
+window   : FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid) -> 9 rows: [30, 19] [31, 20] [32, 3] [33, 20] [34, 13] [35, 12] [36, 19] [37, 19] [38, 3]
+self-join: 9 rows: [30, 19] [31, 20] [32, 4] [33, 20] [34, 13] [35, 12] [36, 19] [37, 19] [38, 3]
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | LEAD | +13668s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) -> 9 rows: [30, 20] [31, 3] [32, 3] [33, 20] [34, 12] [35, 19] [36, 19] [37, 19] [38, NULL]
+self-join: 9 rows: [30, 20] [31, 4] [32, 3] [33, 20] [34, 12] [35, 19] [36, 19] [37, 19] [38, NULL]
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +13668s
+window   : MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 1 PRECEDING AND 2 FOLLOWING) -> 9 rows: [30, 19] [31, 20] [32, 3] [33, 20] [34, 13] [35, 12] [36, 19] [37, 19] [38, 3]
+self-join: 9 rows: [30, 19] [31, 20] [32, 4] [33, 20] [34, 13] [35, 12] [36, 19] [37, 19] [38, 3]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 1 PRECEDING AND 2 FOLLOWING) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) BETWEEN -1 AND 2) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | LAG | +13668s
+window   : LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) -> 9 rows: [30, 20] [31, 3] [32, 3] [33, 20] [34, 12] [35, 19] [36, 19] [37, 19] [38, NULL]
+self-join: 9 rows: [30, 20] [31, 4] [32, 3] [33, 20] [34, 12] [35, 19] [36, 19] [37, 19] [38, NULL]
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) - 1) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +13668s
+window   : MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) -> 9 rows: [30, 19] [31, 20] [32, 3] [33, 20] [34, 13] [35, 12] [36, 19] [37, 19] [38, 3]
+self-join: 9 rows: [30, 19] [31, 20] [32, 4] [33, 20] [34, 13] [35, 12] [36, 19] [37, 19] [38, 3]
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) BETWEEN -1 AND 0) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | LAG | +13668s
+window   : LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) -> 9 rows: [30, 20] [31, 3] [32, 3] [33, 20] [34, 12] [35, 19] [36, 19] [37, 19] [38, NULL]
+self-join: 9 rows: [30, 20] [31, 4] [32, 3] [33, 20] [34, 12] [35, 19] [36, 19] [37, 19] [38, NULL]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) - 1) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +13668s
+window   : SUM((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) -> 9 rows: [30, 19] [31, 20] [32, 3] [33, 20] [34, 13] [35, 12] [36, 19] [37, 19] [38, 3]
+self-join: 9 rows: [30, 19] [31, 20] [32, 4] [33, 20] [34, 13] [35, 12] [36, 19] [37, 19] [38, 3]
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, SUM((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +13668s
+window   : MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC) -> 9 rows: [30, 20] [31, 20] [32, 3] [33, 20] [34, 20] [35, 20] [36, 20] [37, 20] [38, 3]
+self-join: 9 rows: [30, 20] [31, 20] [32, 4] [33, 20] [34, 20] [35, 20] [36, 20] [37, 20] [38, 3]
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | LAG | +13669s
+window   : LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) -> 9 rows: [30, 20] [31, 3] [32, 3] [33, 20] [34, 12] [35, 19] [36, 19] [37, 19] [38, NULL]
+self-join: 9 rows: [30, 20] [31, 4] [32, 3] [33, 20] [34, 12] [35, 19] [36, 19] [37, 19] [38, NULL]
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) - 1) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +13669s
+window   : MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 2 PRECEDING AND 1 FOLLOWING) -> 4 rows: [31, 20] [32, 3] [33, 20] [35, 12]
+self-join: 4 rows: [31, 20] [32, 4] [33, 20] [35, 12]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 2 PRECEDING AND 1 FOLLOWING) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) BETWEEN -2 AND 1) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +13669s
+window   : SUM((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC) -> 9 rows: [30, 65] [31, 26] [32, 6] [33, 46] [34, 128] [35, 115] [36, 103] [37, 84] [38, 3]
+self-join: 9 rows: [30, 66] [31, 27] [32, 7] [33, 47] [34, 129] [35, 116] [36, 104] [37, 85] [38, 3]
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, SUM((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND 1=1 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | LEAD | +13669s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) -> 9 rows: [30, 19] [31, 20] [32, 20] [33, 19] [34, NULL] [35, 13] [36, 12] [37, 19] [38, 3]
+self-join: 9 rows: [30, 19] [31, 20] [32, 20] [33, 19] [34, NULL] [35, 13] [36, 12] [37, 19] [38, 4]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | LAG | +13669s
+window   : LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) -> 9 rows: [30, 19] [31, 20] [32, 20] [33, 19] [34, NULL] [35, 13] [36, 12] [37, 19] [38, 3]
+self-join: 9 rows: [30, 19] [31, 20] [32, 20] [33, 19] [34, NULL] [35, 13] [36, 12] [37, 19] [38, 4]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) - 1) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | LAG | +13669s
+window   : LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) -> 9 rows: [30, 20] [31, 3] [32, 3] [33, 20] [34, 12] [35, 19] [36, 19] [37, 19] [38, NULL]
+self-join: 9 rows: [30, 20] [31, 4] [32, 3] [33, 20] [34, 12] [35, 19] [36, 19] [37, 19] [38, NULL]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) - 1) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +13669s
+window   : MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC) -> 4 rows: [31, 20] [32, 3] [33, 20] [35, 20]
+self-join: 4 rows: [31, 20] [32, 4] [33, 20] [35, 20]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +13669s
+window   : MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0) -> 9 rows: [30, 19] [31, 20] [32, 3] [33, 20] [34, 13] [35, 12] [36, 19] [37, 19] [38, 3]
+self-join: 9 rows: [30, 19] [31, 20] [32, 4] [33, 20] [34, 13] [35, 12] [36, 19] [37, 19] [38, 3]
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND ((wb.c0 < t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +13669s
+window   : MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid ROWS BETWEEN 1 FOLLOWING AND 2 FOLLOWING) -> 9 rows: [30, 20] [31, 3] [32, 3] [33, 3] [34, 12] [35, 19] [36, 19] [37, 19] [38, NULL]
+self-join: 9 rows: [30, 20] [31, 3] [32, 3] [33, 4] [34, 12] [35, 19] [36, 19] [37, 19] [38, NULL]
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid ROWS BETWEEN 1 FOLLOWING AND 2 FOLLOWING) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) BETWEEN 1 AND 2) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +13669s
+window   : AVG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN 1 FOLLOWING AND 1 FOLLOWING) -> 9 rows: [30, 19.0] [31, 20.0] [32, 20.0] [33, 19.0] [34, NULL] [35, 13.0] [36, 12.0] [37, 19.0] [38, 3.0]
+self-join: 9 rows: [30, 19.0] [31, 20.0] [32, 20.0] [33, 19.0] [34, NULL] [35, 13.0] [36, 12.0] [37, 19.0] [38, 4.0]
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, AVG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN 1 FOLLOWING AND 1 FOLLOWING) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) BETWEEN 1 AND 1) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +13669s
+window   : FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid) -> 9 rows: [30, 19] [31, 20] [32, 3] [33, 20] [34, 13] [35, 12] [36, 19] [37, 19] [38, 3]
+self-join: 9 rows: [30, 19] [31, 20] [32, 4] [33, 20] [34, 13] [35, 12] [36, 19] [37, 19] [38, 3]
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +13669s
+window   : FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) -> 9 rows: [30, 19] [31, 20] [32, 3] [33, 20] [34, 13] [35, 12] [36, 19] [37, 19] [38, 3]
+self-join: 9 rows: [30, 19] [31, 20] [32, 4] [33, 20] [34, 13] [35, 12] [36, 19] [37, 19] [38, 3]
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +13669s
+window   : AVG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) -> 9 rows: [30, 19.0] [31, 20.0] [32, 3.0] [33, 20.0] [34, 13.0] [35, 12.0] [36, 19.0] [37, 19.0] [38, 3.0]
+self-join: 9 rows: [30, 19.0] [31, 20.0] [32, 4.0] [33, 20.0] [34, 13.0] [35, 12.0] [36, 19.0] [37, 19.0] [38, 3.0]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, AVG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | LEAD | +17049s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) -> 8 rows: [0, 3] [1, 3] [2, 3] [3, 3] [4, NULL] [5, 12] [6, 3] [7, 9]
+self-join: 8 rows: [0, 4] [1, 4] [2, 3] [3, 4] [4, NULL] [5, 12] [6, 3] [7, 9]
+SELECT COUNT(*) FROM t0 WHERE t0.rowid IS NOT NULL;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) FROM t0 WHERE t0.rowid IS NOT NULL;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.rowid IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.rowid IS NOT NULL) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.rowid IS NOT NULL) AND 1=1 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE t0.rowid IS NOT NULL;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +20441s
+window   : MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) -> 14 rows: [28, 3] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+self-join: 14 rows: [28, 4] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +20441s
+window   : AVG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC) -> 14 rows: [28, 9.8] [29, 9.444444444444445] [30, 10.083333333333334] [31, 9.833333333333334] [32, 9.909090909090908] [33, 12.0] [34, 12.0] [35, 9.7] [36, 10.0] [37, 12.0] [38, 10.23076923076923] [39, 10.125] ...
+self-join: 14 rows: [28, 10.0] [29, 9.555555555555555] [30, 10.166666666666666] [31, 10.0] [32, 10.0] [33, 12.0] [34, 12.0] [35, 9.8] [36, 10.142857142857142] [37, 12.0] [38, 10.307692307692308] [39, 10.25] ...
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, AVG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +20441s
+window   : MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) -> 14 rows: [28, 3] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+self-join: 14 rows: [28, 4] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | LEAD | +20441s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) -> 14 rows: [28, 10] [29, 12] [30, 12] [31, 11] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 10] [38, 13] [39, 4] ...
+self-join: 14 rows: [28, 10] [29, 12] [30, 12] [31, 11] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 10] [38, 13] [39, 4] ...
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +20441s
+window   : MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) -> 11 rows: [28, 3] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [37, 12] [38, 12] [41, 10]
+self-join: 11 rows: [28, 4] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [37, 12] [38, 12] [41, 10]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | LEAD | +20442s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) -> 14 rows: [28, 10] [29, 11] [30, 12] [31, 3] [32, 12] [33, 12] [34, NULL] [35, 4] [36, 10] [37, 12] [38, 12] [39, 11] ...
+self-join: 14 rows: [28, 10] [29, 11] [30, 12] [31, 4] [32, 12] [33, 12] [34, NULL] [35, 4] [36, 10] [37, 12] [38, 12] [39, 11] ...
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +20442s
+window   : MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) -> 14 rows: [28, 3] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+self-join: 14 rows: [28, 4] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +20442s
+window   : SUM((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) -> 14 rows: [28, 3] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+self-join: 14 rows: [28, 4] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, SUM((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +20442s
+window   : FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) -> 14 rows: [28, 3] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+self-join: 14 rows: [28, 4] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | LEAD | +20442s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) -> 14 rows: [28, 10] [29, 11] [30, 12] [31, 3] [32, 12] [33, 12] [34, NULL] [35, 4] [36, 10] [37, 12] [38, 12] [39, 11] ...
+self-join: 14 rows: [28, 10] [29, 11] [30, 12] [31, 4] [32, 12] [33, 12] [34, NULL] [35, 4] [36, 10] [37, 12] [38, 12] [39, 11] ...
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | LEAD | +20442s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) -> 14 rows: [28, 10] [29, 12] [30, 12] [31, 11] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 10] [38, 13] [39, 4] ...
+self-join: 14 rows: [28, 10] [29, 12] [30, 12] [31, 11] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 10] [38, 13] [39, 4] ...
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | LEAD | +20442s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) -> 14 rows: [28, 10] [29, 12] [30, 12] [31, 11] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 10] [38, 13] [39, 4] ...
+self-join: 14 rows: [28, 10] [29, 12] [30, 12] [31, 11] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 10] [38, 13] [39, 4] ...
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +20442s
+window   : MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) -> 14 rows: [28, 3] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+self-join: 14 rows: [28, 4] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | LEAD | +20442s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) -> 14 rows: [28, 10] [29, 11] [30, 12] [31, 3] [32, 12] [33, 12] [34, NULL] [35, 4] [36, 10] [37, 12] [38, 12] [39, 11] ...
+self-join: 14 rows: [28, 10] [29, 11] [30, 12] [31, 4] [32, 12] [33, 12] [34, NULL] [35, 4] [36, 10] [37, 12] [38, 12] [39, 11] ...
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +20442s
+window   : FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) -> 11 rows: [28, 3] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [37, 12] [38, 12] [41, 10]
+self-join: 11 rows: [28, 4] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [37, 12] [38, 12] [41, 10]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | LAG | +20442s
+window   : LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) -> 14 rows: [28, 10] [29, 11] [30, 12] [31, 3] [32, 12] [33, 12] [34, NULL] [35, 4] [36, 10] [37, 12] [38, 12] [39, 11] ...
+self-join: 14 rows: [28, 10] [29, 11] [30, 12] [31, 4] [32, 12] [33, 12] [34, NULL] [35, 4] [36, 10] [37, 12] [38, 12] [39, 11] ...
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) - 1) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +20442s
+window   : FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid) -> 14 rows: [28, 3] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+self-join: 14 rows: [28, 4] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, FIRST_VALUE((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +20442s
+window   : SUM((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0) -> 11 rows: [28, 3] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [37, 12] [38, 12] [41, 10]
+self-join: 11 rows: [28, 4] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [37, 12] [38, 12] [41, 10]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, SUM((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND ((wb.c0 < t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +20442s
+window   : MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) -> 14 rows: [28, 3] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+self-join: 14 rows: [28, 4] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +20442s
+window   : MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN 3 PRECEDING AND 3 FOLLOWING) -> 14 rows: [28, 3] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+self-join: 14 rows: [28, 4] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN 3 PRECEDING AND 3 FOLLOWING) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) BETWEEN -3 AND 3) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +20443s
+window   : MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 3 PRECEDING AND 2 FOLLOWING) -> 14 rows: [28, 3] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+self-join: 14 rows: [28, 4] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 3 PRECEDING AND 2 FOLLOWING) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) BETWEEN -3 AND 2) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | LEAD | +20443s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) -> 14 rows: [28, 10] [29, 11] [30, 12] [31, 3] [32, 12] [33, 12] [34, NULL] [35, 4] [36, 10] [37, 12] [38, 12] [39, 11] ...
+self-join: 14 rows: [28, 10] [29, 11] [30, 12] [31, 4] [32, 12] [33, 12] [34, NULL] [35, 4] [36, 10] [37, 12] [38, 12] [39, 11] ...
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +20443s
+window   : MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0) -> 14 rows: [28, 3] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+self-join: 14 rows: [28, 4] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 12] [38, 12] [39, 11] ...
+SELECT COUNT(*) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0) FROM t0 WHERE t0.c0 IS NOT NULL;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND ((wb.c0 < t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE t0.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | LEAD | +20443s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) -> 11 rows: [28, 10] [29, 10] [30, 12] [31, 3] [32, 12] [33, 12] [34, NULL] [35, 4] [37, 12] [38, 12] [41, 12]
+self-join: 11 rows: [28, 10] [29, 10] [30, 12] [31, 4] [32, 12] [33, 12] [34, NULL] [35, 4] [37, 12] [38, 12] [41, 12]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | LEAD | +20443s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) -> 14 rows: [28, 10] [29, 12] [30, 12] [31, 11] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 10] [38, 13] [39, 4] ...
+self-join: 14 rows: [28, 10] [29, 12] [30, 12] [31, 11] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 10] [38, 13] [39, 4] ...
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | LEAD | +20443s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) -> 14 rows: [28, 10] [29, 11] [30, 12] [31, 3] [32, 12] [33, 12] [34, NULL] [35, 4] [36, 10] [37, 12] [38, 12] [39, 11] ...
+self-join: 14 rows: [28, 10] [29, 11] [30, 12] [31, 4] [32, 12] [33, 12] [34, NULL] [35, 4] [36, 10] [37, 12] [38, 12] [39, 11] ...
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | LAG | +20443s
+window   : LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) -> 14 rows: [28, 10] [29, 12] [30, 12] [31, 11] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 10] [38, 13] [39, 4] ...
+self-join: 14 rows: [28, 10] [29, 12] [30, 12] [31, 11] [32, 12] [33, 12] [34, 12] [35, 12] [36, 11] [37, 10] [38, 13] [39, 4] ...
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) - 1) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +20443s
+window   : MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid ROWS BETWEEN CURRENT ROW AND 2 FOLLOWING) -> 14 rows: [28, 3] [29, 4] [30, 12] [31, 3] [32, 4] [33, 12] [34, 12] [35, 4] [36, 3] [37, 12] [38, 12] [39, 10] ...
+self-join: 14 rows: [28, 4] [29, 4] [30, 12] [31, 4] [32, 4] [33, 12] [34, 12] [35, 4] [36, 4] [37, 12] [38, 12] [39, 10] ...
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, MIN((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid ROWS BETWEEN CURRENT ROW AND 2 FOLLOWING) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) BETWEEN 0 AND 2) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +20443s
+window   : MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 3 PRECEDING AND 3 FOLLOWING) -> 11 rows: [28, 3] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [37, 12] [38, 12] [41, 10]
+self-join: 11 rows: [28, 4] [29, 4] [30, 12] [31, 10] [32, 12] [33, 12] [34, 12] [35, 12] [37, 12] [38, 12] [41, 10]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, MAX((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 3 PRECEDING AND 3 FOLLOWING) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) BETWEEN -3 AND 3) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +22803s
+window   : AVG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) -> 1 rows: [2, 3.0]
+self-join: 1 rows: [2, 4.0]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, AVG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND ((wb.c0 < t1.c0 OR (wb.c0 IS NOT NULL AND t1.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t1.c0)) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +22803s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) -> 1 rows: [2, 3]
+self-join: 1 rows: [2, 4]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | LEAD | +22803s
+window   : LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) -> 3 rows: [0, NULL] [1, 3] [2, 19]
+self-join: 3 rows: [0, NULL] [1, 4] [2, 19]
+SELECT COUNT(*) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) + 1) FROM t1 WHERE t1.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +22803s
+window   : AVG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC) -> 1 rows: [2, 3.0]
+self-join: 1 rows: [2, 4.0]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, AVG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND ((wb.c0 > t1.c0 OR (wb.c0 IS NOT NULL AND t1.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t1.c0)) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | LAG | +22804s
+window   : LAG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC, t1.rowid) -> 3 rows: [0, NULL] [1, 3] [2, 19]
+self-join: 3 rows: [0, NULL] [1, 4] [2, 19]
+SELECT COUNT(*) FROM t1 WHERE 1=1;
+SELECT t1.rowid, LAG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC, t1.rowid) FROM t1 WHERE 1=1;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t1 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 > t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) - 1) FROM t1 WHERE 1=1;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +22804s
+window   : SUM((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.rowid ROWS BETWEEN 3 PRECEDING AND CURRENT ROW) -> 1 rows: [2, 3]
+self-join: 1 rows: [2, 4]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, SUM((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.rowid ROWS BETWEEN 3 PRECEDING AND CURRENT ROW) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.c0 < t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) BETWEEN -3 AND 0) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +22804s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC, t1.rowid) -> 1 rows: [2, 3]
+self-join: 1 rows: [2, 4]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC, t1.rowid) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +22804s
+window   : MIN((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) -> 3 rows: [0, 19] [1, 13] [2, 3]
+self-join: 3 rows: [0, 19] [1, 13] [2, 4]
+SELECT COUNT(*) FROM t1 WHERE 1=1;
+SELECT t1.rowid, MIN((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) FROM t1 WHERE 1=1;
+SELECT t1.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND ((wb.c0 < t1.c0 OR (wb.c0 IS NOT NULL AND t1.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t1.c0)) FROM t1 WHERE 1=1;
+
+==== duckdb SELFJOIN | LEAD | +22804s
+window   : LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC, t1.rowid) -> 3 rows: [0, 3] [1, NULL] [2, 13]
+self-join: 3 rows: [0, 4] [1, NULL] [2, 13]
+SELECT COUNT(*) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC, t1.rowid) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 > t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) + 1) FROM t1 WHERE t1.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | LAG | +22804s
+window   : LAG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) -> 3 rows: [0, 3] [1, NULL] [2, 13]
+self-join: 3 rows: [0, 4] [1, NULL] [2, 13]
+SELECT COUNT(*) FROM t1 WHERE 1=1;
+SELECT t1.rowid, LAG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) FROM t1 WHERE 1=1;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t1 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) - 1) FROM t1 WHERE 1=1;
+
+==== duckdb SELFJOIN | LAG | +22804s
+window   : LAG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) -> 3 rows: [0, 3] [1, NULL] [2, 13]
+self-join: 3 rows: [0, 4] [1, NULL] [2, 13]
+SELECT COUNT(*) FROM t1 WHERE 1=1;
+SELECT t1.rowid, LAG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) FROM t1 WHERE 1=1;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t1 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) - 1) FROM t1 WHERE 1=1;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +22804s
+window   : MAX((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) -> 3 rows: [0, 19] [1, 13] [2, 3]
+self-join: 3 rows: [0, 19] [1, 13] [2, 4]
+SELECT COUNT(*) FROM t1 WHERE 1=1;
+SELECT t1.rowid, MAX((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) FROM t1 WHERE 1=1;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND ((wb.c0 < t1.c0 OR (wb.c0 IS NOT NULL AND t1.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t1.c0)) FROM t1 WHERE 1=1;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +22804s
+window   : AVG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC) -> 1 rows: [2, 3.0]
+self-join: 1 rows: [2, 4.0]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, AVG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND ((wb.c0 > t1.c0 OR (wb.c0 IS NOT NULL AND t1.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t1.c0)) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +22804s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid) -> 3 rows: [0, 19] [1, 13] [2, 3]
+self-join: 3 rows: [0, 19] [1, 13] [2, 4]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +22804s
+window   : SUM((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.rowid ROWS BETWEEN CURRENT ROW AND 2 FOLLOWING) -> 1 rows: [2, 3]
+self-join: 1 rows: [2, 4]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, SUM((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.rowid ROWS BETWEEN CURRENT ROW AND 2 FOLLOWING) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.c0 < t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) BETWEEN 0 AND 2) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | LAG | +22804s
+window   : LAG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) -> 3 rows: [0, 3] [1, NULL] [2, 13]
+self-join: 3 rows: [0, 4] [1, NULL] [2, 13]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, LAG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 < t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) - 1) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +22804s
+window   : AVG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid ROWS BETWEEN 2 PRECEDING AND 1 FOLLOWING) -> 3 rows: [0, 19.0] [1, 13.0] [2, 3.0]
+self-join: 3 rows: [0, 19.0] [1, 13.0] [2, 4.0]
+SELECT COUNT(*) FROM t1 WHERE 1=1;
+SELECT t1.rowid, AVG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid ROWS BETWEEN 2 PRECEDING AND 1 FOLLOWING) FROM t1 WHERE 1=1;
+SELECT t1.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t1 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.c0 > t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) BETWEEN -2 AND 1) FROM t1 WHERE 1=1;
+
+==== duckdb SELFJOIN | LEAD | +22804s
+window   : LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) -> 3 rows: [0, NULL] [1, 3] [2, 19]
+self-join: 3 rows: [0, NULL] [1, 4] [2, 19]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 < t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) + 1) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | LAG | +22805s
+window   : LAG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) -> 3 rows: [0, 3] [1, NULL] [2, 13]
+self-join: 3 rows: [0, 4] [1, NULL] [2, 13]
+SELECT COUNT(*) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, LAG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) - 1) FROM t1 WHERE t1.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +22805s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.rowid) -> 3 rows: [0, 19] [1, 13] [2, 3]
+self-join: 3 rows: [0, 19] [1, 13] [2, 4]
+SELECT COUNT(*) FROM t1 WHERE 1=1;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.rowid) FROM t1 WHERE 1=1;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE 1=1;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +22805s
+window   : MIN((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) -> 3 rows: [0, 19] [1, 13] [2, 3]
+self-join: 3 rows: [0, 19] [1, 13] [2, 4]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, MIN((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND ((wb.c0 < t1.c0 OR (wb.c0 IS NOT NULL AND t1.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t1.c0)) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +22805s
+window   : AVG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC, t1.rowid ROWS BETWEEN 2 PRECEDING AND 3 FOLLOWING) -> 3 rows: [0, 11.666666666666666] [1, 11.666666666666666] [2, 11.666666666666666]
+self-join: 3 rows: [0, 12.0] [1, 12.0] [2, 12.0]
+SELECT COUNT(*) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, AVG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC, t1.rowid ROWS BETWEEN 2 PRECEDING AND 3 FOLLOWING) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 > t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) BETWEEN -2 AND 3) FROM t1 WHERE t1.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | LEAD | +22805s
+window   : LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) -> 3 rows: [0, NULL] [1, 3] [2, 19]
+self-join: 3 rows: [0, NULL] [1, 4] [2, 19]
+SELECT COUNT(*) FROM t1 WHERE 1=1;
+SELECT t1.rowid, LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) FROM t1 WHERE 1=1;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t1 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) + 1) FROM t1 WHERE 1=1;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +22805s
+window   : SUM((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid ROWS BETWEEN CURRENT ROW AND 3 FOLLOWING) -> 3 rows: [0, 19] [1, 35] [2, 22]
+self-join: 3 rows: [0, 19] [1, 36] [2, 23]
+SELECT COUNT(*) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, SUM((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid ROWS BETWEEN CURRENT ROW AND 3 FOLLOWING) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) BETWEEN 0 AND 3) FROM t1 WHERE t1.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +22805s
+window   : MAX((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC) -> 1 rows: [2, 3]
+self-join: 1 rows: [2, 4]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, MAX((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wb.c0 > t1.c0 OR (wb.c0 IS NOT NULL AND t1.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t1.c0)) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | LAG | +22805s
+window   : LAG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) -> 3 rows: [0, 3] [1, NULL] [2, 13]
+self-join: 3 rows: [0, 4] [1, NULL] [2, 13]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, LAG((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 < t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) - 1) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +22805s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) -> 1 rows: [2, 3]
+self-join: 1 rows: [2, 4]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +22805s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) -> 1 rows: [2, 3]
+self-join: 1 rows: [2, 4]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +22805s
+window   : SUM((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.rowid ROWS BETWEEN 3 PRECEDING AND 1 FOLLOWING) -> 3 rows: [0, 19] [1, 13] [2, 3]
+self-join: 3 rows: [0, 19] [1, 13] [2, 4]
+SELECT COUNT(*) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, SUM((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.rowid ROWS BETWEEN 3 PRECEDING AND 1 FOLLOWING) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.c0 < t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) BETWEEN -3 AND 1) FROM t1 WHERE t1.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +22805s
+window   : MAX((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC, t1.rowid ROWS BETWEEN 1 FOLLOWING AND 1 FOLLOWING) -> 3 rows: [0, 3] [1, NULL] [2, 13]
+self-join: 3 rows: [0, 4] [1, NULL] [2, 13]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, MAX((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0 DESC, t1.rowid ROWS BETWEEN 1 FOLLOWING AND 1 FOLLOWING) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) BETWEEN 1 AND 1) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | LAG | +25483s
+window   : LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) -> 12 rows: [0, 3] [1, 11] [2, 11] [3, NULL] [4, 3] [5, 3] [6, 12] [7, 13] [8, 3] [9, 3] [10, 11] [11, 3]
+self-join: 12 rows: [0, 4] [1, 11] [2, 11] [3, NULL] [4, 3] [5, 3] [6, 12] [7, 13] [8, 3] [9, 3] [10, 11] [11, 3]
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0, t0.rowid) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) - 1) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +25484s
+window   : AVG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) -> 11 rows: [0, 3.0] [1, 11.0] [2, 3.0] [3, 13.0] [4, 3.0] [5, 11.0] [6, 11.0] [7, 12.0] [8, 3.0] [9, 3.0] [11, 3.0]
+self-join: 11 rows: [0, 3.0] [1, 11.0] [2, 3.3333333333333335] [3, 13.0] [4, 3.0] [5, 11.0] [6, 11.0] [7, 12.0] [8, 3.3333333333333335] [9, 3.3333333333333335] [11, 3.0]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, AVG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND ((wb.c0 > t0.c0 OR (wb.c0 IS NOT NULL AND t0.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t0.c0)) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | LEAD | +25484s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) -> 11 rows: [0, 3] [1, 11] [2, 3] [3, NULL] [4, 3] [5, 3] [6, 12] [7, 13] [8, 3] [9, 11] [11, 3]
+self-join: 11 rows: [0, 3] [1, 11] [2, 3] [3, NULL] [4, 3] [5, 3] [6, 12] [7, 13] [8, 4] [9, 11] [11, 3]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | LAG | +25484s
+window   : LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) -> 11 rows: [0, 11] [1, NULL] [2, 3] [3, 12] [4, 3] [5, 11] [6, 3] [7, 11] [8, 3] [9, 3] [11, 3]
+self-join: 11 rows: [0, 11] [1, NULL] [2, 3] [3, 12] [4, 3] [5, 11] [6, 4] [7, 11] [8, 3] [9, 3] [11, 3]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, LAG((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) - 1) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | LEAD | +25485s
+window   : LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) -> 11 rows: [0, 3] [1, NULL] [2, 3] [3, NULL] [4, 3] [5, NULL] [6, NULL] [7, NULL] [8, 3] [9, NULL] [11, NULL]
+self-join: 11 rows: [0, 3] [1, NULL] [2, 3] [3, NULL] [4, 3] [5, NULL] [6, NULL] [7, NULL] [8, 4] [9, NULL] [11, NULL]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, LEAD((length(CAST(t0.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t0.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.c0 > t0.c0 OR (wc.c0 IS NOT NULL AND t0.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid < t0.rowid))))) + 1) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +26188s
+window   : FIRST_VALUE((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0 DESC, t49.rowid) -> 13 rows: [37, 10] [38, 3] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+self-join: 13 rows: [37, 10] [38, 4] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+SELECT COUNT(*) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, FIRST_VALUE((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0 DESC, t49.rowid) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t49.c0 AND (SELECT COUNT(*) FROM t49 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t49 WHERE t49.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +26188s
+window   : MAX((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0) -> 8 rows: [37, 10] [38, 3] [41, 12] [42, 12] [44, 10] [45, 10] [46, 12] [48, 12]
+self-join: 8 rows: [37, 10] [38, 4] [41, 12] [42, 12] [44, 10] [45, 10] [46, 12] [48, 12]
+SELECT COUNT(*) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t49.rowid, MAX((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t49.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t49.c0 AND ((wb.c0 < t49.c0 OR (wb.c0 IS NOT NULL AND t49.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t49.c0)) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +26188s
+window   : MIN((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0, t49.rowid ROWS BETWEEN 1 PRECEDING AND 3 FOLLOWING) -> 13 rows: [37, 10] [38, 3] [39, 12] [40, 3] [41, 10] [42, 9] [43, 3] [44, 10] [45, 3] [46, 10] [47, 10] [48, 12] ...
+self-join: 13 rows: [37, 10] [38, 4] [39, 12] [40, 4] [41, 10] [42, 9] [43, 4] [44, 10] [45, 4] [46, 10] [47, 10] [48, 12] ...
+SELECT COUNT(*) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, MIN((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0, t49.rowid ROWS BETWEEN 1 PRECEDING AND 3 FOLLOWING) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t49 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t49 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < t49.c0 OR (wc.c0 IS NOT NULL AND t49.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.rowid < t49.rowid))))) BETWEEN -1 AND 3) FROM t49 WHERE t49.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +26189s
+window   : MIN((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0 DESC, t49.rowid ROWS BETWEEN 3 PRECEDING AND 3 FOLLOWING) -> 13 rows: [37, 10] [38, 3] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+self-join: 13 rows: [37, 10] [38, 4] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+SELECT COUNT(*) FROM t49 WHERE 1=1;
+SELECT t49.rowid, MIN((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0 DESC, t49.rowid ROWS BETWEEN 3 PRECEDING AND 3 FOLLOWING) FROM t49 WHERE 1=1;
+SELECT t49.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t49.c0 AND (SELECT COUNT(*) FROM t49 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t49 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.c0 > t49.c0 OR (wc.c0 IS NOT NULL AND t49.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.rowid < t49.rowid))))) BETWEEN -3 AND 3) FROM t49 WHERE 1=1;
+
+==== duckdb SELFJOIN | LAG | +26189s
+window   : LAG((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0, t49.rowid) -> 13 rows: [37, 10] [38, 11] [39, NULL] [40, 10] [41, 13] [42, 9] [43, 11] [44, 12] [45, 10] [46, 12] [47, 13] [48, 12] ...
+self-join: 13 rows: [37, 10] [38, 11] [39, NULL] [40, 10] [41, 13] [42, 9] [43, 11] [44, 12] [45, 10] [46, 12] [47, 13] [48, 12] ...
+SELECT COUNT(*) FROM t49 WHERE 1=1;
+SELECT t49.rowid, LAG((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0, t49.rowid) FROM t49 WHERE 1=1;
+SELECT t49.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t49 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t49 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < t49.c0 OR (wc.c0 IS NOT NULL AND t49.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.rowid < t49.rowid))))) - 1) FROM t49 WHERE 1=1;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +26189s
+window   : AVG((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0 DESC) -> 13 rows: [37, 9.75] [38, 9.0] [39, 10.615384615384615] [40, 9.666666666666666] [41, 10.181818181818182] [42, 12.0] [43, 9.4] [44, 9.777777777777779] [45, 9.714285714285714] [46, 10.0] [47, 10.416666666666666] [48, 12.0] ...
+self-join: 13 rows: [37, 9.875] [38, 9.25] [39, 10.692307692307692] [40, 9.833333333333334] [41, 10.272727272727273] [42, 12.0] [43, 9.6] [44, 9.88888888888889] [45, 9.857142857142858] [46, 10.1] [47, 10.5] [48, 12.0] ...
+SELECT COUNT(*) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t49.rowid, AVG((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0 DESC) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t49.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wb.c0 > t49.c0 OR (wb.c0 IS NOT NULL AND t49.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t49.c0)) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +26189s
+window   : SUM((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0 DESC) -> 13 rows: [37, 10] [38, 3] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+self-join: 13 rows: [37, 10] [38, 4] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+SELECT COUNT(*) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, SUM((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0 DESC) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t49.c0 AND ((wb.c0 > t49.c0 OR (wb.c0 IS NOT NULL AND t49.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t49.c0)) FROM t49 WHERE t49.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | LAG | +26189s
+window   : LAG((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0 DESC, t49.rowid) -> 13 rows: [37, 10] [38, 9] [39, 13] [40, 11] [41, 12] [42, 12] [43, 3] [44, 10] [45, 11] [46, 10] [47, 12] [48, NULL] ...
+self-join: 13 rows: [37, 10] [38, 9] [39, 13] [40, 11] [41, 12] [42, 12] [43, 4] [44, 10] [45, 11] [46, 10] [47, 12] [48, NULL] ...
+SELECT COUNT(*) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, LAG((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0 DESC, t49.rowid) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t49 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t49 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 > t49.c0 OR (wc.c0 IS NOT NULL AND t49.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.rowid < t49.rowid))))) - 1) FROM t49 WHERE t49.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +26189s
+window   : SUM((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0, t49.rowid ROWS BETWEEN 3 PRECEDING AND 3 FOLLOWING) -> 13 rows: [37, 10] [38, 3] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+self-join: 13 rows: [37, 10] [38, 4] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+SELECT COUNT(*) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t49.rowid, SUM((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0, t49.rowid ROWS BETWEEN 3 PRECEDING AND 3 FOLLOWING) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t49.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t49.c0 AND (SELECT COUNT(*) FROM t49 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t49 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.c0 < t49.c0 OR (wc.c0 IS NOT NULL AND t49.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.rowid < t49.rowid))))) BETWEEN -3 AND 3) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +26189s
+window   : FIRST_VALUE((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0, t49.rowid) -> 8 rows: [37, 10] [38, 3] [41, 12] [42, 12] [44, 10] [45, 10] [46, 12] [48, 12]
+self-join: 8 rows: [37, 10] [38, 4] [41, 12] [42, 12] [44, 10] [45, 10] [46, 12] [48, 12]
+SELECT COUNT(*) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t49.rowid, FIRST_VALUE((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0, t49.rowid) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t49.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t49.c0 AND (SELECT COUNT(*) FROM t49 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | LEAD | +26189s
+window   : LEAD((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0 DESC, t49.rowid) -> 13 rows: [37, 10] [38, 11] [39, NULL] [40, 10] [41, 13] [42, 9] [43, 11] [44, 12] [45, 10] [46, 12] [47, 13] [48, 12] ...
+self-join: 13 rows: [37, 10] [38, 11] [39, NULL] [40, 10] [41, 13] [42, 9] [43, 11] [44, 12] [45, 10] [46, 12] [47, 13] [48, 12] ...
+SELECT COUNT(*) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t49.rowid, LEAD((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0 DESC, t49.rowid) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t49.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t49 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t49 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 > t49.c0 OR (wc.c0 IS NOT NULL AND t49.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.rowid < t49.rowid))))) + 1) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +26189s
+window   : MAX((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0, t49.rowid ROWS BETWEEN 3 PRECEDING AND 2 FOLLOWING) -> 13 rows: [37, 10] [38, 3] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+self-join: 13 rows: [37, 10] [38, 4] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+SELECT COUNT(*) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t49.rowid, MAX((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0, t49.rowid ROWS BETWEEN 3 PRECEDING AND 2 FOLLOWING) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t49.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t49.c0 AND (SELECT COUNT(*) FROM t49 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t49 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.c0 < t49.c0 OR (wc.c0 IS NOT NULL AND t49.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.rowid < t49.rowid))))) BETWEEN -3 AND 2) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +26189s
+window   : AVG((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0, t49.rowid ROWS BETWEEN 3 PRECEDING AND 2 PRECEDING) -> 13 rows: [37, 12.0] [38, 10.5] [39, NULL] [40, 10.0] [41, 13.0] [42, 7.0] [43, 10.0] [44, 12.5] [45, 11.0] [46, 13.0] [47, NULL] [48, 6.0] ...
+self-join: 13 rows: [37, 12.0] [38, 10.5] [39, NULL] [40, 10.0] [41, 13.0] [42, 7.5] [43, 10.0] [44, 12.5] [45, 11.0] [46, 13.0] [47, NULL] [48, 6.5] ...
+SELECT COUNT(*) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, AVG((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0, t49.rowid ROWS BETWEEN 3 PRECEDING AND 2 PRECEDING) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t49 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t49 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < t49.c0 OR (wc.c0 IS NOT NULL AND t49.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.rowid < t49.rowid))))) BETWEEN -3 AND -2) FROM t49 WHERE t49.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +26189s
+window   : MIN((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0 DESC, t49.rowid ROWS BETWEEN 2 PRECEDING AND 2 PRECEDING) -> 13 rows: [37, 11] [38, 12] [39, 12] [40, 3] [41, 10] [42, NULL] [43, 9] [44, 10] [45, 11] [46, 10] [47, 12] [48, NULL] ...
+self-join: 13 rows: [37, 11] [38, 12] [39, 12] [40, 4] [41, 10] [42, NULL] [43, 9] [44, 10] [45, 11] [46, 10] [47, 12] [48, NULL] ...
+SELECT COUNT(*) FROM t49 WHERE 1=1;
+SELECT t49.rowid, MIN((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0 DESC, t49.rowid ROWS BETWEEN 2 PRECEDING AND 2 PRECEDING) FROM t49 WHERE 1=1;
+SELECT t49.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t49 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t49 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 > t49.c0 OR (wc.c0 IS NOT NULL AND t49.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.rowid < t49.rowid))))) BETWEEN -2 AND -2) FROM t49 WHERE 1=1;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +26189s
+window   : FIRST_VALUE((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0, t49.rowid) -> 13 rows: [37, 10] [38, 3] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+self-join: 13 rows: [37, 10] [38, 4] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+SELECT COUNT(*) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t49.rowid, FIRST_VALUE((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0, t49.rowid) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t49.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t49.c0 AND (SELECT COUNT(*) FROM t49 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +26190s
+window   : MAX((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0 DESC, t49.rowid ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) -> 13 rows: [37, 10] [38, 3] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+self-join: 13 rows: [37, 10] [38, 4] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+SELECT COUNT(*) FROM t49 WHERE 1=1;
+SELECT t49.rowid, MAX((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0 DESC, t49.rowid ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM t49 WHERE 1=1;
+SELECT t49.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t49.c0 AND (SELECT COUNT(*) FROM t49 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t49 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.c0 > t49.c0 OR (wc.c0 IS NOT NULL AND t49.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.rowid < t49.rowid))))) BETWEEN -1 AND 0) FROM t49 WHERE 1=1;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +26190s
+window   : SUM((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0, t49.rowid ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) -> 8 rows: [37, 10] [38, 3] [41, 12] [42, 12] [44, 10] [45, 10] [46, 12] [48, 12]
+self-join: 8 rows: [37, 10] [38, 4] [41, 12] [42, 12] [44, 10] [45, 10] [46, 12] [48, 12]
+SELECT COUNT(*) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t49.rowid, SUM((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0, t49.rowid ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t49.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t49.c0 AND (SELECT COUNT(*) FROM t49 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t49 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.c0 < t49.c0 OR (wc.c0 IS NOT NULL AND t49.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.rowid < t49.rowid))))) BETWEEN -2 AND 0) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +26190s
+window   : SUM((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0, t49.rowid ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) -> 13 rows: [37, 10] [38, 3] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+self-join: 13 rows: [37, 10] [38, 4] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+SELECT COUNT(*) FROM t49 WHERE 1=1;
+SELECT t49.rowid, SUM((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0, t49.rowid ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM t49 WHERE 1=1;
+SELECT t49.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t49.c0 AND (SELECT COUNT(*) FROM t49 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t49 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.c0 < t49.c0 OR (wc.c0 IS NOT NULL AND t49.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.rowid < t49.rowid))))) BETWEEN -1 AND 0) FROM t49 WHERE 1=1;
+
+==== duckdb SELFJOIN | LEAD | +26190s
+window   : LEAD((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0, t49.rowid) -> 13 rows: [37, 10] [38, 9] [39, 13] [40, 11] [41, 12] [42, 12] [43, 3] [44, 10] [45, 11] [46, 10] [47, 12] [48, NULL] ...
+self-join: 13 rows: [37, 10] [38, 9] [39, 13] [40, 11] [41, 12] [42, 12] [43, 4] [44, 10] [45, 11] [46, 10] [47, 12] [48, NULL] ...
+SELECT COUNT(*) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, LEAD((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0, t49.rowid) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t49 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t49 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < t49.c0 OR (wc.c0 IS NOT NULL AND t49.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.rowid < t49.rowid))))) + 1) FROM t49 WHERE t49.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +26190s
+window   : FIRST_VALUE((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0 DESC, t49.rowid) -> 13 rows: [37, 10] [38, 3] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+self-join: 13 rows: [37, 10] [38, 4] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+SELECT COUNT(*) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, FIRST_VALUE((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0 DESC, t49.rowid) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t49.c0 AND (SELECT COUNT(*) FROM t49 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t49 WHERE t49.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +26190s
+window   : FIRST_VALUE((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0, t49.rowid) -> 13 rows: [37, 10] [38, 3] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+self-join: 13 rows: [37, 10] [38, 4] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+SELECT COUNT(*) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t49.rowid, FIRST_VALUE((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0, t49.rowid) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t49.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND wb.c0 IS NOT DISTINCT FROM t49.c0 AND (SELECT COUNT(*) FROM t49 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +26190s
+window   : FIRST_VALUE((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0, t49.rowid) -> 13 rows: [37, 10] [38, 3] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+self-join: 13 rows: [37, 10] [38, 4] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+SELECT COUNT(*) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, FIRST_VALUE((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0, t49.rowid) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t49.c0 AND (SELECT COUNT(*) FROM t49 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t49 WHERE t49.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +26190s
+window   : MIN((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0 DESC, t49.rowid ROWS BETWEEN 2 PRECEDING AND 3 FOLLOWING) -> 13 rows: [37, 10] [38, 3] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+self-join: 13 rows: [37, 10] [38, 4] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+SELECT COUNT(*) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, MIN((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0 DESC, t49.rowid ROWS BETWEEN 2 PRECEDING AND 3 FOLLOWING) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE (wb.c0 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t49.c0 AND (SELECT COUNT(*) FROM t49 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t49 AS wc WHERE (wc.c0 IS NOT NULL) AND wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.c0 > t49.c0 OR (wc.c0 IS NOT NULL AND t49.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.rowid < t49.rowid))))) BETWEEN -2 AND 3) FROM t49 WHERE t49.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | aggregate over a ROWS frame | +26190s
+window   : AVG((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0, t49.rowid ROWS BETWEEN 3 PRECEDING AND 3 FOLLOWING) -> 8 rows: [37, 10.0] [38, 3.0] [41, 12.0] [42, 12.0] [44, 10.0] [45, 10.0] [46, 12.0] [48, 12.0]
+self-join: 8 rows: [37, 10.0] [38, 4.0] [41, 12.0] [42, 12.0] [44, 10.0] [45, 10.0] [46, 12.0] [48, 12.0]
+SELECT COUNT(*) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t49.rowid, AVG((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0, t49.rowid ROWS BETWEEN 3 PRECEDING AND 3 FOLLOWING) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t49.rowid, (SELECT AVG((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t49.c0 AND (SELECT COUNT(*) FROM t49 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t49 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.c0 < t49.c0 OR (wc.c0 IS NOT NULL AND t49.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.rowid < t49.rowid))))) BETWEEN -3 AND 3) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +26190s
+window   : MIN((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0 DESC) -> 8 rows: [37, 3] [38, 3] [41, 3] [42, 12] [44, 3] [45, 3] [46, 3] [48, 12]
+self-join: 8 rows: [37, 4] [38, 4] [41, 4] [42, 12] [44, 4] [45, 4] [46, 4] [48, 12]
+SELECT COUNT(*) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t49.rowid, MIN((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0 DESC) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t49.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wb.c0 > t49.c0 OR (wb.c0 IS NOT NULL AND t49.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t49.c0)) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +26190s
+window   : SUM((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0) -> 13 rows: [37, 70] [38, 105] [39, 13] [40, 91] [41, 38] [42, 126] [43, 102] [44, 60] [45, 80] [46, 50] [47, 26] [48, 138] ...
+self-join: 13 rows: [37, 70] [38, 106] [39, 13] [40, 91] [41, 38] [42, 127] [43, 102] [44, 60] [45, 80] [46, 50] [47, 26] [48, 139] ...
+SELECT COUNT(*) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, SUM((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0) FROM t49 WHERE t49.c0 IS NOT NULL;
+SELECT t49.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND ((wb.c0 < t49.c0 OR (wb.c0 IS NOT NULL AND t49.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t49.c0)) FROM t49 WHERE t49.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | LAG | +26190s
+window   : LAG((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0 DESC, t49.rowid) -> 13 rows: [37, 10] [38, 9] [39, 13] [40, 11] [41, 12] [42, 12] [43, 3] [44, 10] [45, 11] [46, 10] [47, 12] [48, NULL] ...
+self-join: 13 rows: [37, 10] [38, 9] [39, 13] [40, 11] [41, 12] [42, 12] [43, 4] [44, 10] [45, 11] [46, 10] [47, 12] [48, NULL] ...
+SELECT COUNT(*) FROM t49 WHERE 1=1;
+SELECT t49.rowid, LAG((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0 DESC, t49.rowid) FROM t49 WHERE 1=1;
+SELECT t49.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t49 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t49 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 > t49.c0 OR (wc.c0 IS NOT NULL AND t49.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.rowid < t49.rowid))))) - 1) FROM t49 WHERE 1=1;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +26190s
+window   : MIN((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0) -> 8 rows: [37, 10] [38, 3] [41, 12] [42, 3] [44, 10] [45, 10] [46, 12] [48, 3]
+self-join: 8 rows: [37, 10] [38, 4] [41, 12] [42, 4] [44, 10] [45, 10] [46, 12] [48, 4]
+SELECT COUNT(*) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t49.rowid, MIN((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t49.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wb.c0 < t49.c0 OR (wb.c0 IS NOT NULL AND t49.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t49.c0)) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | LEAD | +26190s
+window   : LEAD((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0 DESC, t49.rowid) -> 8 rows: [37, 10] [38, 10] [41, NULL] [42, 3] [44, 12] [45, 10] [46, 12] [48, 12]
+self-join: 8 rows: [37, 10] [38, 10] [41, NULL] [42, 4] [44, 12] [45, 10] [46, 12] [48, 12]
+SELECT COUNT(*) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t49.rowid, LEAD((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0 DESC, t49.rowid) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t49.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND (SELECT COUNT(*) FROM t49 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t49 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 > t49.c0 OR (wc.c0 IS NOT NULL AND t49.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.rowid < t49.rowid))))) + 1) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | LEAD | +26190s
+window   : LEAD((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0, t49.rowid) -> 8 rows: [37, 10] [38, 12] [41, 12] [42, 12] [44, 10] [45, 3] [46, 10] [48, NULL]
+self-join: 8 rows: [37, 10] [38, 12] [41, 12] [42, 12] [44, 10] [45, 4] [46, 10] [48, NULL]
+SELECT COUNT(*) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t49.rowid, LEAD((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t49.c0, t49.rowid) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t49.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND (SELECT COUNT(*) FROM t49 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t49 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.c0 < t49.c0 OR (wc.c0 IS NOT NULL AND t49.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t49.c0 AND ((wc.rowid < t49.rowid))))) + 1) FROM t49 WHERE (length(CAST(t49.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +26190s
+window   : SUM((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0 DESC) -> 13 rows: [37, 10] [38, 3] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+self-join: 13 rows: [37, 10] [38, 4] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+SELECT COUNT(*) FROM t49 WHERE 1=1;
+SELECT t49.rowid, SUM((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0 DESC) FROM t49 WHERE 1=1;
+SELECT t49.rowid, (SELECT SUM((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t49.c0 AND ((wb.c0 > t49.c0 OR (wb.c0 IS NOT NULL AND t49.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t49.c0)) FROM t49 WHERE 1=1;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +26190s
+window   : FIRST_VALUE((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0 DESC, t49.rowid) -> 13 rows: [37, 10] [38, 3] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+self-join: 13 rows: [37, 10] [38, 4] [39, 13] [40, 11] [41, 12] [42, 12] [43, 11] [44, 10] [45, 10] [46, 12] [47, 13] [48, 12] ...
+SELECT COUNT(*) FROM t49 WHERE 1=1;
+SELECT t49.rowid, FIRST_VALUE((length(CAST(t49.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t49.c0 ORDER BY t49.c0 DESC, t49.rowid) FROM t49 WHERE 1=1;
+SELECT t49.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t49 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t49.c0 AND (SELECT COUNT(*) FROM t49 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t49 WHERE 1=1;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +27556s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) -> 4 rows: [0, 3] [1, 3] [2, 3] [3, 3]
+self-join: 4 rows: [0, 4] [1, 4] [2, 4] [3, 4]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +27556s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c1 DESC, t1.rowid) -> 2 rows: [2, 3] [3, 12]
+self-join: 2 rows: [2, 4] [3, 12]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c1 DESC, t1.rowid) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.c1 > wb.c1 OR (wc.c1 IS NOT NULL AND wb.c1 IS NULL)) OR (wc.c1 IS NOT DISTINCT FROM wb.c1 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | LEAD | +27557s
+window   : LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c1 ORDER BY t1.c0 DESC, t1.rowid) -> 4 rows: [0, 3] [1, 17] [2, NULL] [3, NULL]
+self-join: 4 rows: [0, 4] [1, 17] [2, NULL] [3, NULL]
+SELECT COUNT(*) FROM t1 WHERE t1.c1 IS NOT NULL;
+SELECT t1.rowid, LEAD((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c1 ORDER BY t1.c0 DESC, t1.rowid) FROM t1 WHERE t1.c1 IS NOT NULL;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c1 IS NOT NULL) AND wb.c1 IS NOT DISTINCT FROM t1.c1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c1 IS NOT NULL) AND wc.c1 IS NOT DISTINCT FROM wb.c1 AND ((wc.c0 > wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c1 IS NOT NULL) AND wc.c1 IS NOT DISTINCT FROM t1.c1 AND ((wc.c0 > t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) + 1) FROM t1 WHERE t1.c1 IS NOT NULL;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +27557s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) -> 4 rows: [0, 3] [1, 3] [2, 3] [3, 3]
+self-join: 4 rows: [0, 4] [1, 4] [2, 4] [3, 4]
+SELECT COUNT(*) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) FROM t1 WHERE t1.c0 IS NOT NULL;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c0 IS NOT NULL) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (wc.c0 IS NOT NULL) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE t1.c0 IS NOT NULL;
+
+==== duckdb SELFJOIN | FIRST_VALUE | +27557s
+window   : FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) -> 4 rows: [0, 3] [1, 3] [2, 3] [3, 3]
+self-join: 4 rows: [0, 4] [1, 4] [2, 4] [3, 4]
+SELECT COUNT(*) FROM t1 WHERE 1=1;
+SELECT t1.rowid, FIRST_VALUE((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (ORDER BY t1.c0, t1.rowid) FROM t1 WHERE 1=1;
+SELECT t1.rowid, (SELECT MAX((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE (1=1) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) = 0) FROM t1 WHERE 1=1;
+
+==== duckdb SELFJOIN | running aggregate (default frame) | +27558s
+window   : MIN((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC) -> 4 rows: [0, 17] [1, 3] [2, 3] [3, 12]
+self-join: 4 rows: [0, 17] [1, 3] [2, 4] [3, 12]
+SELECT COUNT(*) FROM t1 WHERE t1.c1 IS NOT NULL;
+SELECT t1.rowid, MIN((length(CAST(t1.c0 AS VARCHAR)) % 1000)) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC) FROM t1 WHERE t1.c1 IS NOT NULL;
+SELECT t1.rowid, (SELECT MIN((length(CAST(wb.c0 AS VARCHAR)) % 1000)) FROM t1 AS wb WHERE (wb.c1 IS NOT NULL) AND wb.c0 IS NOT DISTINCT FROM t1.c0 AND ((wb.c0 > t1.c0 OR (wb.c0 IS NOT NULL AND t1.c0 IS NULL)) OR wb.c0 IS NOT DISTINCT FROM t1.c0)) FROM t1 WHERE t1.c1 IS NOT NULL;
+

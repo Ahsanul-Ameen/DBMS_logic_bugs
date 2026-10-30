@@ -1,0 +1,33 @@
+
+==== window oracle summary (14106 s) ====
+  566369  duckdb EQUIV | attempted
+   15458  duckdb EQUIV | checked: 3-row SUM = 2 preceding rows + current row
+   15559  duckdb EQUIV | checked: AVG = SUM / COUNT
+   15466  duckdb EQUIV | checked: COUNT(*) = SUM(1)
+   15408  duckdb EQUIV | checked: CUME_DIST = running COUNT / n
+   15192  duckdb EQUIV | checked: FILTER = CASE inside the aggregate
+   15418  duckdb EQUIV | checked: FIRST_VALUE = LAST_VALUE in reverse order
+   15512  duckdb EQUIV | checked: LAG = MAX over the previous row
+   15211  duckdb EQUIV | checked: LEAD(v, 2) = MIN over the row 2 ahead
+   15255  duckdb EQUIV | checked: MAX = -MIN(-v)
+   15238  duckdb EQUIV | checked: NTH_VALUE(v, 1) = FIRST_VALUE
+   15095  duckdb EQUIV | checked: PARTITION BY a = PARTITION BY a, a
+   15274  duckdb EQUIV | checked: PARTITION BY a = PARTITION BY a, a beside PARTITION BY a, b
+   15335  duckdb EQUIV | checked: PERCENT_RANK = (RANK - 1) / (n - 1)
+   15365  duckdb EQUIV | checked: RANK = running COUNT - peers + 1
+   15596  duckdb EQUIV | checked: ROW_NUMBER = running COUNT
+   15237  duckdb EQUIV | checked: ROW_NUMBER forward + backward = n + 1
+   15222  duckdb EQUIV | checked: default frame = GROUPS up to the current group
+   15309  duckdb EQUIV | checked: empty frame: COUNT = 0
+   15186  duckdb EQUIV | checked: inline window = named window
+   15219  duckdb EQUIV | checked: partition SUM = SUM over the full ROWS frame
+   15432  duckdb EQUIV | checked: partition SUM = running SUM + SUM of the following rows
+   15398  duckdb EQUIV | checked: running SUM: RANGE = ROWS when the order is unique
+   15442  duckdb EQUIV | checked: single-row frame = the row's own value
+  352827  duckdb EQUIV | compared
+   87302  duckdb EQUIV | ignored (both sides fail)
+   79639  duckdb EQUIV | ignored (query error)
+   15848  duckdb EQUIV | rows 0
+   37068  duckdb EQUIV | rows 1
+  146718  duckdb EQUIV | rows 10+
+  153193  duckdb EQUIV | rows 2-9

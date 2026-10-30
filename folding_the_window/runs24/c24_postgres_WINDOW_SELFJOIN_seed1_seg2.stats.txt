@@ -1,0 +1,22 @@
+
+==== window oracle summary (83747 s) ====
+ 1808400  postgres SELFJOIN | attempted
+  148581  postgres SELFJOIN | checked: COUNT(*) over a ROWS frame
+  147821  postgres SELFJOIN | checked: COUNT(*) over the partition
+  148747  postgres SELFJOIN | checked: DENSE_RANK
+  147803  postgres SELFJOIN | checked: FIRST_VALUE
+  148494  postgres SELFJOIN | checked: LAG
+  148438  postgres SELFJOIN | checked: LEAD
+  147686  postgres SELFJOIN | checked: RANK
+  147815  postgres SELFJOIN | checked: ROW_NUMBER
+  148314  postgres SELFJOIN | checked: aggregate over a ROWS frame
+  148133  postgres SELFJOIN | checked: aggregate over the partition
+  148793  postgres SELFJOIN | checked: running aggregate (default frame)
+ 1630625  postgres SELFJOIN | compared
+     127  postgres SELFJOIN | ignored (error in setup query)
+      74  postgres SELFJOIN | ignored (expected error on one side)
+     974  postgres SELFJOIN | ignored (too many rows)
+  156487  postgres SELFJOIN | rows 0
+  395277  postgres SELFJOIN | rows 1
+  181675  postgres SELFJOIN | rows 10+
+  897186  postgres SELFJOIN | rows 2-9

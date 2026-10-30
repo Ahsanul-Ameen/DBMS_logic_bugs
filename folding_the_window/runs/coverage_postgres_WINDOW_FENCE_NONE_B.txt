@@ -1,0 +1,5 @@
+
+==== window oracle summary (358 s) ====
+    2501  postgres FENCE | attempted
+    2000  postgres FENCE | compared
+exit code 0, 395 s

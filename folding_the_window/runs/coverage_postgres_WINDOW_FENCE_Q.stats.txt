@@ -1,0 +1,5 @@
+
+==== window oracle summary (362 s) ====
+    2501  postgres FENCE | attempted
+    2000  postgres FENCE | compared
+     475  postgres FENCE | side query failed

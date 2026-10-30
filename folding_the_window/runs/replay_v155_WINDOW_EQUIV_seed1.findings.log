@@ -1,0 +1,198 @@
+==== duckdb EQUIV | empty frame: COUNT = 0 / one query | +3s
+left -1, right 0 in row [2]
+left : COUNT(*) OVER (ORDER BY t0.c0 NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING)
+right: 0
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.c0 NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING), 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / one query | +4s
+left -1, right 0 in row [16]
+left : COUNT(*) OVER (PARTITION BY t41.c0 ORDER BY t41.rowid DESC NULLS LAST, t41.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING)
+right: 0
+SELECT t41.rowid, COUNT(*) OVER (PARTITION BY t41.c0 ORDER BY t41.rowid DESC NULLS LAST, t41.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING), 0 FROM t41 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / two queries | +4s
+left : COUNT(*) OVER (ORDER BY t0.c2 DESC NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) -> 6 rows: [37, -1] [38, 0] [39, -1] [40, -1] [41, 0] [42, -1]
+right: 0 -> 6 rows: [37, 0] [38, 0] [39, 0] [40, 0] [41, 0] [42, 0]
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.c2 DESC NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) FROM t0 WHERE 1=1;
+SELECT t0.rowid, 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / two queries | +6s
+left : COUNT(*) OVER (PARTITION BY t0.c1 ORDER BY t0.c0 NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) -> 6 rows: [13, 0] [14, -1] [15, 0] [16, -1] [17, -1] [18, -1]
+right: 0 -> 6 rows: [13, 0] [14, 0] [15, 0] [16, 0] [17, 0] [18, 0]
+SELECT t0.rowid, COUNT(*) OVER (PARTITION BY t0.c1 ORDER BY t0.c0 NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) FROM t0 WHERE 1=1;
+SELECT t0.rowid, 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / one query | +6s
+left -1, right 0 in row [15]
+left : COUNT(*) OVER (ORDER BY t0.c1 DESC NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING)
+right: 0
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.c1 DESC NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING), 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / one query | +6s
+left -1, right 0 in row [18]
+left : COUNT(*) OVER (PARTITION BY t0.c1 ORDER BY t0.c0 NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING)
+right: 0
+SELECT t0.rowid, COUNT(*) OVER (PARTITION BY t0.c1 ORDER BY t0.c0 NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING), 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / one query | +7s
+left -1, right 0 in row [13]
+left : COUNT(*) OVER (ORDER BY t0.c0 NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING)
+right: 0
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.c0 NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING), 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / two queries | +7s
+left : COUNT(*) OVER (ORDER BY t0.c1 NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) -> 12 rows: [40, -1] [41, -1] [42, -1] [43, -1] [44, -1] [45, -1] [46, -1] [47, -1] [48, -1] [49, 0] [50, -1] [51, 0]
+right: 0 -> 12 rows: [40, 0] [41, 0] [42, 0] [43, 0] [44, 0] [45, 0] [46, 0] [47, 0] [48, 0] [49, 0] [50, 0] [51, 0]
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.c1 NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) FROM t0 WHERE 1=1;
+SELECT t0.rowid, 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / one query | +9s
+left -1, right 0 in row [15]
+left : COUNT(*) OVER (ORDER BY t46.c0 DESC NULLS LAST, t46.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING)
+right: 0
+SELECT t46.rowid, COUNT(*) OVER (ORDER BY t46.c0 DESC NULLS LAST, t46.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING), 0 FROM t46 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / one query | +9s
+left -1, right 0 in row [5]
+left : COUNT(*) OVER (ORDER BY t1.c0 DESC NULLS LAST, t1.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING)
+right: 0
+SELECT t1.rowid, COUNT(*) OVER (ORDER BY t1.c0 DESC NULLS LAST, t1.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING), 0 FROM t1 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / one query | +10s
+left -1, right 0 in row [3]
+left : COUNT(*) OVER (ORDER BY t1.c1 NULLS FIRST, t1.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING)
+right: 0
+SELECT t1.rowid, COUNT(*) OVER (ORDER BY t1.c1 NULLS FIRST, t1.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING), 0 FROM t1 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / two queries | +10s
+left : COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.rowid DESC NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) -> 16 rows: [44, -1] [45, -1] [46, -1] [47, -1] [48, -1] [49, -1] [50, -1] [51, -1] [52, -1] [53, -1] [54, -1] [55, -1] ...
+right: 0 -> 16 rows: [44, 0] [45, 0] [46, 0] [47, 0] [48, 0] [49, 0] [50, 0] [51, 0] [52, 0] [53, 0] [54, 0] [55, 0] ...
+SELECT t0.rowid, COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.rowid DESC NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) FROM t0 WHERE 1=1;
+SELECT t0.rowid, 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / two queries | +11s
+left : COUNT(*) OVER (ORDER BY t30.c1 DESC NULLS FIRST, t30.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) -> 12 rows: [8, 0] [9, -1] [10, -1] [11, -1] [12, 0] [13, -1] [14, -1] [15, -1] [16, -1] [17, -1] [18, -1] [19, -1]
+right: 0 -> 12 rows: [8, 0] [9, 0] [10, 0] [11, 0] [12, 0] [13, 0] [14, 0] [15, 0] [16, 0] [17, 0] [18, 0] [19, 0]
+SELECT t30.rowid, COUNT(*) OVER (ORDER BY t30.c1 DESC NULLS FIRST, t30.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) FROM t30 WHERE 1=1;
+SELECT t30.rowid, 0 FROM t30 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / two queries | +11s
+left : COUNT(*) OVER (ORDER BY t0.c0 NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) -> 19 rows: [13, -1] [14, -1] [15, 0] [16, 0] [17, -1] [18, -1] [19, -1] [20, -1] [21, -1] [22, -1] [23, -1] [24, -1] ...
+right: 0 -> 19 rows: [13, 0] [14, 0] [15, 0] [16, 0] [17, 0] [18, 0] [19, 0] [20, 0] [21, 0] [22, 0] [23, 0] [24, 0] ...
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.c0 NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) FROM t0 WHERE 1=1;
+SELECT t0.rowid, 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / one query | +12s
+left -1, right 0 in row [2]
+left : COUNT(*) OVER (ORDER BY t0.c0 DESC NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING)
+right: 0
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.c0 DESC NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING), 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / one query | +12s
+left -1, right 0 in row [3]
+left : COUNT(*) OVER (ORDER BY t0.rowid NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING)
+right: 0
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.rowid NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING), 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / two queries | +12s
+left : COUNT(*) OVER (ORDER BY t0.c0 NULLS FIRST, t0.c0 DESC NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) -> 20 rows: [44, 0] [45, 0] [46, -1] [47, -1] [48, -1] [49, -1] [50, -1] [51, -1] [52, -1] [53, -1] [54, -1] [55, -1] ...
+right: 0 -> 20 rows: [44, 0] [45, 0] [46, 0] [47, 0] [48, 0] [49, 0] [50, 0] [51, 0] [52, 0] [53, 0] [54, 0] [55, 0] ...
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.c0 NULLS FIRST, t0.c0 DESC NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) FROM t0 WHERE ((-1999928565) IS NOT NULL);
+SELECT t0.rowid, 0 FROM t0 WHERE ((-1999928565) IS NOT NULL);
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / two queries | +12s
+left : COUNT(*) OVER (ORDER BY t0.c0 NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) -> 20 rows: [44, 0] [45, 0] [46, -1] [47, -1] [48, -1] [49, -1] [50, -1] [51, -1] [52, -1] [53, -1] [54, -1] [55, -1] ...
+right: 0 -> 20 rows: [44, 0] [45, 0] [46, 0] [47, 0] [48, 0] [49, 0] [50, 0] [51, 0] [52, 0] [53, 0] [54, 0] [55, 0] ...
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.c0 NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) FROM t0 WHERE t0.rowid;
+SELECT t0.rowid, 0 FROM t0 WHERE t0.rowid;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / one query | +12s
+left -1, right 0 in row [46]
+left : COUNT(*) OVER (ORDER BY t0.c0 NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING)
+right: 0
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.c0 NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING), 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / two queries | +17s
+left : COUNT(*) OVER (ORDER BY t1.rowid DESC NULLS LAST, t1.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) -> 12 rows: [1, -1] [2, -1] [3, -1] [4, -1] [5, -1] [6, -1] [7, -1] [8, -1] [9, -1] [10, -1] [11, 0] [12, 0]
+right: 0 -> 12 rows: [1, 0] [2, 0] [3, 0] [4, 0] [5, 0] [6, 0] [7, 0] [8, 0] [9, 0] [10, 0] [11, 0] [12, 0]
+SELECT t1.rowid, COUNT(*) OVER (ORDER BY t1.rowid DESC NULLS LAST, t1.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) FROM t1 WHERE t1.rowid;
+SELECT t1.rowid, 0 FROM t1 WHERE t1.rowid;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / two queries | +17s
+left : COUNT(*) OVER (ORDER BY t1.rowid DESC NULLS LAST, t1.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) -> 11 rows: [1, -1] [2, -1] [3, -1] [4, -1] [5, -1] [6, -1] [7, -1] [8, -1] [9, -1] [10, 0] [11, 0]
+right: 0 -> 11 rows: [1, 0] [2, 0] [3, 0] [4, 0] [5, 0] [6, 0] [7, 0] [8, 0] [9, 0] [10, 0] [11, 0]
+SELECT t1.rowid, COUNT(*) OVER (ORDER BY t1.rowid DESC NULLS LAST, t1.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) FROM t1 WHERE 1=1;
+SELECT t1.rowid, 0 FROM t1 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / one query | +17s
+left -1, right 0 in row [10]
+left : COUNT(*) OVER (ORDER BY t0.rowid NULLS FIRST, t0.c0 DESC NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING)
+right: 0
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.rowid NULLS FIRST, t0.c0 DESC NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING), 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / two queries | +17s
+left : COUNT(*) OVER (ORDER BY t0.c1 NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) -> 27 rows: [8, 0] [9, 0] [10, -1] [11, -1] [12, -1] [13, -1] [14, -1] [15, -1] [16, -1] [17, -1] [18, -1] [19, -1] ...
+right: 0 -> 27 rows: [8, 0] [9, 0] [10, 0] [11, 0] [12, 0] [13, 0] [14, 0] [15, 0] [16, 0] [17, 0] [18, 0] [19, 0] ...
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.c1 NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) FROM t0 WHERE 1=1;
+SELECT t0.rowid, 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / one query | +18s
+left -1, right 0 in row [21]
+left : COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c2 DESC NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING)
+right: 0
+SELECT t0.rowid, COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c2 DESC NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING), 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / two queries | +18s
+left : COUNT(*) OVER (ORDER BY t0.c0 DESC NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) -> 11 rows: [11, 0] [12, 0] [13, -1] [14, -1] [15, -1] [16, -1] [17, -1] [18, -1] [19, -1] [20, -1] [21, -1]
+right: 0 -> 11 rows: [11, 0] [12, 0] [13, 0] [14, 0] [15, 0] [16, 0] [17, 0] [18, 0] [19, 0] [20, 0] [21, 0]
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.c0 DESC NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) FROM t0 WHERE 1=1;
+SELECT t0.rowid, 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / two queries | +18s
+left : COUNT(*) OVER (ORDER BY t0.rowid DESC NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) -> 11 rows: [11, -1] [12, -1] [13, -1] [14, -1] [15, -1] [16, -1] [17, -1] [18, -1] [19, -1] [20, 0] [21, 0]
+right: 0 -> 11 rows: [11, 0] [12, 0] [13, 0] [14, 0] [15, 0] [16, 0] [17, 0] [18, 0] [19, 0] [20, 0] [21, 0]
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.rowid DESC NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) FROM t0 WHERE 1=1;
+SELECT t0.rowid, 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / one query | +18s
+left -1, right 0 in row [12]
+left : COUNT(*) OVER (ORDER BY t0.c2 NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING)
+right: 0
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.c2 NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING), 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / one query | +18s
+left -1, right 0 in row [4]
+left : COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c1 DESC NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING)
+right: 0
+SELECT t0.rowid, COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c1 DESC NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING), 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / one query | +18s
+left -1, right 0 in row [12]
+left : COUNT(*) OVER (ORDER BY t0.c1 NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING)
+right: 0
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.c1 NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING), 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / one query | +18s
+left -1, right 0 in row [7]
+left : COUNT(*) OVER (ORDER BY t1.c0 DESC NULLS LAST, t1.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING)
+right: 0
+SELECT t1.rowid, COUNT(*) OVER (ORDER BY t1.c0 DESC NULLS LAST, t1.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING), 0 FROM t1 WHERE ((((t1.c0)OR(t1.c0)))OR(0.6708213869846834));
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / one query | +19s
+left -1, right 0 in row [63]
+left : COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.rowid DESC NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING)
+right: 0
+SELECT t0.rowid, COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.rowid DESC NULLS FIRST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING), 0 FROM t0 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / two queries | +19s
+left : COUNT(*) OVER (ORDER BY t66.c0 DESC NULLS FIRST, t66.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) -> 13 rows: [19, -1] [20, 0] [21, -1] [22, -1] [23, -1] [24, -1] [25, -1] [26, -1] [27, -1] [28, -1] [29, -1] [30, -1] ...
+right: 0 -> 13 rows: [19, 0] [20, 0] [21, 0] [22, 0] [23, 0] [24, 0] [25, 0] [26, 0] [27, 0] [28, 0] [29, 0] [30, 0] ...
+SELECT t66.rowid, COUNT(*) OVER (ORDER BY t66.c0 DESC NULLS FIRST, t66.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) FROM t66 WHERE 1=1;
+SELECT t66.rowid, 0 FROM t66 WHERE 1=1;
+
+==== duckdb EQUIV | empty frame: COUNT = 0 / two queries | +22s
+left : COUNT(*) OVER (ORDER BY t0.c0 NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) -> 4 rows: [2, -1] [3, 0] [4, -1] [5, 0]
+right: 0 -> 4 rows: [2, 0] [3, 0] [4, 0] [5, 0]
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.c0 NULLS LAST, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) FROM t0 WHERE 1=1;
+SELECT t0.rowid, 0 FROM t0 WHERE 1=1;
+

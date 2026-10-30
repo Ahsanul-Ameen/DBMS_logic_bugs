@@ -1,0 +1,88 @@
+java.lang.AssertionError: ALTER TABLE  ONLY t3 OWNER TO SESSION_USER, VALIDATE CONSTRAINT asdf, ALTER c0 DROP NOT NULL, ALTER c0 SET STORAGE EXTERNAL, DISABLE ROW LEVEL SECURITY, ADD CONSTRAINT h FOREIGN KEY (c0) REFERENCES t4(c0) NOT DEFERRABLE NOT VALID, ALTER c0 DROP EXPRESSION IF EXISTS, ALTER c0  SET(n_distinct=0), SET WITHOUT CLUSTER, ALTER c0 SET STATISTICS 9787, FORCE ROW LEVEL SECURITY, REPLICA IDENTITY FULL, NOT OF, ALTER c0 DROP DEFAULT;
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.StatementExecutor.executeStatements(StatementExecutor.java:70)
+	at sqlancer.postgres.PostgresProvider.prepareTables(PostgresProvider.java:362)
+	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:219)
+	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: ERROR: ALTER action SET WITHOUT CLUSTER cannot be performed on relation "t3"
+  Detail: This operation is not supported for partitioned tables.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2676)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2366)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:356)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:496)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:413)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:333)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:319)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:295)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:290)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 16 more
+--java.lang.AssertionError: ALTER TABLE  ONLY t3 OWNER TO SESSION_USER, VALIDATE CONSTRAINT asdf, ALTER c0 DROP NOT NULL, ALTER c0 SET STORAGE EXTERNAL, DISABLE ROW LEVEL SECURITY, ADD CONSTRAINT h FOREIGN KEY (c0) REFERENCES t4(c0) NOT DEFERRABLE NOT VALID, ALTER c0 DROP EXPRESSION IF EXISTS, ALTER c0  SET(n_distinct=0), SET WITHOUT CLUSTER, ALTER c0 SET STATISTICS 9787, FORCE ROW LEVEL SECURITY, REPLICA IDENTITY FULL, NOT OF, ALTER c0 DROP DEFAULT;
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.StatementExecutor.executeStatements(StatementExecutor.java:70)
+--	at sqlancer.postgres.PostgresProvider.prepareTables(PostgresProvider.java:362)
+--	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:219)
+--	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.postgresql.util.PSQLException: ERROR: ALTER action SET WITHOUT CLUSTER cannot be performed on relation "t3"
+--  Detail: This operation is not supported for partitioned tables.
+--	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2676)
+--	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2366)
+--	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:356)
+--	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:496)
+--	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:413)
+--	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:333)
+--	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:319)
+--	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:295)
+--	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:290)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 16 more
+--
+-- Time: 2026/10/05 21:31:55
+-- Database: w1226059302x0
+-- Database version: 20devel
+-- seed value: 1001
+\c test;
+DROP DATABASE FORCE IF EXISTS w1226059302x0;
+DROP DATABASE IF EXISTS w1226059302x0;
+CREATE DATABASE w1226059302x0  TEMPLATE template0;
+\c w1226059302x0;
+CREATE TEMPORARY TABLE t0(c0 smallint , c1 REAL ) PARTITION BY HASH((CAST(0.917816 AS MONEY))) ON COMMIT DELETE ROWS ;
+CREATE UNLOGGED TABLE IF NOT EXISTS t0(c0 name COLLATE "de_CH.utf8" , CHECK(NOT ((CAST(0.47974604 AS MONEY))::BOOLEAN)), UNIQUE(c0), EXCLUDE (c0 text_bloom_ops WITH +), PRIMARY KEY(c0)) USING heap WITH (fillfactor=29, autovacuum_freeze_min_age=276567052, parallel_workers=313, autovacuum_vacuum_cost_delay=57, autovacuum_analyze_scale_factor=0.8, autovacuum_analyze_threshold=1700748832, autovacuum_vacuum_threshold=15591583, autovacuum_enabled=1, autovacuum_vacuum_scale_factor=0.8, autovacuum_freeze_max_age=1699174851);
+CREATE UNLOGGED TABLE t0(c0 serial  CHECK (((t0.c0)=(+ (t0.c0)))) NO INHERIT PRIMARY KEY, c1 serial , EXCLUDE (c0 macaddr8_ops DESC WITH <>) WHERE (NOT ((upper_inc('[-61670484,2136205776]'::int4range)) IS NOT UNKNOWN))) PARTITION BY LIST((t0.c0)int4_minmax_ops);
+CREATE TEMP TABLE IF NOT EXISTS t0(c0 serial  PRIMARY KEY UNIQUE, c1 FLOAT , UNIQUE(c1)) PARTITION BY LIST((((((((((B'1010001011101000001001000110011')||(B'1111111111111111111111111111111111010101010110011111011011011101')))>>(((B'1111111111111111111111111111111111001111001101010111111011100001')#(B'1111111111111111111111111111111110010101101001000100000110011010')))))|(((((B'110110100100101010011000100110')<<(B'1111111111111111111111111111111111100101011000101000100110100111')))|(((B'1111111111111111111111111111111110001111010111010000110001101010')||(B'1111111111111111111111111111111111001001110011010011000110010000')))))))&(((((((B'1111111111111111111111111111111111001100110001100111000111001111')||(B'1111111111111111111111111111111111101110000011100110000001001001')))#(((B'1111111111111111111111111111111110100001001100010001100010001001')&(B'1001101000000011011010101111110')))))||(((((B'101011000000001001111001101110')||(B'1111111111111111111111111111111110101000011101000111110100010011')))>>(((B'1111010001010011001001000010011')>>(B'1111111111111111111111111111111111000110100000111100101010010110')))))))))) ON COMMIT DELETE ROWS ;
+CREATE TABLE IF NOT EXISTS t0(c0 int4range ) USING heap WITH (fillfactor=76, autovacuum_vacuum_cost_limit=4178, autovacuum_vacuum_cost_delay=44, autovacuum_vacuum_scale_factor=1.0E-5, autovacuum_enabled=1, autovacuum_vacuum_threshold=966964548, autovacuum_freeze_min_age=258694421, parallel_workers=480, autovacuum_freeze_max_age=1040152669, autovacuum_analyze_scale_factor=0, autovacuum_freeze_table_age=121567887, autovacuum_analyze_threshold=1145785450);
+CREATE TEMP TABLE IF NOT EXISTS t1(c0 DECIMAL , UNIQUE(c0)) INHERITS(t0) PARTITION BY RANGE((((t1.c0)>(0.3072252009713986)))float4_bloom_ops) ON COMMIT DROP ;
+CREATE TEMP TABLE t1(LIKE t0 EXCLUDING STORAGE);
+CREATE UNLOGGED TABLE t2(LIKE t0);
+CREATE TABLE IF NOT EXISTS t3(c0 bigint ) PARTITION BY HASH((t3.c0));
+CREATE TEMP TABLE t4(c0 FLOAT  CHECK ((CAST(0.16218126509740638 AS VARCHAR(540))) IS NOT NULL) NO INHERIT NULL UNIQUE) USING heap;
+DISCARD SEQUENCES;
+UNLISTEN *;
+
+exit code 255, 3601 s

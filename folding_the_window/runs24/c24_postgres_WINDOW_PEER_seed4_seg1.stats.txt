@@ -1,0 +1,11 @@
+
+==== window oracle summary (86399 s) ====
+ 1917700  postgres PEER | attempted
+ 1393286  postgres PEER | compared
+  335514  postgres PEER | ignored (both sides fail)
+ 1273849  postgres PEER | per-row result also equal
+  119437  postgres PEER | per-row result differs (ties)
+  252802  postgres PEER | rows 0
+  285992  postgres PEER | rows 1
+  173330  postgres PEER | rows 10+
+  681162  postgres PEER | rows 2-9
