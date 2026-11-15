@@ -1,0 +1,12 @@
+{
+  "note": "Manual triage of every mismatch the correct rules produced (triage.py + hand replay). 4 mismatches, all one root cause.",
+  "root_causes": {
+    "RC1": "SQLite (3.43.2, 3.45.3, 3.53.3): when a query has 2+ windows with different definitions, a comparison between a window MIN/MAX(text) result and a text column uses the collation of the window's argument column instead of the compared column's. Same comparison with one window, with identical window definitions, or with a plain aggregate returns the other answer. See repro_two_windows_collation.sql."
+  },
+  "mismatches": [
+    {"file": "e2_mismatches.jsonl", "class": "partition", "seed": 3, "root_cause": "RC1", "verdict": "dbms_candidate"},
+    {"file": "e2_mismatches.jsonl", "class": "partition", "seed": 5, "root_cause": "RC1", "verdict": "dbms_candidate"},
+    {"file": "e2large_mismatches.jsonl", "class": "partition", "seed": 1, "root_cause": "RC1", "verdict": "dbms_candidate"},
+    {"file": "e2large_mismatches.jsonl", "class": "partition", "seed": 2, "root_cause": "RC1", "verdict": "dbms_candidate"}
+  ]
+}
