@@ -325,6 +325,9 @@ public final class PostgresToStringVisitor extends ToStringVisitor<PostgresExpre
         sb.append(")");
     }
 
+
+    
+
     @Override
     public void visit(PostgresSimilarTo op) {
         sb.append("(");
