@@ -4,11 +4,8 @@
 # owner to keep a single person from being able to deadlock a pull request.
 # Later patterns take precedence over earlier ones.
 
-/sqlancer_changes/                        @aaronngx @NoshinUlfat
-/sqlancer_changes/src/sqlancer/postgres/  @raya-jahan @aaronngx
-/folding_the_window/                      @NoshinUlfat @aaronngx
+/sqlancer_changes/                        @aaronngx @NoshinUlfat @Ahsanul-Ameen
+/folding_the_window/                      @NoshinUlfat @aaronngx @Ahsanul-Ameen
+/folding_the_window/coverage/             @raya-jahan @aaronngx @Ahsanul-Ameen
+/whole_partition_oracle/                  @NoshinUlfat @Ahsanul-Ameen
 /reports/                                 @Ahsanul-Ameen @NoshinUlfat
-
-# PostgreSQL pipeline, from the raya-postgres-pipeline branch. The script sits
-# at the repo root on that branch; the pattern holds wherever it is ported to.
-/oracle.py                                @raya-jahan @Ahsanul-Ameen
