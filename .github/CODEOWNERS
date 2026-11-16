@@ -1,0 +1,9 @@
+# Code owners for the CS 6360 project.
+# The protect_main ruleset requires code owner review, and a pull request
+# author cannot approve their own changes, so each path lists more than one
+# owner to keep a single person from being able to deadlock a pull request.
+# Later patterns take precedence over earlier ones.
+
+/sqlancer_changes/    @aaronngx @NoshinUlfat
+/folding_the_window/  @NoshinUlfat @aaronngx
+/reports/             @Ahsanul-Ameen @NoshinUlfat
