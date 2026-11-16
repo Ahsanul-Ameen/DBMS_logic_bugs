@@ -1,0 +1,111 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage[letterpaper,left=0.8in,right=0.8in,top=0.65in,bottom=0.65in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{titlesec}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!45!black,urlcolor=blue!45!black,
+  pdftitle={CS 6360 - Group 4 - Phase 4 Status Report},pdfauthor={Noshin Ulfat, Ahsanul Ameen Sabit, Raya Jahan, Dung Anh Nguyen}]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+\titleformat{\section}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{4pt}{1pt}
+\newcommand{\sql}[1]{{\footnotesize\texttt{#1}}}
+\renewcommand\citeleft{[}
+\renewcommand\citeright{]}
+\urlstyle{same}
+
+\begin{document}
+\fontsize{10}{11.6}\selectfont
+
+\begin{center}
+{\large\bfseries Extending Constant-Folding Test Oracles to Window Functions\\[1pt]
+for Automated Detection of Logic Bugs in Database Management Systems}\\[3pt]
+{\bfseries Phase 4: Status Report}\quad CS 6360.001, Group 04, Fall 2026\\[2pt]
+\footnotesize Noshin Ulfat (dal279756, team leader), Ahsanul Ameen Sabit (dal375535), Raya Jahan (dal957155), Dung Anh Nguyen (adn220001)
+\end{center}
+
+\section{a) Problem statement}
+A logic bug in a DBMS can return incorrect results to users without giving any error message. CODDTest~\cite{codd} is an automated test tool for detecting logic bugs. It first replaces part of a query with its value computed by the tool and then compares the results of the two queries. However, CODDTest cannot test window functions because the result of a window function depends on other rows (partition, order, frame). TLP~\cite{tlp} does not test window functions because they are out of the scope of TLP. NoREC~\cite{norec} does not test window functions. EET~\cite{eet} and DQP~\cite{dqp} use the same window operator on both sides of the comparison of the test oracle. In this work, we investigate how to test the evaluation of window functions with a sound oracle (no false alarms) that covers the code not tested by the existing test oracles.
+
+\section{b) Primary objective}
+The goals for the rest of the semester are (1) to establish soundness rules for folding window functions, (2) to implement five SQLancer test oracles for SQLite, PostgreSQL and DuckDB, (3) to evaluate false alarms, bugs, code coverage of five test oracles and TLP, NoREC, CODDTest and EET (if possible), (4) to verify bugs found, and to write the final paper (due on December 6).
+
+\section{c) Assumptions and methodology}
+\textbf{Assumptions.} (1) No changes in the database during the test run. (2) We compare results as multisets. (3) Any difference is manually inspected to see if it is a bug. (4) We use \sql{rowid} or \sql{(tableoid, ctid)} to identify rows. (5) Most of the generated tables do not have primary keys.
+
+\textbf{Folding oracle.} We use a helper query to evaluate the window expression $W$ for each row using the same state of the main query $Q$ and the same \sql{FROM} and \sql{WHERE} clauses. Then we rewrite the main query as $Q'$ by replacing $W$ with the evaluated values. We require that $Q'$ and $Q$ agree. For \sql{OVER ()} we use a simple aggregate as helper query. For whole partition window functions, we use a \sql{GROUP BY} as helper query. Note that neither of them runs window code. Only row-keyed window functions run window code. In our proposal, we have five rules for the folding oracle. Now we have \textbf{twelve}. R1 to R8 are for avoiding false alarms for folding. We reuse the \sql{WHERE} clause of the main query. We match partitions NULL-safely. We use exact literals. We add tie-breaker key only if we care about ties. We use the same collations as the main query. We use rounding tolerance when comparing floating point sum. R9 to R12 are for avoiding false alarms for the four window changing oracles.
+
+\textbf{Window changing oracles.} (1) Equivalences: We rewrite the window to another window with the same value (23 rewrites). (2) Peer groups: We compare the results for each group of tied rows. (3) Fence: We store the window result in a table and then filter the table. (4) Self-join: We rewrite window as a correlated subquery after Ba\v{c}a~\cite{baca}. 11 function shapes are covered.
+
+\textbf{Differences with existing work.} EET, DQP, Equivalences use window operator on both sides of comparison. Folding, Self-join use window operator on only one side. We measure the coverage and find that the $Q'$ query of the self-join does not cover any window code that $Q$ does not. It runs the join planner.
+
+\textbf{Changes from proposal.} No changes were requested by TAs or instructors. We make changes according to our own results. We add \textbf{DuckDB and four window changing oracles}. We construct queries as strings behind a per engine adapter instead of SQLancer AST nodes. We use 5 seeds instead of 3 for the campaign. We use 10 seeds instead of 5 for rule ablation because we cannot reach $p<0.05$ after Holm correction on nine comparisons with 5 per group. We expand the scope to cover joins, \sql{NTILE}, \sql{GROUPS} frames, \sql{RANGE} frames with offset. These were not covered in our proposal. We did the main runs (planned 16--29 November) on 4--25 October.
+
+\section{d) Software, tools and datasets}
+We use SQLancer commit \href{https://github.com/sqlancer/sqlancer/commit/d8e6b158a1a18ab803d1c90bbbc45f58c94c60ba}{\sql{d8e6b158}} with 22 new or changed files. We use JDK 21 and Maven 3.9. We build campaign engines from source: SQLite 3.54.0 trunk, PostgreSQL 20devel master, DuckDB main (v1.5.5-13707), all from early October 2026. We also run gates on SQLite 3.49.1 and PostgreSQL 16.15. We run the campaign on a Linux server with 48 hardware threads. We use gcov to measure coverage. Baselines are NoREC, TLP, CODDTest from SQLancer, and EET (commit \sql{d19f0ce}). We write the prototype for whole table and partition window functions in Python 3 with \sql{sqlite3} (SQLite 3.45.3, independently rerun on 3.53.1). Data: random tables and queries generated by SQLancer. We design a table for the fence oracle (1, 1.0, 'a', 'A', 0.0, $-$0.0). We have a replay corpus of known window bugs.
+
+\section{e) Experimental plan}
+We follow CODDTest, EET, DQP and report bugs by root cause, false alarms, code coverage, unique query plans, runtime cost. We compare with baselines. \textbf{Soundness (RQ1).} We manually check some queries. We run gates of 3,000 comparisons per engine. We do rule ablation. \textbf{Reliability (RQ2).} We run 5 oracles $\times$ 5 seeds $\times$ 3 engines, 24 hours per run. Control run compares nothing. \textbf{Effectiveness (RQ3).} We replay known bugs. We measure coverage on SQLite, PostgreSQL. We run 1 hour baseline runs. These are done. \textbf{Next.} Classify 9 baseline reports. Run equal time baseline runs. Measure unique query plans. Measure runtime cost. Measure DuckDB coverage. Log table contents for replay. We evaluate differences over seeds with two-sided Mann-Whitney U test, Vargha-Delaney $A_{12}$ effect size, Holm correction~\cite{arcuri}.
+
+\section{f) Current progress and preliminary findings}
+All five oracles run on all three engines. Folding gates: \textbf{0 false alarms out of 3,000 comparisons per engine} (95\% upper bound 0.10\%). Control run: \textbf{53.5 million comparisons with 0 mismatches}. Campaign (4--25 October): \textbf{1,281,484,540 comparisons}. Separate rule ablation tests: \textbf{up to 147 false alarms} out of 3,000 comparisons when a rule is off.
+
+\textbf{Whole table and partition prototype (SQLite).} 32 hand checked cases, all pass. \textbf{0 false alarms with all rules on} in 57,882 generated comparisons. We triage collation candidate cases separately. Ablation: 10 seeds $\times$ 3,000 queries per class. False alarms when a rule is removed (whole table / partition): helper without \sql{WHERE}, 7,960 / 5,275; partition match with \sql{=} instead of \sql{IS}, 10,730 (partition only); rounded floats, 549 / 388; added \sql{COLLATE}, 84 / 109; no check for tied text extremes, 8 / 26. Against all rules on, \textbf{8 of 9 comparisons are significant} ($A_{12}$ 0.95--1.00, Holm $p<0.001$). Whole table tie check is not significant ($p=0.087$).
+
+\textbf{Baselines and statistics.} We agree with SciPy on the checked cases in our statistics script. We compared the first hour of each window oracle with 1 hour baseline runs. None of 35 comparisons is significant after Holm correction. Many runs report 0 (report counts, not confirmed bug counts). \textbf{PostgreSQL coverage.} gcov build of PostgreSQL 18.0: we cover 481 of 1,257 lines (38.3\%) and 17 of 31 functions in \sql{nodeWindowAgg.c}.
+
+\begingroup\footnotesize\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.95in}>{\raggedright\arraybackslash}p{2.2in}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Engine} & \textbf{Finding} & \textbf{Status}\\
+\midrule
+DuckDB & \sql{RANGE ... 0 PRECEDING} frame sometimes splits tied rows. Found by folding, fence & No matching report identified. Same symptom as a DuckDB bug fixed in July 2026, but we still see it after the fix: 25 of 1,000 runs on main (23 Oct), 0 of 1,000 on 2.0.0 and main (30 Oct). Not filed\\
+PostgreSQL & \sql{to\_char(1, '9.')} returns zero byte on master & Found 9--12 Oct. Reported by others 18 Oct. \textbf{Fixed 20 Oct}\\
+DuckDB & $-$0.0 loses sign after sort (2,554 mismatches) & Known\\
+All three & Filter pushed below a window that tells equal partition values apart & Known. PostgreSQL accepts it by design\\
+SQLite & Two windows with different definitions. Comparing \sql{MIN}/\sql{MAX} text result with a column uses the collation of the window argument (6 distinct queries, \textbf{1 root cause}) & \textbf{Candidate bug with reproducer.} Seen on 3.43.2, 3.45.3, 3.53.3, and \textbf{current trunk (3.55.0, 15 Nov)}. We will check it against prior reports\\
+DuckDB (old releases) & Empty \sql{ROWS} frame count. \sql{PARTITION BY a, a}. 0.0 vs $-$0.0 filter & Re-found in replay within 9 seconds, in at least 2 of 3 seeds\\
+\bottomrule
+\end{tabularx}\endgroup
+
+\textbf{Next steps.} Check the SQLite candidate against prior reports. If confirmed and unreported, report it. Investigate two more DuckDB findings (1 internal error, 7 \sql{DENSE\_RANK} differences). Log table contents for replay.
+
+\textbf{Contributions.} Noshin Ulfat: SQLite prototype, hand checked cases, 10 seeds ablation, triage of collation candidate. Ahsanul Ameen Sabit: statistical analysis (Mann-Whitney U, $A_{12}$, Holm), independent reproduction of prototype results, comparison with baselines, review of baseline runs, results, feedback. Raya Jahan: PostgreSQL coverage build, measurement of window executor, PostgreSQL validation harness. Dung Anh Nguyen: five SQLancer oracles, gates, 24 hour campaign, control, replay, coverage per oracle, baseline runs.
+
+\section{g) Plan and schedule}
+\begingroup\footnotesize\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.95in}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Dates} & \textbf{Plan}\\
+\midrule
+Oct 4--Nov 12 & Done: rules, five oracles, gates, 24 hour campaign, control, replay, coverage, first baselines\\
+Nov 13--15 & Done: status report, prototype (10 seeds ablation, triage), statistics script\\
+Nov 16--22 & Classify baseline reports. Equal time baseline runs. Unique query plans. Runtime cost. DuckDB coverage\\
+Nov 23--29 & Statistics on classified results. Verify and reduce findings if needed, including SQLite candidate. Report confirmed new bugs\\
+Nov 30--Dec 5 & Results and discussion. Final paper (due Dec 6)\\
+\bottomrule
+\end{tabularx}\endgroup
+
+\begingroup\footnotesize\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{codd} C. Zhang, M. Rigger. Constant Optimization Driven Database System Testing. \emph{Proc.\ ACM Manag.\ Data} 3(1), Art.\ 24, 2025. \url{https://doi.org/10.1145/3709674}
+\bibitem{tlp} M. Rigger, Z. Su. Finding Bugs in Database Systems via Query Partitioning. \emph{Proc.\ ACM Program.\ Lang.}\ 4(OOPSLA), Art.\ 211, 2020. \url{https://doi.org/10.1145/3428279}
+\bibitem{norec} M. Rigger, Z. Su. Detecting Optimization Bugs in Database Engines via Non-Optimizing Reference Engine Construction. \emph{ESEC/FSE}, 2020. \url{https://doi.org/10.1145/3368089.3409710}
+\bibitem{eet} Z.-M. Jiang, Z. Su. Detecting Logic Bugs in Database Engines via Equivalent Expression Transformation. \emph{OSDI}, 2024. \url{https://www.usenix.org/conference/osdi24/presentation/jiang}
+\bibitem{dqp} J. Ba, M. Rigger. Keep It Simple: Testing Databases via Differential Query Plans. \emph{Proc.\ ACM Manag.\ Data} 2(3), Art.\ 188, 2024. \url{https://doi.org/10.1145/3654991}
+\bibitem{baca} R. Ba\v{c}a. Window Function Expression: Let the Self-join Enter. \emph{PVLDB} 17(9), 2024. \url{https://doi.org/10.14778/3665844.3665848}
+\bibitem{arcuri} A. Arcuri, L. Briand. A Practical Guide for Using Statistical Tests to Assess Randomized Algorithms in Software Engineering. \emph{ICSE}, 2011. \url{https://doi.org/10.1145/1985793.1985795}
+\end{thebibliography}\endgroup
+
+\end{document}
