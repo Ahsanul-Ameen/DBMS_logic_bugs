@@ -1,0 +1,221 @@
+% Draft text for the whole-table and partition classes (Noshin's part).
+% Four blocks, one for each paper section they belong to:
+%   BLOCK A -> Section 6  Methodology / Proposed Approach
+%   BLOCK B -> Section 7  Implementation / Experimental Setup
+%   BLOCK C -> Section 8  Results / Analysis
+%   BLOCK D -> Section 9  Discussion
+% Every number comes from results/paper_numbers.json (made by make_report.py). If a run is repeated,
+% re-run ./run_all.sh and copy the new numbers; the tables are \input from results/tab_*.tex.
+% Undefined here: \ref{sec:baselines} (the section that compares with TLP, NoREC and CODDTest, Ahsanul's part).
+% NOT compiled here (no LaTeX on this machine): check it in Overleaf.
+
+% ============================================================================================
+% BLOCK A: Methodology
+% ============================================================================================
+\subsection{Folding whole-table and partition windows}
+
+\paragraph{Setting.}
+We test one table $t$ with a unique, non-NULL key $k$. A test query has the form
+\texttt{SELECT k, $e_1$, \ldots, $e_m$ FROM t [WHERE $\varphi$]}, where each $e_i$ may contain window
+functions with a complete window specification. For a window function $W$ in $Q$, a helper query
+$H_W$ evaluates $W$ on the same table with the same \texttt{WHERE} clause. The folded query $Q'$ is $Q$ with
+every $W$ replaced by a fold expression $F_W$ built from the rows of $H_W$. $Q'$ has no window operator, so it
+runs through a different part of the optimizer and executor than $Q$. On one database state the two queries
+must return the same rows, which we match on $k$. A difference is either a DBMS bug or a flaw in our rule.
+
+\paragraph{Whole-table windows.}
+A window is whole-table if its frame covers every row: \texttt{OVER ()}, or an \texttt{ORDER BY} together with
+\texttt{BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING} (\texttt{ROWS} or \texttt{RANGE}). For
+\texttt{COUNT}, \texttt{SUM}, \texttt{AVG}, \texttt{MIN} and \texttt{MAX} such a window has one value for the
+whole result, so $F_W$ is a single literal, the first row returned by
+\texttt{SELECT $W$ FROM t WHERE $\varphi$ LIMIT 1}.
+
+\paragraph{Partition windows.}
+For a window with \texttt{PARTITION BY} $p_1,\ldots,p_n$ and a full frame, the value is constant inside each
+partition. The helper returns the pairs $(p_1,\ldots,p_n,w)$ and $F_W$ is a lookup with one arm per partition
+that occurs:
+\begin{verbatim}
+CASE WHEN (p1) IS v1 AND (p2) IS v2 THEN w1
+     WHEN ...                       THEN w2
+     ELSE NULL END
+\end{verbatim}
+
+\paragraph{Safety rules.}
+Each rule below removes one source of false alarms that we met in hand checks and then measured
+(Section~\ref{sec:wp-results}). We number them as in our status report; rule R3, the key tiebreaker for
+order-dependent functions, belongs to the tie-sensitive class.
+\begin{itemize}
+\item \textbf{R1, same \texttt{WHERE}.} The window is computed after the \texttt{WHERE} clause has removed
+  rows. If $H_W$ ignores $\varphi$, it sees rows that $Q$ never saw, and every value that depends on them is wrong.
+\item \textbf{R2, null-safe partition match.} \texttt{x = NULL} is never true, so a partition whose key is
+  NULL would fall through to \texttt{ELSE NULL}. We compare with \texttt{IS}, which treats two NULLs as equal,
+  as \texttt{PARTITION BY} does.
+\item \textbf{R4, exact literals.} Integers are written as they are, floating-point values with the shortest
+  decimal string that reads back to the same double, and the SQL type (integer, real, text, NULL) is kept.
+  Floating-point results are compared with a tolerance of $10^{-12}$ times a scale that grows with the table: one, plus the sum
+  of the absolute values of the real column, plus ten per row. Reordering a sum of $n$ doubles changes it by at most about
+  $n\varepsilon\sum|x|$ with $\varepsilon=1.1\cdot 10^{-16}$; for $n=300$ the tolerance is about 30 times this bound and far below any wrong value.
+\item \textbf{R5, no added collation.} In SQLite the result of a window \texttt{MIN} or \texttt{MAX} is not a
+  column and has no collation, so the folded text literal must stay plain. Adding \texttt{COLLATE} changes how it
+  compares with other text. This rule depends on the DBMS; PostgreSQL derives the collation through the aggregate.
+\item \textbf{R5b, unique extreme text value.} \texttt{MIN} and \texttt{MAX} over a column with a collation other than
+  \texttt{BINARY} return some value among those that compare equal (for example \texttt{eng} and \texttt{ENG}
+  under \texttt{NOCASE}), and the DBMS does not say which. If the extreme value has byte-different ties in the
+  filtered rows, the query is dropped.
+\end{itemize}
+
+\paragraph{Example.}
+With $t(k,\mathit{dept},\mathit{sal})$ the query
+\begin{verbatim}
+SELECT k, sal - AVG(sal) OVER (PARTITION BY dept) FROM t WHERE sal > 60;
+\end{verbatim}
+is folded after the helper
+\texttt{SELECT dept, AVG(sal) OVER (PARTITION BY dept) FROM t WHERE sal > 60} has returned, say,
+\texttt{(eng,150.0)}, \texttt{(ops,75.0)} and \texttt{(NULL,80.0)}:
+\begin{verbatim}
+SELECT k, sal - (CASE WHEN (dept) IS 'eng' THEN 150.0
+                      WHEN (dept) IS 'ops' THEN 75.0
+                      WHEN (dept) IS NULL  THEN 80.0 ELSE NULL END)
+FROM t WHERE sal > 60;
+\end{verbatim}
+
+% ============================================================================================
+% BLOCK B: Implementation / experimental setup
+% ============================================================================================
+\subsection{Prototype and test generation for whole-table and partition windows}
+
+\paragraph{Prototype.}
+The oracle is about 380 lines of Python 3.12 that use the \texttt{sqlite3} module (SQLite 3.45.3) and nothing
+else. It generates a database, generates queries, runs $Q$, $H_W$ and $Q'$, and compares the results. Every rule
+has a switch, so a rule can be turned off to measure what it prevents.
+
+\paragraph{Databases.}
+Each database is one table \texttt{t(k INTEGER PRIMARY KEY, g1 INTEGER, g2 TEXT, i1 INTEGER, r1 REAL, t1 TEXT)}.
+The text columns \texttt{g2} and \texttt{t1} get a random collation from \texttt{BINARY}, \texttt{NOCASE} and
+\texttt{RTRIM}. Values come from small domains so that partitions and ties occur, each column is NULL with
+probability 0.2, and the \texttt{r1} values include $0.1$, $0.2$, $\pm 10^{15}$ and $10^{-9}$. In the first setting
+tables have 0 to 40 rows; in the second half of the tables have 100 to 300 rows. A table gets a random index
+with probability 0.4 and \texttt{ANALYZE} with probability 0.15, which changes the plans. Ten queries are run on each database.
+
+\paragraph{Queries.}
+A query has one or two windows. The function is \texttt{COUNT(*)}, \texttt{COUNT}, \texttt{SUM}, \texttt{AVG},
+\texttt{MIN}, \texttt{MAX} or \texttt{TOTAL}, over a numeric or a text column. A whole-table window is
+\texttt{OVER ()} or has an \texttt{ORDER BY} with a full frame. A partition window uses one of eight key lists
+(columns, two columns, \texttt{(i1 \% 2)}, \texttt{(i1 > 0)}, \texttt{lower(g2)}, and others) and may add the
+same ordered full frame. The select-list expression is one of 13 numeric or 10 text templates, such as
+\texttt{W + 1}, \texttt{typeof(W)}, \texttt{CASE WHEN c > W THEN 1 ELSE 0 END} or \texttt{W = c}. The
+\texttt{WHERE} clause is one of ten predicates or absent.
+
+\paragraph{Comparison and metrics.}
+Rows are matched on $k$ and compared cell by cell. A cell must have the same type; integers and text must be
+equal, floating-point values must agree within the tolerance of R4. A mismatch is replayed by hand, and each select-list
+expression is also run alone, to see whether the original query changes its answer only because of another window.
+Besides false alarms we record the number of queries dropped by R5b, the query plan from
+\texttt{EXPLAIN QUERY PLAN} with numbers removed, the number of VDBE instructions from \texttt{EXPLAIN}, and the time of
+$Q{+}H_W{+}Q'$ relative to $Q$.
+
+\paragraph{Runs.}
+The false-alarm runs use seeds 1 to 5 and the ablation seeds 1 to 10, with 3,000 queries per class and seed. We also wrote 15 whole-table and 15 partition queries
+on an eight-row table and worked out their answers by hand before running them. The whole pipeline reruns in about two minutes
+(\texttt{run\_all.sh}).
+
+% ============================================================================================
+% BLOCK C: Results
+% ============================================================================================
+\subsection{Results for whole-table and partition windows}\label{sec:wp-results}
+
+\paragraph{Validation.}
+On the hand-checked set, SQLite's answer equals the hand-derived answer in all 30 queries, and each folded query returns the same
+rows as its original. A collation case and a tie case pass too. Switching a rule off makes the matching cases
+fail: R1 fails four cases (three result cases and the tie case), R2 fails 14 of the 15 partition cases, and R4, R5 and R5b fail one case each.
+
+\paragraph{False alarms.}
+Table~\ref{tab:wp-e2} shows 57,882 comparisons with the full rule set and no false alarm.
+With no event in $n$ trials, the one-sided 95\% upper bound on the false-alarm rate is $1-0.05^{1/n}\approx 3/n$, about
+0.02\% per class and setting. R5b drops 0.9\% to 1\% of the whole-table queries and 4.5\% to 7.7\% of the partition queries. No
+floating-point cell (about 532,000 compared) differed even in its last bit, so the tolerance was never used on SQLite.
+
+\begin{table}[t]
+\centering\small
+\caption{False-alarm gate. Five seeds of 3,000 queries per class and setting, all rules on.}\label{tab:wp-e2}
+\input{results/tab_e2.tex}
+\end{table}
+
+\paragraph{Ablation.}
+Table~\ref{tab:wp-abl} and Figure~\ref{fig:wp-abl} show what happens when one rule is switched off.
+R1, R2 (partition), R4 and R5 caused false alarms in every one of the ten seeds in both classes.
+R1 and R2 matter most: without R1, 27\% of whole-table and 19\% of partition queries are false alarms, and without R2 37\% of
+partition queries are. R5b is rare: it mattered in four of ten seeds for whole-table and in nine of ten for partition queries.
+A two-sided Mann-Whitney U test of each rule-off setting against all rules on, over the ten seeds and with Holm
+correction across the nine comparisons, gives $\hat{A}_{12} = 1.00$ and $p < 0.001$ for R1, R2 (partition), R4 and R5, and
+$\hat{A}_{12} = 0.95$, $p < 0.001$ for R5b on partition queries. R5b on whole-table queries is too rare to separate from
+all rules on at this sample size ($\hat{A}_{12} = 0.70$, $p = 0.087$; exact test, since 16 of the 20 seed values are zero).
+Cases of the collation bug described below are removed from all counts.
+
+\begin{table}[t]
+\centering\small
+\caption{False alarms with one rule switched off: total over ten seeds of 3,000 queries, mean per run in brackets.}\label{tab:wp-abl}
+\input{results/tab_ablation.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_ablation.pdf}
+\caption{False alarms as a share of compared queries when one rule is switched off (log scale). R2 does not apply to whole-table windows.}\label{fig:wp-abl}
+\end{figure}
+
+\paragraph{Different execution paths.}
+All original queries are planned with a window subquery or co-routine, and none of the folded queries is
+(Table~\ref{tab:wp-plans}). The folded query also needs far fewer VDBE instructions: 17 against 82 for whole-table and
+38 against 110 for partition queries (small tables). So $Q$ and $Q'$ do test different code, which is
+the property the oracle depends on.
+
+\begin{table}[t]
+\centering\small
+\caption{Query plans of $Q$ and $Q'$ (small tables, mean over five runs).}\label{tab:wp-plans}
+\input{results/tab_plans.tex}
+\end{table}
+
+\paragraph{Cost.}
+Running $Q$, $H_W$ and $Q'$ takes 2.3 times (whole-table) and 2.8 times (partition) as long as running $Q$ alone on small
+in-memory tables, and 2.0 and 2.8 times on large ones.
+
+\paragraph{A candidate SQLite bug.}
+With all rules on, eight mismatches appeared (four in the false-alarm runs, four in the ablation), in whole-table and partition queries, and all have one cause. A query with two windows of different
+definitions compares a window \texttt{MIN} or \texttt{MAX} over text with a text column of another collation. SQLite returns a
+different answer than for the same comparison in a query with one window, with identical window definitions, or with a plain aggregate.
+A one-row table shows it:
+\begin{verbatim}
+CREATE TABLE t(k INTEGER PRIMARY KEY, a TEXT COLLATE BINARY,
+               p INTEGER, c TEXT COLLATE NOCASE);
+INSERT INTO t VALUES (1, 'b ', 0, 'B ');
+SELECT COUNT(*) OVER (PARTITION BY a),
+       MAX(a) OVER (PARTITION BY p) = c FROM t;   -- second column: 0, expected 1
+\end{verbatim}
+The result is 0 on SQLite 3.43.2, 3.45.3 and 3.53.3, while \texttt{'b ' = c} and the same comparison with one window give
+1. The window result has no collation, so the collation of \texttt{c} should decide; the faulty query seems to use the collation of
+\texttt{a}. We have not reported it. Our search of the SQLite forum found no matching post, but a closed 2019 ticket
+about collations lost when a window function is added to a query is close and we could not read it, so we do not
+yet know whether this case is new.
+
+% ============================================================================================
+% BLOCK D: Discussion
+% ============================================================================================
+\subsection{Discussion for whole-table and partition windows}
+
+\paragraph{Strengths.}
+The rules are small, each is tied to a false alarm we measured, and with all of them on we saw no false alarm in
+57,882 comparisons. The folded query leaves out the window operator in every test, and the oracle found a collation inconsistency
+in SQLite in 4 of the 10 partition runs of 3,000 queries.
+
+\paragraph{Weaknesses.}
+$H_W$ runs the same window code as $Q$. A window bug that gives the same wrong value in both goes unnoticed, so the oracle finds
+inconsistencies between the window path and the plain path, not every wrong window value. Rule R5b is conservative and drops
+up to 7.7\% of partition queries, even when the tie does not matter for the expression. Our window functions are aggregates with
+a full frame; ranking, \texttt{LAG}, \texttt{LEAD} and moving frames are handled by the other classes.
+
+\paragraph{Limits of the evidence.}
+The results are for SQLite only. SQLite has no exact decimal type, so the decimal rule is not tested here. The tolerance was never needed,
+so we cannot say yet whether it is right for another DBMS. R5 depends on how a DBMS derives collations, and the
+PostgreSQL port has to check it again. We did not measure how many of these bugs TLP, NoREC or CODDTest would find; that comparison
+is made with SQLancer in Section~\ref{sec:baselines}.
