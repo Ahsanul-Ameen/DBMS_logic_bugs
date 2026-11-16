@@ -4,6 +4,8 @@
 # owner to keep a single person from being able to deadlock a pull request.
 # Later patterns take precedence over earlier ones.
 
-/sqlancer_changes/    @aaronngx @NoshinUlfat
-/folding_the_window/  @NoshinUlfat @aaronngx
-/reports/             @Ahsanul-Ameen @NoshinUlfat
+/sqlancer_changes/                        @aaronngx @NoshinUlfat @Ahsanul-Ameen
+/folding_the_window/                      @NoshinUlfat @aaronngx @Ahsanul-Ameen
+/folding_the_window/coverage/             @raya-jahan @aaronngx @Ahsanul-Ameen
+/whole_partition_oracle/                  @NoshinUlfat @Ahsanul-Ameen
+/reports/                                 @Ahsanul-Ameen @NoshinUlfat
