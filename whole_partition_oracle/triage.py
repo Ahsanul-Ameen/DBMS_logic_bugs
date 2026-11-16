@@ -32,7 +32,7 @@ def rows(con, sql):
 
 def main():
     n = 0
-    for path in sorted(glob.glob(os.path.join(HERE, "results", "e2*_mismatches.jsonl"))):
+    for path in sorted(glob.glob(os.path.join(HERE, "results", "e2*_mismatches.jsonl")) + glob.glob(os.path.join(HERE, "results", "ablation_correct_mismatches.jsonl"))):
         for line in open(path):
             rec = json.loads(line)
             n += 1

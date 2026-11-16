@@ -19,8 +19,8 @@
    "qp_with_window_subquery": 0.0,
    "ops_q": 82.49808067883359,
    "ops_qp": 17.058791837834196,
-   "runtime_ratio_mean": 2.319017459071142,
-   "runtime_ratio_sd": 0.023963463935919038
+   "runtime_ratio_mean": 2.3376730421697434,
+   "runtime_ratio_sd": 0.015138911738096771
   },
   "e2/partition": {
    "seeds": 5,
@@ -40,8 +40,8 @@
    "qp_with_window_subquery": 0.0,
    "ops_q": 110.08672899804633,
    "ops_qp": 38.0608428691041,
-   "runtime_ratio_mean": 2.839091284746523,
-   "runtime_ratio_sd": 0.02905782396316257
+   "runtime_ratio_mean": 2.839493479925999,
+   "runtime_ratio_sd": 0.008791312655581165
   },
   "e2large/whole": {
    "seeds": 5,
@@ -61,8 +61,8 @@
    "qp_with_window_subquery": 0.0,
    "ops_q": 82.42869641294838,
    "ops_qp": 17.062588330304866,
-   "runtime_ratio_mean": 2.014702754806106,
-   "runtime_ratio_sd": 0.007263311863753991
+   "runtime_ratio_mean": 2.019348238269833,
+   "runtime_ratio_sd": 0.006268574579491179
   },
   "e2large/partition": {
    "seeds": 5,
@@ -82,8 +82,8 @@
    "qp_with_window_subquery": 0.0,
    "ops_q": 109.5362664354862,
    "ops_qp": 69.97442566103165,
-   "runtime_ratio_mean": 2.7833831880620448,
-   "runtime_ratio_sd": 0.012829200566096486
+   "runtime_ratio_mean": 2.7846084277144327,
+   "runtime_ratio_sd": 0.009154399305151415
   }
  },
  "ablation": {
@@ -93,13 +93,20 @@
     0,
     0,
     0,
+    0,
+    0,
+    0,
+    0,
+    0,
     0
    ],
    "mean": 0,
    "sd": 0.0,
    "total": 0,
-   "compared": 14849,
-   "rate": 0.0
+   "dbms_candidate": 1,
+   "compared": 29692,
+   "rate": 0.0,
+   "seeds_with_false_alarms": 0
   },
   "correct rules/partition": {
    "per_seed": [
@@ -107,13 +114,20 @@
     0,
     0,
     0,
+    0,
+    0,
+    0,
+    0,
+    0,
     0
    ],
    "mean": 0,
    "sd": 0.0,
    "total": 0,
-   "compared": 14332,
-   "rate": 0.0
+   "dbms_candidate": 3,
+   "compared": 28706,
+   "rate": 0.0,
+   "seeds_with_false_alarms": 0
   },
   "rule 1 off: helper ignores WHERE/whole": {
    "per_seed": [
@@ -121,13 +135,20 @@
     887,
     765,
     794,
-    804
+    804,
+    753,
+    763,
+    829,
+    810,
+    735
    ],
-   "mean": 814,
-   "sd": 40.659562220958556,
-   "total": 4070,
-   "compared": 14860,
-   "rate": 0.27388963660834453
+   "mean": 796,
+   "sd": 42.22558466143482,
+   "total": 7960,
+   "dbms_candidate": 1,
+   "compared": 29714,
+   "rate": 0.26788719122299254,
+   "seeds_with_false_alarms": 10
   },
   "rule 1 off: helper ignores WHERE/partition": {
    "per_seed": [
@@ -135,13 +156,20 @@
     537,
     479,
     538,
-    540
+    539,
+    527,
+    512,
+    540,
+    550,
+    525
    ],
-   "mean": 524.4,
-   "sd": 23.07032726252491,
-   "total": 2622,
-   "compared": 14007,
-   "rate": 0.18719211822660098
+   "mean": 527.5,
+   "sd": 18.959166648352454,
+   "total": 5275,
+   "dbms_candidate": 2,
+   "compared": 28049,
+   "rate": 0.188063745588078,
+   "seeds_with_false_alarms": 10
   },
   "rule 2 off: partition match with =/whole": {
    "per_seed": [
@@ -149,27 +177,41 @@
     0,
     0,
     0,
+    0,
+    0,
+    0,
+    0,
+    0,
     0
    ],
    "mean": 0,
    "sd": 0.0,
    "total": 0,
-   "compared": 14849,
-   "rate": 0.0
+   "dbms_candidate": 1,
+   "compared": 29692,
+   "rate": 0.0,
+   "seeds_with_false_alarms": 0
   },
   "rule 2 off: partition match with =/partition": {
    "per_seed": [
     1123,
     1088,
-    1013,
+    1012,
     1090,
-    1048
+    1047,
+    1077,
+    1047,
+    1095,
+    1115,
+    1036
    ],
-   "mean": 1072.4,
-   "sd": 38.045236232674384,
-   "total": 5362,
-   "compared": 14332,
-   "rate": 0.37412782584426457
+   "mean": 1073,
+   "sd": 34.23448553724738,
+   "total": 10730,
+   "dbms_candidate": 3,
+   "compared": 28706,
+   "rate": 0.37378945168257505,
+   "seeds_with_false_alarms": 10
   },
   "rule 4 off: floats rounded to 6 digits/whole": {
    "per_seed": [
@@ -177,27 +219,41 @@
     61,
     46,
     56,
-    53
+    53,
+    83,
+    49,
+    56,
+    51,
+    41
    ],
-   "mean": 53.8,
-   "sd": 4.874423042781576,
-   "total": 269,
-   "compared": 14849,
-   "rate": 0.018115698026803153
+   "mean": 54.9,
+   "sd": 10.76522178127325,
+   "total": 549,
+   "dbms_candidate": 1,
+   "compared": 29692,
+   "rate": 0.018489828910144147,
+   "seeds_with_false_alarms": 10
   },
   "rule 4 off: floats rounded to 6 digits/partition": {
    "per_seed": [
     42,
     45,
-    36,
+    35,
     30,
-    47
+    46,
+    31,
+    32,
+    38,
+    47,
+    42
    ],
-   "mean": 40,
-   "sd": 6.2289646009589745,
-   "total": 200,
-   "compared": 14332,
-   "rate": 0.013954786491766676
+   "mean": 38.8,
+   "sd": 6.144916598294887,
+   "total": 388,
+   "dbms_candidate": 3,
+   "compared": 28706,
+   "rate": 0.013516338047794885,
+   "seeds_with_false_alarms": 10
   },
   "rule 5 off: COLLATE added to text literal/whole": {
    "per_seed": [
@@ -205,13 +261,20 @@
     5,
     10,
     12,
-    7
+    7,
+    8,
+    8,
+    3,
+    12,
+    10
    ],
-   "mean": 8.6,
-   "sd": 2.4166091947189146,
-   "total": 43,
-   "compared": 14849,
-   "rate": 0.0028958179001952996
+   "mean": 8.4,
+   "sd": 2.727636339397171,
+   "total": 84,
+   "dbms_candidate": 0,
+   "compared": 29692,
+   "rate": 0.0028290448605685034,
+   "seeds_with_false_alarms": 10
   },
   "rule 5 off: COLLATE added to text literal/partition": {
    "per_seed": [
@@ -219,13 +282,20 @@
     9,
     13,
     9,
-    8
+    8,
+    14,
+    16,
+    10,
+    15,
+    9
    ],
-   "mean": 9,
-   "sd": 2.280350850198276,
-   "total": 45,
-   "compared": 14332,
-   "rate": 0.003139826960647502
+   "mean": 10.9,
+   "sd": 3.176476034853718,
+   "total": 109,
+   "dbms_candidate": 1,
+   "compared": 28706,
+   "rate": 0.0037971155855918625,
+   "seeds_with_false_alarms": 10
   },
   "rule 5b off: no text tie check/whole": {
    "per_seed": [
@@ -233,30 +303,49 @@
     0,
     2,
     0,
+    0,
+    0,
+    1,
+    0,
+    2,
     0
    ],
-   "mean": 1,
-   "sd": 1.2649110640673518,
-   "total": 5,
-   "compared": 15000,
-   "rate": 0.0003333333333333333
+   "mean": 0.8,
+   "sd": 1.0770329614269007,
+   "total": 8,
+   "dbms_candidate": 1,
+   "compared": 30000,
+   "rate": 0.0002666666666666667,
+   "seeds_with_false_alarms": 4
   },
   "rule 5b off: no text tie check/partition": {
    "per_seed": [
     6,
     1,
-    3,
+    2,
     5,
-    3
+    2,
+    3,
+    2,
+    0,
+    3,
+    2
    ],
-   "mean": 3.6,
-   "sd": 1.7435595774162693,
-   "total": 18,
-   "compared": 15000,
-   "rate": 0.0012
+   "mean": 2.6,
+   "sd": 1.6852299546352718,
+   "total": 26,
+   "dbms_candidate": 3,
+   "compared": 30000,
+   "rate": 0.0008666666666666666,
+   "seeds_with_false_alarms": 9
   },
   "tolerance off: bit-exact float compare/whole": {
    "per_seed": [
+    0,
+    0,
+    0,
+    0,
+    0,
     0,
     0,
     0,
@@ -266,22 +355,32 @@
    "mean": 0,
    "sd": 0.0,
    "total": 0,
-   "compared": 14849,
-   "rate": 0.0
+   "dbms_candidate": 1,
+   "compared": 29692,
+   "rate": 0.0,
+   "seeds_with_false_alarms": 0
   },
   "tolerance off: bit-exact float compare/partition": {
    "per_seed": [
     0,
     0,
-    1,
     0,
-    1
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
    ],
-   "mean": 0.4,
-   "sd": 0.4898979485566356,
-   "total": 2,
-   "compared": 14332,
-   "rate": 0.00013954786491766677
+   "mean": 0,
+   "sd": 0.0,
+   "total": 0,
+   "dbms_candidate": 3,
+   "compared": 28706,
+   "rate": 0.0,
+   "seeds_with_false_alarms": 0
   }
- }
+ },
+ "ablation_seeds": 10
 }

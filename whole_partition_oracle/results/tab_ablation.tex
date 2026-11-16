@@ -1,10 +1,10 @@
-% Table: rule ablation. False alarms summed over 5 seeds x 3,000 queries; mean per run in brackets
+% Table: rule ablation. False alarms summed over 10 seeds x 3,000 queries; mean per run in brackets
 \begin{tabular}{lrr}\hline
 Rule switched off & Whole table & Partition \\\hline
 None (all rules on) & 0 (0) & 0 (0) \\
-R1: helper query drops the WHERE clause & 4,070 (814) & 2,622 (524) \\
-R2: partitions matched with $=$, not IS & n/a & 5,362 (1072) \\
-R4: floats rounded to 6 digits & 269 (54) & 200 (40) \\
-R5: COLLATE added to folded text & 43 (9) & 45 (9) \\
-R5b: no tie check for text MIN/MAX & 5 (1) & 18 (4) \\
+R1: helper query drops the WHERE clause & 7,960 (796) & 5,275 (528) \\
+R2: partitions matched with $=$, not IS & n/a & 10,730 (1073) \\
+R4: floats rounded to 6 digits & 549 (55) & 388 (39) \\
+R5: COLLATE added to folded text & 84 (8) & 109 (11) \\
+R5b: no tie check for text MIN/MAX & 8 (1) & 26 (3) \\
 \hline\end{tabular}

@@ -12,12 +12,12 @@ Noshin's part of the Phase 2 plan. Python 3 + `sqlite3`; `matplotlib` only for t
 |---|---|
 | `oracle.py` | fold rules, comparison, random database + query generator, rule switches (`Flags`), plan/instruction counts |
 | `validation.py` | E1: hand-written validation set (answers derived by hand from the 8-row table in the file) |
-| `run_experiments.py` | E2 (small tables), E2 large tables, E2b rule ablation; 5 seeds x 3,000 queries per class |
+| `run_experiments.py` | E2 (small tables) and E2 large tables with seeds 1-5; E2b rule ablation with seeds 1-10; 3,000 queries per class and seed |
 | `triage.py` | replays every mismatch and tests the "second window changes the answer" hypothesis |
 | `make_report.py` | writes `results/paper_numbers.json`, `results/tab_e2.tex`, `tab_ablation.tex`, `tab_plans.tex`, `results/fig_ablation.pdf/.png` |
-| `results/triage.json` | the manual triage record (4 mismatches, 1 root cause) |
+| `results/triage.json` | the manual triage record (8 mismatches, 1 root cause) |
 | `results/repro_two_windows_collation.sql` | minimal repro of the candidate SQLite bug |
-| `results/*_mismatches.jsonl` | every mismatch with its full DB script. `ablation_mismatches.jsonl` (24 MB of deliberate naive-rule false alarms) is git-ignored; `./run_all.sh` recreates it |
+| `results/*_mismatches.jsonl` | every mismatch with its full DB script. `ablation_mismatches.jsonl` (24 MB of deliberate naive-rule false alarms) is git-ignored; `./run_all.sh` recreates it. `ablation_correct_mismatches.jsonl` holds the ablation's mismatches with all rules on |
 | `paper/` | draft paper text for this part (see `paper/README.md`) |
 
 ## Rules
@@ -29,7 +29,7 @@ Q = `SELECT k, <expr with window W> FROM t [WHERE phi]`; H evaluates W with the 
 * **Rule 5b (safety condition):** `MIN/MAX` over a non-BINARY text column returns *some* value among those equal under the collation, so the query is dropped if the extreme value has byte-different ties.
 * Out of scope (as in Phase 2): joins, grouping, DISTINCT, LIMIT, subqueries, offset RANGE, GROUPS, NTILE. Row-dependent and tie-sensitive classes belong to Dung.
 
-## Results (SQLite 3.45.3 via Python 3.12; seeds 1-5)
+## Results (SQLite 3.45.3 via Python 3.12; E2 seeds 1-5, ablation seeds 1-10)
 **E1 validation:** whole table 15/15, partition 15/15, collation case 1/1, safety case 1/1. The DBMS answer equals the hand answer in all 32 cases and Q' = Q. Cases that fail when a rule is switched off: rule 1 -> WT06, WT12, PT07; rule 2 -> 14 of 15 partition cases; rule 4 -> WT04; rule 5 -> CL01; rule 5b -> SC01.
 
 **E2 false-alarm gate (correct rules):**
@@ -43,26 +43,26 @@ Q = `SELECT k, <expr with window W> FROM t [WHERE phi]`; H evaluates W with the 
 
 Four mismatches also appeared (all partition class). All four were triaged by hand and share one root cause, a candidate SQLite bug (below), so none is a false alarm. No float result ever needed the tolerance (none of about 532,000 compared float cells differed at all).
 
-**Ablation (false alarms summed over 5 seeds x 3,000 queries):**
+**Ablation (false alarms summed over 10 seeds x 3,000 queries; collation-bug cases removed):**
 
 | Rule switched off | Whole | Partition |
 |---|---|---|
 | none (correct rules) | 0 | 0 |
-| 1: helper ignores WHERE | 4,070 | 2,622 |
-| 2: partition match with `=` | n/a | 5,362 |
-| 4: floats rounded to 6 digits | 269 | 200 |
-| 5: COLLATE added to text literal | 43 | 45 |
-| 5b: no text tie check | 5 | 18 |
-| tolerance off (bit-exact) | 0 | 0 (the 2 counted by the script are the collation-bug cases) |
+| 1: helper ignores WHERE | 7,960 | 5,275 |
+| 2: partition match with `=` | n/a | 10,730 |
+| 4: floats rounded to 6 digits | 549 | 388 |
+| 5: COLLATE added to text literal | 84 | 109 |
+| 5b: no text tie check | 8 | 26 |
+| tolerance off (bit-exact) | 0 | 0 |
 
-The raw ablation counts include up to 2 instances of the collation bug per variant; they are negligible next to the totals.
+The rule-off runs regenerate the same queries as the triaged collation-bug cases (same class, seed and SQL); `make_report.py` counts those copies as the DBMS bug, not as false alarms, and writes `dbms_candidate` and `false_alarms` next to the raw `mismatch` count in every row of `ablation_summary.json`. Statistics scripts should use `false_alarms`. 10 seeds are used because with 5 per group the Mann-Whitney U test cannot reach p < 0.05 after Holm correction over 9 comparisons.
 
 **Execution paths (RQ3 metric, small tables):** every original query Q is planned with a window subquery or co-routine (100%); no folded query Q' is (0%). Mean unique plans per run: Q 30 (whole) / 35 (partition), Q' 8 / 8. Mean VDBE instructions per query: Q 82 / 110, Q' 17 / 38.
 
 **Cost:** Q + H + Q' takes about 2.3x (whole) and 2.8x (partition) the time of Q alone, in-memory tiny tables. Large tables: 2.0x and 2.8x.
 
-## The candidate bug (4 instances, 1 root cause)
-`results/repro_two_windows_collation.sql`. A window `MAX(a)` (column `a` BINARY) is compared with a column `c` (NOCASE) holding `'B '` while `a` holds `'b '`. The comparison should use `c`'s collation and return 1; plain aggregate and single-window versions do. When the query has **two windows with different definitions**, it returns 0. Seen on SQLite 3.43.2, 3.45.3 and 3.53.3. In all 4 mismatches the window's text column (BINARY or RTRIM) and the compared column (NOCASE) had different collations.
+## The candidate bug (8 mismatches, 1 root cause)
+`results/repro_two_windows_collation.sql`. A window `MAX(a)` (column `a` BINARY) is compared with a column `c` (NOCASE) holding `'B '` while `a` holds `'b '`. The comparison should use `c`'s collation and return 1; plain aggregate and single-window versions do. When the query has **two windows with different definitions**, it returns 0. Seen on SQLite 3.43.2, 3.45.3 and 3.53.3. In all 8 mismatches (4 in E2, 4 in the ablation with all rules on; whole-table and partition queries) the window's text column and the compared column had different collations (BINARY, NOCASE or RTRIM on either side); the result follows the window column's collation.
 
 Status of the search for an existing report: forum searches found no matching post. A closed 2019 ticket in the same family exists ("Default collation sequences and affinities lost when window function added to query"); its page could not be read from here (the tracker asked for a human check), so whether it covers this case is **not known**. Someone should open it in a browser before the bug is reported or claimed as new.
 

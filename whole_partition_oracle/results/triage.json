@@ -1,12 +1,68 @@
 {
-  "note": "Manual triage of every mismatch the correct rules produced (triage.py + hand replay). 4 mismatches, all one root cause.",
+  "note": "Manual triage of every mismatch the correct rules produced (triage.py + hand replay). 8 mismatches (4 in E2, 4 in the 10-seed ablation with all rules on), all one root cause. The rule-off ablation runs regenerate the same queries; make_report.py counts those copies as RC1 too.",
   "root_causes": {
-    "RC1": "SQLite (3.43.2, 3.45.3, 3.53.3): when a query has 2+ windows with different definitions, a comparison between a window MIN/MAX(text) result and a text column uses the collation of the window's argument column instead of the compared column's. Same comparison with one window, with identical window definitions, or with a plain aggregate returns the other answer. See repro_two_windows_collation.sql."
+    "RC1": "SQLite (3.43.2, 3.45.3, 3.53.3): when a query has 2+ windows with different definitions, a comparison between a window MIN/MAX(text) result and a text column uses the collation of the window's argument column instead of the compared column's. Seen with BINARY, NOCASE and RTRIM on either side, in whole-table and partition queries. The same comparison with one window, with identical window definitions, or with a plain aggregate returns the other answer. See repro_two_windows_collation.sql."
   },
   "mismatches": [
-    {"file": "e2_mismatches.jsonl", "class": "partition", "seed": 3, "root_cause": "RC1", "verdict": "dbms_candidate"},
-    {"file": "e2_mismatches.jsonl", "class": "partition", "seed": 5, "root_cause": "RC1", "verdict": "dbms_candidate"},
-    {"file": "e2large_mismatches.jsonl", "class": "partition", "seed": 1, "root_cause": "RC1", "verdict": "dbms_candidate"},
-    {"file": "e2large_mismatches.jsonl", "class": "partition", "seed": 2, "root_cause": "RC1", "verdict": "dbms_candidate"}
+    {
+      "file": "e2_mismatches.jsonl",
+      "class": "partition",
+      "seed": 3,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate"
+    },
+    {
+      "file": "e2_mismatches.jsonl",
+      "class": "partition",
+      "seed": 5,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate"
+    },
+    {
+      "file": "e2large_mismatches.jsonl",
+      "class": "partition",
+      "seed": 1,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate"
+    },
+    {
+      "file": "e2large_mismatches.jsonl",
+      "class": "partition",
+      "seed": 2,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate"
+    },
+    {
+      "file": "ablation_correct_mismatches.jsonl",
+      "class": "partition",
+      "seed": 3,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "note": "same query and database as e2 partition seed 3"
+    },
+    {
+      "file": "ablation_correct_mismatches.jsonl",
+      "class": "partition",
+      "seed": 5,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "note": "same query and database as e2 partition seed 5"
+    },
+    {
+      "file": "ablation_correct_mismatches.jsonl",
+      "class": "whole",
+      "seed": 7,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "note": "k=17: MAX(t1) OVER () = 'B ' (t1 NOCASE) vs g2 = 'B' (RTRIM); plain comparison and one-window query give 1, the two-window query gives 0"
+    },
+    {
+      "file": "ablation_correct_mismatches.jsonl",
+      "class": "partition",
+      "seed": 10,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "note": "k=138: MAX(t1) OVER (PARTITION BY i1 % 2) = 'a' (t1 RTRIM) vs g2 = 'A' (NOCASE); plain comparison and one-window query give 1, the two-window query gives 0"
+    }
   ]
 }

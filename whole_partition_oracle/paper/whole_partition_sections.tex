@@ -115,7 +115,7 @@ Besides false alarms we record the number of queries dropped by R5b, the query p
 $Q{+}H_W{+}Q'$ relative to $Q$.
 
 \paragraph{Runs.}
-Every setting uses seeds 1 to 5 and 3,000 queries per class and seed. We also wrote 15 whole-table and 15 partition queries
+The false-alarm runs use seeds 1 to 5 and the ablation seeds 1 to 10, with 3,000 queries per class and seed. We also wrote 15 whole-table and 15 partition queries
 on an eight-row table and worked out their answers by hand before running them. The whole pipeline reruns in about a minute
 (\texttt{run\_all.sh}).
 
@@ -143,14 +143,14 @@ floating-point cell (about 532,000 compared) differed even in its last bit, so t
 
 \paragraph{Ablation.}
 Table~\ref{tab:wp-abl} and Figure~\ref{fig:wp-abl} show what happens when one rule is switched off.
-R1, R2 (partition), R4 and R5 caused false alarms in every one of the five seeds in both classes.
+R1, R2 (partition), R4 and R5 caused false alarms in every one of the ten seeds in both classes.
 R1 and R2 matter most: without R1, 27\% of whole-table and 19\% of partition queries are false alarms, and without R2 37\% of
-partition queries are. R5b is rare: it mattered in two of five seeds for whole-table and in all five for partition queries.
-The raw counts include at most two cases of the collation bug described below.
+partition queries are. R5b is rare: it mattered in four of ten seeds for whole-table and in nine of ten for partition queries.
+Cases of the collation bug described below are removed from all counts.
 
 \begin{table}[t]
 \centering\small
-\caption{False alarms with one rule switched off: total over five seeds of 3,000 queries, mean per run in brackets.}\label{tab:wp-abl}
+\caption{False alarms with one rule switched off: total over ten seeds of 3,000 queries, mean per run in brackets.}\label{tab:wp-abl}
 \input{results/tab_ablation.tex}
 \end{table}
 
@@ -177,7 +177,7 @@ Running $Q$, $H_W$ and $Q'$ takes 2.3 times (whole-table) and 2.8 times (partiti
 in-memory tables, and 2.0 and 2.8 times on large ones.
 
 \paragraph{A candidate SQLite bug.}
-Four mismatches appeared, all in partition queries, and all have one cause. A query with two windows of different
+With all rules on, eight mismatches appeared (four in the false-alarm runs, four in the ablation), in whole-table and partition queries, and all have one cause. A query with two windows of different
 definitions compares a window \texttt{MIN} or \texttt{MAX} over text with a text column of another collation. SQLite returns a
 different answer than for the same comparison in a query with one window, with identical window definitions, or with a plain aggregate.
 A one-row table shows it:

@@ -68,20 +68,40 @@ def main():
             )
 
     # ---- Ablation ----
+    # A mismatch is a DBMS-bug instance, not a false alarm, if it was triaged by hand (results/triage.json) or if it
+    # is the very same query on the very same database as a triaged one (same class, seed and SQL): the rule-off
+    # runs regenerate those queries, and a rule that is switched off does not change how the DBMS answers them.
+    def jsonl(name):
+        path = os.path.join(R, name)
+        return [json.loads(l) for l in open(path)] if os.path.exists(path) else []
+    dbms_keys = set()
+    for name in ("e2_mismatches.jsonl", "e2large_mismatches.jsonl", "ablation_correct_mismatches.jsonl"):
+        prefix = name.split("_")[0]
+        for rec in jsonl(name):
+            if triaged.get((prefix, rec["class"], rec["seed"]), 0):
+                dbms_keys.add((rec["class"], rec["seed"], rec["q"]))
+    dbms_count = {}
+    for rec in jsonl("ablation_correct_mismatches.jsonl") + jsonl("ablation_mismatches.jsonl"):
+        if (rec["class"], rec["seed"], rec["q"]) in dbms_keys:
+            k = (rec.get("variant") or "correct rules", rec["class"], rec["seed"])
+            dbms_count[k] = dbms_count.get(k, 0) + 1
     rows = load("ablation_summary.json")
+    for r in rows:   # extra fields for other scripts; "mismatch" is kept unchanged
+        r["dbms_candidate"] = dbms_count.get((r["variant"], r["cls"], r["seed"]), 0)
+        r["false_alarms"] = r.get("mismatch", 0) - r["dbms_candidate"]
+    json.dump(rows, open(os.path.join(R, "ablation_summary.json"), "w"), indent=1)
     variants = list(dict.fromkeys(r["variant"] for r in rows))
+    n_seeds = len({r["seed"] for r in rows})
+    out["ablation_seeds"] = n_seeds
     for v in variants:
         for cls in CLASSES:
             rs = [r for r in rows if r["variant"] == v and r["cls"] == cls]
-            per_seed = [r.get("mismatch", 0) for r in rs]
+            per_seed = [r["false_alarms"] for r in rs]
             cmp_ = agg(rs, "compared")
-            # With the correct rules the ablation runs use the same seeds as E2, so the same mismatches
-            # appear; those that were triaged by hand as DBMS-candidate instances are not false alarms.
-            if v == "correct rules":
-                per_seed = [max(m - triaged.get(("e2", cls, r["seed"]), 0), 0) for m, r in zip(per_seed, rs)]
             out["ablation"][f"{v}/{cls}"] = dict(
                 per_seed=per_seed, mean=st.mean(per_seed), sd=st.pstdev(per_seed), total=sum(per_seed),
-                compared=cmp_, rate=sum(per_seed) / max(cmp_, 1))
+                dbms_candidate=agg(rs, "dbms_candidate"), compared=cmp_, rate=sum(per_seed) / max(cmp_, 1),
+                seeds_with_false_alarms=sum(1 for x in per_seed if x > 0))
     json.dump(out, open(os.path.join(R, "paper_numbers.json"), "w"), indent=1)
 
     # ---- LaTeX tables ----
@@ -96,7 +116,7 @@ def main():
                      f"{d['false_alarms']} & {100*d['false_alarm_upper95']:.3f}\\% \\\\")
     L.append("\\hline\\end{tabular}\n")
 
-    L.append("% Table: rule ablation. False alarms summed over 5 seeds x 3,000 queries; mean per run in brackets")
+    L.append(f"% Table: rule ablation. False alarms summed over {n_seeds} seeds x 3,000 queries; mean per run in brackets")
     L.append("\\begin{tabular}{lrr}\\hline")
     L.append("Rule switched off & Whole table & Partition \\\\\\hline")
     label = {"correct rules": "None (all rules on)",

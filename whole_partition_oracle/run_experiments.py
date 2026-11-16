@@ -3,7 +3,7 @@ Experiments for the whole-table and partition classes (SQLite).
 
   python3 run_experiments.py e2        # correct rules, small tables (0-40 rows), 3,000 queries/class/seed
   python3 run_experiments.py e2large   # correct rules, half of the tables have 100-300 rows
-  python3 run_experiments.py ablation  # each rule switched off
+  python3 run_experiments.py ablation  # each rule switched off (seeds 1-10)
   python3 run_experiments.py all       # all three
 Options: --queries N (default 3000)  --seeds 1 2 3 4 5 (default)
 
@@ -30,7 +30,7 @@ def has_window_subquery(plan):
     return any("CO-ROUTINE" in p or "SUBQUERY" in p for p in plan)
 
 
-def run_one(cls, seed, n_queries, flags, mismatch_file=None, large=False):
+def run_one(cls, seed, n_queries, flags, mismatch_file=None, large=False, variant=None):
     rng = random.Random(f"{cls}-{seed}" + ("-large" if large else ""))
     stats, kinds, skips = Counter(), Counter(), Counter()
     t_q = t_or = 0.0
@@ -69,7 +69,7 @@ def run_one(cls, seed, n_queries, flags, mismatch_file=None, large=False):
                 kinds[r["kind"]] += 1
                 if mismatch_file:
                     mismatch_file.write(json.dumps({
-                        "class": cls, "seed": seed, "large": large, "sqlite": sqlite3.sqlite_version,
+                        "class": cls, "seed": seed, "large": large, "variant": variant, "sqlite": sqlite3.sqlite_version,
                         "db_script": db.script, "q": r["q"], "qp": r.get("qp"), "detail": r["detail"],
                         "windows": [vars(w) for w in q.windows], "exprs": q.exprs, "where": q.where}) + "\n")
         con.close()
@@ -108,15 +108,18 @@ def ablation(args):
         "tolerance off: bit-exact float compare": Flags(float_tolerance=False),
     }
     rows = []
-    with open(os.path.join(OUT, "ablation_mismatches.jsonl"), "w") as mf:
+    # Mismatches with all rules on are kept apart: they are DBMS-bug candidates to triage, not false alarms
+    # of a naive rule (see triage.py and results/triage.json).
+    with open(os.path.join(OUT, "ablation_mismatches.jsonl"), "w") as mf, \
+         open(os.path.join(OUT, "ablation_correct_mismatches.jsonl"), "w") as cf:
         for name, fl in variants.items():
             for cls in CLASSES:
                 for seed in args.seeds:
-                    r = run_one(cls, seed, args.queries, fl, mf if name != "correct rules" else None)
+                    r = run_one(cls, seed, args.queries, fl, cf if name == "correct rules" else mf, variant=name)
                     r["variant"] = name
                     rows.append(r)
                 tot = sum(x.get("mismatch", 0) for x in rows if x["variant"] == name and x["cls"] == cls)
-                print(f"{name:44s} {cls:9s} false alarms over {len(args.seeds)} seeds: {tot}", flush=True)
+                print(f"{name:44s} {cls:9s} mismatches over {len(args.seeds)} seeds (before triage): {tot}", flush=True)
     json.dump(rows, open(os.path.join(OUT, "ablation_summary.json"), "w"), indent=1)
 
 
@@ -124,11 +127,17 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("exp", choices=["e2", "e2large", "ablation", "all"])
     ap.add_argument("--queries", type=int, default=3000)
-    ap.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3, 4, 5])
+    ap.add_argument("--seeds", type=int, nargs="+", default=None,
+                    help="default: 1-5 for e2/e2large, 1-10 for the ablation (10 seeds are needed for the "
+                         "Mann-Whitney U test with Holm correction to reach p < 0.05)")
     a = ap.parse_args()
+    explicit_seeds = a.seeds
     if a.exp in ("e2", "all"):
+        a.seeds = explicit_seeds or [1, 2, 3, 4, 5]
         e2(a)
     if a.exp in ("e2large", "all"):
+        a.seeds = explicit_seeds or [1, 2, 3, 4, 5]
         e2(a, large=True)
     if a.exp in ("ablation", "all"):
+        a.seeds = explicit_seeds or list(range(1, 11))
         ablation(a)
