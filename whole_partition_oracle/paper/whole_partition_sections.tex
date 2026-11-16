@@ -116,7 +116,7 @@ $Q{+}H_W{+}Q'$ relative to $Q$.
 
 \paragraph{Runs.}
 The false-alarm runs use seeds 1 to 5 and the ablation seeds 1 to 10, with 3,000 queries per class and seed. We also wrote 15 whole-table and 15 partition queries
-on an eight-row table and worked out their answers by hand before running them. The whole pipeline reruns in about a minute
+on an eight-row table and worked out their answers by hand before running them. The whole pipeline reruns in about two minutes
 (\texttt{run\_all.sh}).
 
 % ============================================================================================
@@ -146,6 +146,10 @@ Table~\ref{tab:wp-abl} and Figure~\ref{fig:wp-abl} show what happens when one ru
 R1, R2 (partition), R4 and R5 caused false alarms in every one of the ten seeds in both classes.
 R1 and R2 matter most: without R1, 27\% of whole-table and 19\% of partition queries are false alarms, and without R2 37\% of
 partition queries are. R5b is rare: it mattered in four of ten seeds for whole-table and in nine of ten for partition queries.
+A two-sided Mann-Whitney U test of each rule-off setting against all rules on, over the ten seeds and with Holm
+correction across the nine comparisons, gives $\hat{A}_{12} = 1.00$ and $p < 0.001$ for R1, R2 (partition), R4 and R5, and
+$\hat{A}_{12} = 0.95$, $p < 0.001$ for R5b on partition queries. R5b on whole-table queries is too rare to separate from
+all rules on at this sample size ($\hat{A}_{12} = 0.70$, $p = 0.087$; exact test, since 16 of the 20 seed values are zero).
 Cases of the collation bug described below are removed from all counts.
 
 \begin{table}[t]

@@ -57,6 +57,8 @@ Four mismatches also appeared (all partition class). All four were triaged by ha
 
 The rule-off runs regenerate the same queries as the triaged collation-bug cases (same class, seed and SQL); `make_report.py` counts those copies as the DBMS bug, not as false alarms, and writes `dbms_candidate` and `false_alarms` next to the raw `mismatch` count in every row of `ablation_summary.json`. Statistics scripts should use `false_alarms`. 10 seeds are used because with 5 per group the Mann-Whitney U test cannot reach p < 0.05 after Holm correction over 9 comparisons.
 
+With 10 seeds (two-sided Mann-Whitney U against all rules on, exact p-values, Holm over the 9 comparisons): rules 1, 4 and 5 (both classes) and rule 2 (partition) give A12 = 1.00 and p = 9.7e-5; rule 5b gives A12 = 0.95 and p = 2.4e-4 for partition queries, and A12 = 0.70 and p = 0.087 for whole-table queries, which is not significant (8 false alarms over 10 seeds, 6 seeds with none).
+
 **Execution paths (RQ3 metric, small tables):** every original query Q is planned with a window subquery or co-routine (100%); no folded query Q' is (0%). Mean unique plans per run: Q 30 (whole) / 35 (partition), Q' 8 / 8. Mean VDBE instructions per query: Q 82 / 110, Q' 17 / 38.
 
 **Cost:** Q + H + Q' takes about 2.3x (whole) and 2.8x (partition) the time of Q alone, in-memory tiny tables. Large tables: 2.0x and 2.8x.
