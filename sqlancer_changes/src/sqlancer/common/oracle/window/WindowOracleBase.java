@@ -169,6 +169,7 @@ public abstract class WindowOracleBase<G extends SQLGlobalState<?, ?>> implement
                     c = x.canon.compareTo(y.canon);
                 }
             } else if (c == 0) {
+                // no null check needed: canon is null only for an inexact numeric, handled above
                 c = x.canon.compareTo(y.canon);
             }
             if (c != 0) {

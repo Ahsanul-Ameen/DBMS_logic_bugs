@@ -80,6 +80,8 @@ public class WindowFoldOracle<G extends SQLGlobalState<?, ?>> extends WindowOrac
             how = "aggregate helper";
             Rows h = exactLiterals(queryOrIgnore("SELECT " + w.call + " FROM " + from + " WHERE " + helperPred));
             values = h.column(0);
+            // safe: an aggregate with no GROUP BY always returns exactly one row, even over no rows
+            // (0 for COUNT, NULL for SUM/AVG/MIN/MAX)
             fold = values.get(0).lit;
             bounds = floatBounds(w, h, 0, from, helperPred, null);
         } else if (groupFold) {
@@ -126,6 +128,8 @@ public class WindowFoldOracle<G extends SQLGlobalState<?, ?>> extends WindowOrac
         String what = w.shape + " / " + how + " / " + form;
         Rows[] r = queryBoth(q, qf, what);
         WindowStats.count(name + " | checked " + how);
+        // the R8 bounds apply only to the projection form: the filter form returns just the key columns,
+        // which are exact, and comparison() already turned any inexact value into IS NULL / IS NOT NULL
         boolean same = bounds != null && "projection".equals(form) ? sameMultiset(r[0], r[1], bounds)
                 : sameMultiset(r[0], r[1]);
         if (!same) {

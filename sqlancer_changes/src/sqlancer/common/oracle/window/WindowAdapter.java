@@ -121,6 +121,12 @@ public interface WindowAdapter {
             return cls == NUMERIC && canon == null;
         }
 
+        /**
+         * Value equality between two cells; this is where rule R6 is applied. Exact numerics compare by their
+         * canonical text, so 1 and 1.0 are equal only because the adapters normalize that text first (for
+         * example PostgresWindowAdapter uses stripTrailingZeros() and passes toPlainString() as the digits).
+         * A numeric cell with no canonical text is inexact and falls back to {@link #close(double, double)}.
+         */
         public boolean same(Cell o) {
             if (cls != o.cls) {
                 return false;
