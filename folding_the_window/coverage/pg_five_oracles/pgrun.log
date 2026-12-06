@@ -1,0 +1,13 @@
+cov: started on port 54321 (PostgreSQL 18.0 coverage build)
+     600  postgres FOLD | compared
+     600  postgres EQUIV | compared
+     600  postgres PEER | compared
+     600  postgres FENCE | compared
+     600  postgres SELFJOIN | compared
+cov: stopped
+lines 1060 / 1257
+File '/home/ahsanul/ftw_cost/ftw/engines/src/postgresql-18.0/src/backend/executor/nodeWindowAgg.c'
+Lines executed:84.33% of 1257
+Creating 'nodeWindowAgg.c.gcov'
+
+DONE
