@@ -1,0 +1,370 @@
+{
+ "e2": {
+  "rowtie_e2/row": {
+   "seeds": 5,
+   "generated": 15000,
+   "compared": 14849,
+   "skipped": 151,
+   "mismatches": 0,
+   "rc1_instances": 0,
+   "false_alarms": 0,
+   "false_alarm_upper95": 0.00020172604921386839,
+   "runtime_ratio_mean": 2.6266469577684544
+  },
+  "rowtie_e2/tie": {
+   "seeds": 5,
+   "generated": 15000,
+   "compared": 14948,
+   "skipped": 52,
+   "mismatches": 6,
+   "rc1_instances": 6,
+   "false_alarms": 0,
+   "false_alarm_upper95": 0.00020039015961292872,
+   "runtime_ratio_mean": 2.57957368591854
+  },
+  "rowtie_e2large/row": {
+   "seeds": 5,
+   "generated": 15000,
+   "compared": 14692,
+   "skipped": 308,
+   "mismatches": 2,
+   "rc1_instances": 2,
+   "false_alarms": 0,
+   "false_alarm_upper95": 0.00020388149169570102,
+   "runtime_ratio_mean": 3.649278312651024
+  },
+  "rowtie_e2large/tie": {
+   "seeds": 5,
+   "generated": 15000,
+   "compared": 14888,
+   "skipped": 112,
+   "mismatches": 18,
+   "rc1_instances": 18,
+   "false_alarms": 0,
+   "false_alarm_upper95": 0.00020119766901338654,
+   "runtime_ratio_mean": 3.4355419884311664
+  }
+ },
+ "ablation": {
+  "correct rules/row": {
+   "per_seed": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "total": 0,
+   "mean": 0,
+   "rc1_removed": 3,
+   "compared": 29681,
+   "seeds_with_false_alarms": 0
+  },
+  "correct rules/tie": {
+   "per_seed": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "total": 0,
+   "mean": 0,
+   "rc1_removed": 10,
+   "compared": 29915,
+   "seeds_with_false_alarms": 0
+  },
+  "rule 1 off: helper ignores WHERE/row": {
+   "per_seed": [
+    609,
+    580,
+    660,
+    643,
+    625,
+    624,
+    608,
+    632,
+    664,
+    702
+   ],
+   "total": 6347,
+   "mean": 634.7,
+   "rc1_removed": 3,
+   "compared": 29524,
+   "seeds_with_false_alarms": 10
+  },
+  "rule 1 off: helper ignores WHERE/tie": {
+   "per_seed": [
+    813,
+    720,
+    845,
+    710,
+    793,
+    781,
+    688,
+    828,
+    767,
+    697
+   ],
+   "total": 7642,
+   "mean": 764.2,
+   "rc1_removed": 10,
+   "compared": 29875,
+   "seeds_with_false_alarms": 10
+  },
+  "rule 4 off: floats rounded to 6 digits/row": {
+   "per_seed": [
+    83,
+    103,
+    90,
+    76,
+    78,
+    99,
+    93,
+    88,
+    82,
+    86
+   ],
+   "total": 878,
+   "mean": 87.8,
+   "rc1_removed": 3,
+   "compared": 29681,
+   "seeds_with_false_alarms": 10
+  },
+  "rule 4 off: floats rounded to 6 digits/tie": {
+   "per_seed": [
+    22,
+    10,
+    12,
+    23,
+    16,
+    22,
+    14,
+    15,
+    21,
+    11
+   ],
+   "total": 166,
+   "mean": 16.6,
+   "rc1_removed": 10,
+   "compared": 29915,
+   "seeds_with_false_alarms": 10
+  },
+  "rule 5 off: COLLATE added to text literal/row": {
+   "per_seed": [
+    4,
+    4,
+    0,
+    4,
+    4,
+    1,
+    1,
+    2,
+    6,
+    1
+   ],
+   "total": 27,
+   "mean": 2.7,
+   "rc1_removed": 2,
+   "compared": 29681,
+   "seeds_with_false_alarms": 9
+  },
+  "rule 5 off: COLLATE added to text literal/tie": {
+   "per_seed": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "total": 2,
+   "mean": 0.2,
+   "rc1_removed": 10,
+   "compared": 29915,
+   "seeds_with_false_alarms": 2
+  },
+  "rule 5b off: no text tie check/row": {
+   "per_seed": [
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "total": 5,
+   "mean": 0.5,
+   "rc1_removed": 3,
+   "compared": 30000,
+   "seeds_with_false_alarms": 4
+  },
+  "rule 5b off: no text tie check/tie": {
+   "per_seed": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "total": 1,
+   "mean": 0.1,
+   "rc1_removed": 10,
+   "compared": 30000,
+   "seeds_with_false_alarms": 1
+  },
+  "tiebreaker off: no key in ORDER BY/row": {
+   "per_seed": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "total": 0,
+   "mean": 0,
+   "rc1_removed": 3,
+   "compared": 29681,
+   "seeds_with_false_alarms": 0
+  },
+  "tiebreaker off: no key in ORDER BY/tie": {
+   "per_seed": [
+    128,
+    115,
+    112,
+    102,
+    116,
+    106,
+    97,
+    140,
+    106,
+    95
+   ],
+   "total": 1117,
+   "mean": 111.7,
+   "rc1_removed": 0,
+   "compared": 29914,
+   "seeds_with_false_alarms": 10
+  }
+ },
+ "statistics": [
+  {
+   "label": "rule 1 off: helper ignores WHERE",
+   "cls": "row",
+   "u": 100.0,
+   "p": 1.082508822446903e-05,
+   "p_holm": 9.742579402022126e-05,
+   "a12": 1.0,
+   "effect": "large",
+   "method": "exact"
+  },
+  {
+   "label": "rule 4 off: floats rounded to 6 digits",
+   "cls": "row",
+   "u": 100.0,
+   "p": 1.082508822446903e-05,
+   "p_holm": 9.742579402022126e-05,
+   "a12": 1.0,
+   "effect": "large",
+   "method": "exact"
+  },
+  {
+   "label": "rule 5 off: COLLATE added to text literal",
+   "cls": "row",
+   "u": 95.0,
+   "p": 0.00011907597046915932,
+   "p_holm": 0.0004763038818766373,
+   "a12": 0.95,
+   "effect": "large",
+   "method": "exact"
+  },
+  {
+   "label": "rule 5b off: no text tie check",
+   "cls": "row",
+   "u": 70.0,
+   "p": 0.08668730650154799,
+   "p_holm": 0.26006191950464397,
+   "a12": 0.7,
+   "effect": "medium",
+   "method": "exact"
+  },
+  {
+   "label": "rule 1 off: helper ignores WHERE",
+   "cls": "tie",
+   "u": 100.0,
+   "p": 1.082508822446903e-05,
+   "p_holm": 9.742579402022126e-05,
+   "a12": 1.0,
+   "effect": "large",
+   "method": "exact"
+  },
+  {
+   "label": "rule 4 off: floats rounded to 6 digits",
+   "cls": "tie",
+   "u": 100.0,
+   "p": 1.082508822446903e-05,
+   "p_holm": 9.742579402022126e-05,
+   "a12": 1.0,
+   "effect": "large",
+   "method": "exact"
+  },
+  {
+   "label": "rule 5 off: COLLATE added to text literal",
+   "cls": "tie",
+   "u": 60.0,
+   "p": 0.47368421052631576,
+   "p_holm": 0.9473684210526315,
+   "a12": 0.6,
+   "effect": "small",
+   "method": "exact"
+  },
+  {
+   "label": "rule 5b off: no text tie check",
+   "cls": "tie",
+   "u": 55.0,
+   "p": 1.0,
+   "p_holm": 1.0,
+   "a12": 0.55,
+   "effect": "negligible",
+   "method": "exact"
+  },
+  {
+   "label": "tiebreaker off: no key in ORDER BY",
+   "cls": "tie",
+   "u": 100.0,
+   "p": 1.082508822446903e-05,
+   "p_holm": 9.742579402022126e-05,
+   "a12": 1.0,
+   "effect": "large",
+   "method": "exact"
+  }
+ ]
+}

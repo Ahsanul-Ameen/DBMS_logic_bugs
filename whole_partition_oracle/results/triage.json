@@ -1,7 +1,7 @@
 {
-  "note": "Manual triage of every mismatch the correct rules produced (triage.py + hand replay). 8 mismatches (4 in E2, 4 in the 10-seed ablation with all rules on), all one root cause. The rule-off ablation runs regenerate the same queries; make_report.py counts those copies as RC1 too.",
+  "note": "Manual triage of every mismatch with all rules on. Whole-table/partition: 8 mismatches. Row-dependent/tie-sensitive: 39 mismatches (33 distinct queries), each replayed and checked against the RC1 criteria (two different windows; only the second window's comparison column differs; that expression run alone agrees with Q'). All one root cause. The rule-off ablation runs regenerate the same queries; the report scripts count those copies as RC1 too.",
   "root_causes": {
-    "RC1": "SQLite (3.43.2, 3.45.3, 3.53.3): when a query has 2+ windows with different definitions, a comparison between a window MIN/MAX(text) result and a text column uses the collation of the window's argument column instead of the compared column's. Seen with BINARY, NOCASE and RTRIM on either side, in whole-table and partition queries. The same comparison with one window, with identical window definitions, or with a plain aggregate returns the other answer. See repro_two_windows_collation.sql."
+    "RC1": "SQLite (3.43.2, 3.45.3, 3.53.3, 3.55.0 trunk): in a query with two windows of different definitions, the result of the later window, used directly as the left operand of a comparison with a text column, is compared with BINARY instead of the column's collation (documented rule: the column's collation applies). With one window, with identical window definitions, or with the column on the left, the column's collation is used. Seen with MIN, MAX, LAG, LEAD, FIRST_VALUE, LAST_VALUE and NTH_VALUE results, and with BINARY, NOCASE and RTRIM columns. See repro_two_windows_collation.sql."
   },
   "mismatches": [
     {
@@ -71,5 +71,358 @@
     "related_ticket": "9ece23d2ca (2019-07-08, closed), 'Default collation sequences and affinities lost when window function added to query', fixed by check-in 62742fd264. Its tests (window9.test 2.x) cover a plain column losing its collation when a window function is present; they do not cover a window result compared with a column of another collation in a query with two differently defined windows.",
     "still_present": "Reproduces on 3.43.2, 3.45.3, 3.53.3 and 3.55.0 (trunk 2026-10-28, check-in 994f05ccd1, sqlite.org/fiddle).",
     "status": "Candidate not reported before, as far as we can find. Not posted; draft in sqlite_bug_report_draft.md."
-  }
+  },
+  "rowtie_mismatches": [
+    {
+      "file": "rowtie_e2_mismatches.jsonl",
+      "class": "tie",
+      "seed": 1,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "0990ad9ecda0",
+      "function": "LEAD"
+    },
+    {
+      "file": "rowtie_e2_mismatches.jsonl",
+      "class": "tie",
+      "seed": 4,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "f225148e0ca4",
+      "function": "FIRST_VALUE"
+    },
+    {
+      "file": "rowtie_e2_mismatches.jsonl",
+      "class": "tie",
+      "seed": 4,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "c61bfd101053",
+      "function": "LAG"
+    },
+    {
+      "file": "rowtie_e2_mismatches.jsonl",
+      "class": "tie",
+      "seed": 4,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "451589aac856",
+      "function": "LEAD"
+    },
+    {
+      "file": "rowtie_e2_mismatches.jsonl",
+      "class": "tie",
+      "seed": 4,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "2b2e34e62959",
+      "function": "NTH_VALUE"
+    },
+    {
+      "file": "rowtie_e2_mismatches.jsonl",
+      "class": "tie",
+      "seed": 5,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "18e51c533591",
+      "function": "LAST_VALUE"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "row",
+      "seed": 1,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "94fa8feb1cf2",
+      "function": "LAG"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "row",
+      "seed": 1,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "c490e051b3fc",
+      "function": "MAX"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "tie",
+      "seed": 1,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "8f63c141e686",
+      "function": "NTH_VALUE"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "tie",
+      "seed": 1,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "73967872ae51",
+      "function": "NTH_VALUE"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "tie",
+      "seed": 1,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "6197c7f5c8fe",
+      "function": "LAST_VALUE"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "tie",
+      "seed": 2,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "8649dcfc1175",
+      "function": "LAG"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "tie",
+      "seed": 2,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "5ab9f4c989c8",
+      "function": "LEAD"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "tie",
+      "seed": 3,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "b97b93a75b47",
+      "function": "LAST_VALUE"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "tie",
+      "seed": 3,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "cc318d106ee6",
+      "function": "LAST_VALUE"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "tie",
+      "seed": 3,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "33ffe6c37c00",
+      "function": "LEAD"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "tie",
+      "seed": 4,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "0a90e940f433",
+      "function": "LAG"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "tie",
+      "seed": 4,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "86ad278a6966",
+      "function": "LEAD"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "tie",
+      "seed": 4,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "3263d1ae5da0",
+      "function": "LAST_VALUE"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "tie",
+      "seed": 4,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "f99cbd0180d0",
+      "function": "LAST_VALUE"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "tie",
+      "seed": 5,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "39c6220efe66",
+      "function": "LAG"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "tie",
+      "seed": 5,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "ae4a99fe92b7",
+      "function": "LAG"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "tie",
+      "seed": 5,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "8050e299bb65",
+      "function": "LEAD"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "tie",
+      "seed": 5,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "cf41a9acd732",
+      "function": "LAST_VALUE"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "tie",
+      "seed": 5,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "cbb4bc6d9c38",
+      "function": "LEAD"
+    },
+    {
+      "file": "rowtie_e2large_mismatches.jsonl",
+      "class": "tie",
+      "seed": 5,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "16bd12576dbc",
+      "function": "LAG"
+    },
+    {
+      "file": "rowtie_ablation_correct_mismatches.jsonl",
+      "class": "row",
+      "seed": 6,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "d3519404bb9c",
+      "function": "LAG"
+    },
+    {
+      "file": "rowtie_ablation_correct_mismatches.jsonl",
+      "class": "row",
+      "seed": 7,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "d026e4207ac6",
+      "function": "MIN"
+    },
+    {
+      "file": "rowtie_ablation_correct_mismatches.jsonl",
+      "class": "row",
+      "seed": 10,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "38b6ed35569c",
+      "function": "FIRST_VALUE"
+    },
+    {
+      "file": "rowtie_ablation_correct_mismatches.jsonl",
+      "class": "tie",
+      "seed": 1,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "0990ad9ecda0",
+      "function": "LEAD"
+    },
+    {
+      "file": "rowtie_ablation_correct_mismatches.jsonl",
+      "class": "tie",
+      "seed": 4,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "f225148e0ca4",
+      "function": "FIRST_VALUE"
+    },
+    {
+      "file": "rowtie_ablation_correct_mismatches.jsonl",
+      "class": "tie",
+      "seed": 4,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "c61bfd101053",
+      "function": "LAG"
+    },
+    {
+      "file": "rowtie_ablation_correct_mismatches.jsonl",
+      "class": "tie",
+      "seed": 4,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "451589aac856",
+      "function": "LEAD"
+    },
+    {
+      "file": "rowtie_ablation_correct_mismatches.jsonl",
+      "class": "tie",
+      "seed": 4,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "2b2e34e62959",
+      "function": "NTH_VALUE"
+    },
+    {
+      "file": "rowtie_ablation_correct_mismatches.jsonl",
+      "class": "tie",
+      "seed": 5,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "18e51c533591",
+      "function": "LAST_VALUE"
+    },
+    {
+      "file": "rowtie_ablation_correct_mismatches.jsonl",
+      "class": "tie",
+      "seed": 6,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "af5e54d33f0d",
+      "function": "LAST_VALUE"
+    },
+    {
+      "file": "rowtie_ablation_correct_mismatches.jsonl",
+      "class": "tie",
+      "seed": 9,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "e9ae1c8e9fc0",
+      "function": "LAG"
+    },
+    {
+      "file": "rowtie_ablation_correct_mismatches.jsonl",
+      "class": "tie",
+      "seed": 9,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "8ec5adafd1ac",
+      "function": "FIRST_VALUE"
+    },
+    {
+      "file": "rowtie_ablation_correct_mismatches.jsonl",
+      "class": "tie",
+      "seed": 9,
+      "root_cause": "RC1",
+      "verdict": "dbms_candidate",
+      "q_sha1": "cb2da8de4247",
+      "function": "FIRST_VALUE"
+    }
+  ]
 }

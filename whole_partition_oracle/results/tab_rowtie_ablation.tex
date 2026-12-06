@@ -1,0 +1,10 @@
+% Table: rule ablation, row-dependent and tie-sensitive. False alarms over 10 seeds x 3,000 queries; mean per run in brackets
+\begin{tabular}{lrr}\hline
+Rule switched off & Row-dependent & Tie-sensitive \\\hline
+None (all rules on) & 0 (0) & 0 (0) \\
+R1: helper query drops the WHERE clause & 6,347 (635) & 7,642 (764) \\
+R4: floats rounded to 6 digits & 878 (88) & 166 (17) \\
+R5: COLLATE added to folded text & 27 (3) & 2 (0) \\
+R5b: no tie check for text MIN/MAX & 5 (0) & 1 (0) \\
+Tiebreaker: key not added to ORDER BY & n/a & 1,117 (112) \\
+\hline\end{tabular}

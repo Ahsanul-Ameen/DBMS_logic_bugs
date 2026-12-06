@@ -23,3 +23,11 @@ SELECT 'two windows, other window is OVER ()   ', COUNT(*) OVER (),
        MAX(a) OVER (PARTITION BY p) = c FROM t;
 SELECT 'two windows, same PARTITION BY + ORDER ', COUNT(*) OVER (PARTITION BY p),
        MAX(a) OVER (PARTITION BY p ORDER BY k ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) = c FROM t;
+
+-- Both columns RTRIM, so the window argument has the same collation as c: still wrong, i.e. BINARY is used.
+CREATE TABLE u(k INTEGER PRIMARY KEY, p INTEGER, a TEXT COLLATE RTRIM, c TEXT COLLATE RTRIM);
+INSERT INTO u VALUES (1, 0, 'b ', 'b');
+SELECT 'RTRIM: one window                      ', max(a) OVER (PARTITION BY p) = c FROM u;
+SELECT 'RTRIM: two windows, W = c (wrong: 0)   ', count(*) OVER (ORDER BY k), max(a) OVER (PARTITION BY p) = c FROM u;
+SELECT 'RTRIM: two windows, c = W              ', count(*) OVER (ORDER BY k), c = max(a) OVER (PARTITION BY p) FROM u;
+SELECT 'RTRIM: two windows, first_value (wrong)', count(*) OVER (ORDER BY k), first_value(a) OVER (PARTITION BY p ORDER BY k) = c FROM u;

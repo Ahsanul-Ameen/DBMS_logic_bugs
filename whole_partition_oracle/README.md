@@ -1,4 +1,4 @@
-# Window-function folding oracle: whole-table and partition classes (SQLite)
+# Window-function folding oracle: all four window classes (SQLite)
 
 Noshin's part of the Phase 2 plan. Python 3 + `sqlite3`; `matplotlib` only for the figure.
 
@@ -64,9 +64,36 @@ With 10 seeds (two-sided Mann-Whitney U against all rules on, exact p-values, Ho
 **Cost:** Q + H + Q' takes about 2.3x (whole) and 2.8x (partition) the time of Q alone, in-memory tiny tables. Large tables: 2.0x and 2.8x.
 
 ## The candidate bug (8 mismatches, 1 root cause)
-`results/repro_two_windows_collation.sql`. A window `MAX(a)` (column `a` BINARY) is compared with a column `c` (NOCASE) holding `'B '` while `a` holds `'b '`. The comparison should use `c`'s collation and return 1; plain aggregate and single-window versions do. When the query has **two windows with different definitions**, it returns 0. Seen on SQLite 3.43.2, 3.45.3 and 3.53.3. In all 8 mismatches (4 in E2, 4 in the ablation with all rules on; whole-table and partition queries) the window's text column and the compared column had different collations (BINARY, NOCASE or RTRIM on either side); the result follows the window column's collation.
+`results/repro_two_windows_collation.sql`. A window `MAX(a)` (column `a` BINARY) is compared with a column `c` (NOCASE) holding `'B '` while `a` holds `'b '`. The comparison should use `c`'s collation and return 1; plain aggregate and single-window versions do. When the query has **two windows with different definitions**, it returns 0. Seen on SQLite 3.43.2, 3.45.3 and 3.53.3. In all 8 mismatches (4 in E2, 4 in the ablation with all rules on; whole-table and partition queries) the window's text column and the compared column had different collations (BINARY, NOCASE or RTRIM on either side). The 39 mismatches of the row-dependent and tie-sensitive runs (below) show the precise trigger: the later window's result, used directly as the left operand of the comparison, is compared with BINARY instead of the column's collation (it happens even when both columns are RTRIM); `column = window` and single-window queries are correct.
 
 Status of the search for an existing report (6 Dec 2026): no SQLite forum post describes this case. The closest earlier report is ticket 9ece23d2ca (2019, closed), fixed by check-in 62742fd264; its tests cover a plain column losing its collation when a window function is present, not a window result taking the wrong collation when two differently defined windows are present. The case still reproduces on 3.55.0 (trunk 2026-10-28, sqlite.org/fiddle). Not posted yet; a draft is in `results/sqlite_bug_report_draft.md`.
+
+## Row-dependent and tie-sensitive classes (added 6 Dec 2026)
+
+Same prototype, extended with the two classes of the Phase 2 plan (`kind="row"` / `kind="tie"` in `oracle.py`).
+* **Fold:** the helper returns `(k, W)` for every row; Q' looks the value up by the unique key: `CASE k WHEN k1 THEN v1 ... END`.
+* **Row-dependent** windows are determined even when `ORDER BY` has ties: `RANK`, `DENSE_RANK`, `PERCENT_RANK`, `CUME_DIST`, aggregates over the default, `RANGE` (also with offsets) or `GROUPS` frames, and order-dependent functions ordered by the key.
+* **Tie-sensitive** windows depend on the order of tied rows: `ROW_NUMBER`, `NTILE`, `LAG`, `LEAD`, `FIRST_VALUE`, `LAST_VALUE`, `NTH_VALUE`, aggregates over `ROWS` frames. **Tiebreaker rule:** the key `k` is appended to `ORDER BY` in both Q and the helper (the team's R4).
+* Files: `validation_rowtie.py` (15 + 15 hand-checked cases), `run_rowtie.py` (runs), `rowtie_report.py` (numbers, tables, statistics with the team's `mwu.py`).
+
+**Validation:** row-dependent 15/15, tie-sensitive 15/15 (DBMS answer = hand answer, and Q' = Q). With a rule off, the WHERE rule fails RD13 and TS12, rounded floats fail RD07; without the tiebreaker the hand-checked folds still agree (SQLite evaluates ties in the same order in both queries on this table) but TS06's answer changes.
+
+**All rules on:** 59,377 comparisons (5 seeds x 3,000 per class, small and large tables), **0 false alarms**. 26 mismatches (33 distinct queries) are all the SQLite collation bug RC1, triaged in `results/triage.json` (`rowtie_mismatches`).
+
+**Ablation (10 seeds x 3,000, false alarms after removing RC1):**
+
+| Rule switched off | Row-dependent | Tie-sensitive |
+|---|---|---|
+| none (all rules on) | 0 | 0 |
+| 1: helper ignores WHERE | 6,347 | 7,642 |
+| 4: floats rounded to 6 digits | 878 | 166 |
+| 5: COLLATE added to text literal | 27 | 2 |
+| 5b: no text tie check | 5 | 1 |
+| tiebreaker off | n/a | 1,117 |
+
+Mann-Whitney U against all rules on (exact, Holm over 9 comparisons, `results/statistics_rowtie_ablation.md`): significant (Holm p < 0.001, A12 >= 0.95) for the WHERE rule and exact floats in both classes, the collation rule for row-dependent windows and the tiebreaker; not significant for the text tie check (both classes) and the collation rule for tie-sensitive windows, which are too rare at this sample size. 198 of 200 sampled tiebreaker-off mismatches disappear when the tiebreaker is switched back on; the other 2 are RC1, so at most about 1% of that count is the DBMS bug.
+
+**Cost:** Q + H + Q' takes 2.6x / 2.6x (row / tie, small tables) and 3.6x / 3.4x (large tables) the time of Q alone.
 
 ## Limitations (state these in the paper)
 * SQLite only. PostgreSQL (Raya) needs `psycopg`, a literal-rendering dialect, no `TOTAL` (SQLite-only), and a re-check of rule 5.
