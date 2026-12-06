@@ -93,6 +93,8 @@ Same prototype, extended with the two classes of the Phase 2 plan (`kind="row"` 
 
 Mann-Whitney U against all rules on (exact, Holm over 9 comparisons, `results/statistics_rowtie_ablation.md`): significant (Holm p < 0.001, A12 >= 0.95) for the WHERE rule and exact floats in both classes, the collation rule for row-dependent windows and the tiebreaker; not significant for the text tie check (both classes) and the collation rule for tie-sensitive windows, which are too rare at this sample size. 198 of 200 sampled tiebreaker-off mismatches disappear when the tiebreaker is switched back on; the other 2 are RC1, so at most about 1% of that count is the DBMS bug.
 
+**SQLite version.** All counts in this README come from SQLite 3.45.3 (Python 3.12's `sqlite3`). Counts that depend on query plans and on the order of tied rows can shift slightly with the version: a rerun with SQLite 3.53.4 gives 1,116 instead of 1,117 false alarms for tiebreaker off (one seed 127 instead of 128). Operation counts, unique plans and runtime ratios also change with the version.
+
 **Cost:** Q + H + Q' takes 2.6x / 2.6x (row / tie, small tables) and 3.6x / 3.4x (large tables) the time of Q alone.
 
 ## Limitations (state these in the paper)
