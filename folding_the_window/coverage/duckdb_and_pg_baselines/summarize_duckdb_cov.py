@@ -1,7 +1,7 @@
 import os, re, sys
 
-RESULTS_DIR = os.path.expanduser("~/duckdb-cov/results")
-STATS_DIR = os.path.join("/var/tmp", os.environ["USER"], "ftw", "runs")
+RESULTS_DIR = os.environ.get("RESULTS_DIR", os.path.expanduser("~/duckdb-cov/results"))
+STATS_DIR = os.environ.get("STATS_DIR", os.path.join("/var/tmp", os.environ.get("USER", ""), "ftw", "runs"))
 
 TARGETS = [
     ("WINDOW_FOLD", "Window Fold (`WINDOW_FOLD`)"),

@@ -228,7 +228,7 @@ PostgreSQL 16.15, DuckDB 1.5.6): 228,169 comparisons, 0 false alarms, and six kn
 | Row identity | primary key | `rowid` / `(tableoid, ctid)`; most generated tables have no primary key (`G1_soundness_rules.md`) |
 | Implementation | — | queries are built as strings behind a small per-engine adapter, not as SQLancer AST nodes |
 | SQLite tables | — | `WITHOUT ROWID` tables, views and virtual tables are skipped |
-| Coverage | the code that differs between Q and Q′ | SQLite and PostgreSQL; DuckDB not measured |
+| Coverage | the code that differs between Q and Q′ | SQLite and PostgreSQL per oracle; window-operator coverage on PostgreSQL 18.0 and DuckDB v2.1.0-alpha against TLP and NoREC in `coverage/duckdb_and_pg_baselines/` |
 | EET baseline | compare with EET | run for 1 hour per instance; DuckDB is not supported by EET |
 | Baseline reports | — | 7 SQLancer and 2 EET reports not yet classified |
 | Reproducibility of findings | — | the table contents behind a finding are not logged, so two DuckDB findings cannot be reproduced |

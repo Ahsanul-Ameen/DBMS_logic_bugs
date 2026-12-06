@@ -1,9 +1,14 @@
 import glob, os, subprocess
+# Paths and ports can be overridden with environment variables.
 TARGETS = {
-    "master (20devel, dc168a83874)": (os.path.expanduser("~/pg-validation/builds/master/bin/psql"), "5433"),
-    "release 16.15 (7d3e000c596)":   (os.path.expanduser("~/pg-validation/builds/16.15/bin/psql"),  "5434"),
+    "master (20devel, dc168a83874)": (os.environ.get("PG_MASTER_PSQL", os.path.expanduser("~/pg-validation/builds/master/bin/psql")),
+                                      os.environ.get("PG_MASTER_PORT", "5433")),
+    "release 16.15 (7d3e000c596)":   (os.environ.get("PG_1615_PSQL", os.path.expanduser("~/pg-validation/builds/16.15/bin/psql")),
+                                      os.environ.get("PG_1615_PORT", "5434")),
 }
-LOG_GLOB = os.path.expanduser("~/team-repo-ref/folding_the_window/runs24/c24_postgres_WINDOW_FENCE_*.findings.log")
+# The campaign's PostgreSQL fence logs in this repository (300 designed-table cases).
+LOG_GLOB = os.environ.get("FENCE_LOG_GLOB", os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                          "..", "..", "runs24", "c24_postgres_WINDOW_FENCE_*.findings.log"))
 
 def run_psql(psql_bin, port, sql):
     return subprocess.run(

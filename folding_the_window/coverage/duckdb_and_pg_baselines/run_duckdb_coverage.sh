@@ -1,10 +1,13 @@
 #!/bin/bash
 set -euo pipefail
 
-COV_DIR="$HOME/duckdb-cov/duckdb-java/build/cov"
-JAR="$COV_DIR/duckdb_jdbc.jar"
-RUN_SH="$HOME/team-repo-ref/folding_the_window/linux/run.sh"
-RES_DIR="$HOME/duckdb-cov/results"
+# Paths can be overridden with environment variables: COV_DIR, JAR, RUN_SH, RES_DIR.
+
+COV_DIR="${COV_DIR:-$HOME/duckdb-cov/duckdb-java/build/cov}"
+JAR="${JAR:-$COV_DIR/duckdb_jdbc.jar}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+RUN_SH="${RUN_SH:-$SCRIPT_DIR/../../linux/run.sh}"
+RES_DIR="${RES_DIR:-$HOME/duckdb-cov/results}"
 mkdir -p "$RES_DIR"
 
 WINDOW_CHECKS="${WINDOW_CHECKS:-600}"
@@ -76,6 +79,6 @@ for b in "${BASELINES[@]}"; do
   run_one "$b" 0 "$BASELINE_SECS"
 done
 
-python3 "$HOME/duckdb-cov/summarize_duckdb_cov.py" | tee "$RES_DIR/summary_duckdb_rq3.md"
+RESULTS_DIR="$RES_DIR" python3 "$SCRIPT_DIR/summarize_duckdb_cov.py" | tee "$RES_DIR/summary_duckdb_rq3.md"
 echo ""
 echo "HTML report saved to: $RES_DIR/html_duckdb_window_all5/index.html"
