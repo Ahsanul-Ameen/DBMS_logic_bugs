@@ -33,7 +33,7 @@ follows the goals of the proposal (G1–G6) and answers its research questions (
   all three engines. On old DuckDB releases the oracles re-found three known window bugs, each within 9
   seconds in at least two of three seeds.
 - **Limits:** one new bug, against 45 for CODDTest and 66 for EET in their papers; two DuckDB findings could
-  not be reproduced; the reports of the baselines are not yet classified.
+  not be reproduced; none of the baselines' 9 reports is a confirmed bug (`results/baseline_classification.md`).
 
 ## G1 Setup, soundness rules, replay corpus
 
@@ -162,7 +162,9 @@ the comparison; running the generated queries alone does not show it.
 | NoREC, TLP (SQLite, PostgreSQL, DuckDB); CODDTest (SQLite) | the campaign's builds, 5 seeds × 1 h each (`results/campaign24_b24.md`) | 7 oracle reports: SQLite TLP 4, NoREC 1, CODDTest 1; DuckDB NoREC 1; PostgreSQL none |
 | EET (OSDI 2024), commit `d19f0ce` | SQLite trunk and PostgreSQL master, 5 instances × 1 h (`results/eet_baseline.md`) | SQLite 0 logic bugs; PostgreSQL 2 |
 
-The 9 reports are not yet classified. The baselines ran 1 hour per seed against the campaign's 24, so they
+None of the 9 reports is a confirmed bug (`results/baseline_classification.md`): 6 are false alarms with
+documented SQLite causes, 1 is a DuckDB internal error with the message of a fixed issue, and the 2 EET reports
+cannot be checked because their statements were not saved. The baselines ran 1 hour per seed against the campaign's 24, so they
 are a check that the setting works, not an equal-time comparison. On SQLite EET stopped 6,768 times at an
 error it does not expect and was restarted each time, so it tested less than its hours suggest.
 
@@ -230,7 +232,7 @@ PostgreSQL 16.15, DuckDB 1.5.6): 228,169 comparisons, 0 false alarms, and six kn
 | SQLite tables | — | `WITHOUT ROWID` tables, views and virtual tables are skipped |
 | Coverage | the code that differs between Q and Q′ | SQLite and PostgreSQL per oracle; window-operator coverage on PostgreSQL 18.0 and DuckDB v2.1.0-alpha against TLP and NoREC in `coverage/duckdb_and_pg_baselines/` |
 | EET baseline | compare with EET | run for 1 hour per instance; DuckDB is not supported by EET |
-| Baseline reports | — | 7 SQLancer and 2 EET reports not yet classified |
+| Baseline reports | — | classified in `results/baseline_classification.md`; the 2 EET reports cannot be checked |
 | Reproducibility of findings | — | the table contents behind a finding are not logged, so two DuckDB findings cannot be reproduced |
 | DuckDB bug | — | not filed: not seen in 2.0.0 or main of 30 October (`investigations/duckdb_range0_report.md`) |
 | G6 presentation | report and presentation | this report; no slides yet |
