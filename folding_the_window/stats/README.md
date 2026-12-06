@@ -9,7 +9,7 @@ python3 mwu.py ablation  ../../whole_partition_oracle/results/ablation_summary.j
 python3 mwu.py firsthour ../runs24
 ```
 
-`runs24/` comes from the campaign in PR #3 (`Aaron` branch) and is not on `main` yet; until it is merged, pass the path of a checkout of that branch.
+`runs24/` is the 24-hour campaign (PR #3), in `folding_the_window/runs24/`.
 
 ## Analyses
 
@@ -30,11 +30,11 @@ python3 mwu.py firsthour ../runs24
    are tied at 0; the exact permutation p (scipy `permutation_test`, all 184,756 splits) is 0.0867.
 3. **The first-hour comparison shows no significant difference after Holm (35 comparisons).** Most cells
    are 0 on both sides. Where the window side is higher, it is FENCE (and SELFJOIN on DuckDB), and on
-   FENCE that is mostly the "designed table" category, which fires at 0.00 h in every seed. Which
-   categories are real findings and which are expected or false alarms has to be settled before this
-   comparison means anything.
+   FENCE that is mostly the "designed table" category, which fires at 0.00 h in every seed. On the
+   baseline side none of the reports is a confirmed bug (`../results/baseline_classification.md`), so the
+   comparison counts reports, not bugs.
 
 ## Limits
 * Seeds are the unit of replication. With 5 seeds per group (runs24) the tests have little power; the ablation uses 10.
-* "Report" is not "bug" on either side; the 9 baseline reports are not yet classified.
+* "Report" is not "bug" on either side; the 9 baseline reports are classified in `../results/baseline_classification.md` (none is a confirmed bug).
 * There is no per-seed coverage, so coverage cannot be tested over seeds; it stays descriptive.

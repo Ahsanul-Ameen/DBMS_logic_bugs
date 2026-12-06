@@ -21,7 +21,8 @@ engines, October 2026; 1,910 run-hours with the control and baselines):
 - **Known behaviours found again:** DuckDB's −0.0 sign loss (#25417), filters pushed below a window in all three
   engines, and three old DuckDB window bugs, each re-found within 9 seconds in at least two of three seeds.
 - **Limits:** one new bug, against 45 for CODDTest and 66 for EET in their papers; two DuckDB findings could not
-  be reproduced; the baselines' reports are not yet classified.
+  be reproduced; none of the baselines' 9 reports is a confirmed bug (6 false alarms, 1 internal error, 2 not
+  classifiable; `folding_the_window/results/baseline_classification.md`).
 
 Full results and the answers to the research questions: [`folding_the_window/REPORT.md`](folding_the_window/REPORT.md).
 
