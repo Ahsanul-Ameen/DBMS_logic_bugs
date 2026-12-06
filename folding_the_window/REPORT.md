@@ -123,7 +123,7 @@ Comparisons and mismatches per engine and oracle (`results/campaign24_c24.md`):
 
 | Engine | Oracle | Mismatches | Cause | Status |
 |---|---|---|---|---|
-| DuckDB | Fold, fence | 4 (2 + 2) | `RANGE BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING` sometimes ends the frame at the current row instead of its last peer; the same query gives two answers | **Not reported before; not filed.** Same symptom as #23664, fixed in July 2026; not seen in 2.0.0 or main of 30 October (table below) |
+| DuckDB | Fold, fence | 6 (4 + 2) | `RANGE BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING` sometimes ends the frame at the current row instead of its last peer; the same query gives two answers | **Not reported before; not filed.** Same symptom as #23664, fixed in July 2026; not seen in 2.0.0 or main of 30 October (table below) |
 | PostgreSQL | Fold | 16 | `to_char(number, format)` with a format ending in a decimal point returns a zero byte (master only; 18.6 is correct) | Found 9–12 October; reported by someone else on 18 October (bug #19771), fixed on 20 October |
 | DuckDB | Self-join, equivalences | 2,398 + 156 | −0.0 loses its sign after a sort, so `length(CAST(x AS VARCHAR))` changes inside a window | Known (#25417) |
 | SQLite, PostgreSQL, DuckDB | Fence | 16,745,852 / 350,475 / 420,209 | a filter that tells equal partition values apart (1 and 1.0; 'a' and 'A'; 0.0 and −0.0) is pushed below the window | Known; PostgreSQL accepts it by design. Almost all from the designed table |
