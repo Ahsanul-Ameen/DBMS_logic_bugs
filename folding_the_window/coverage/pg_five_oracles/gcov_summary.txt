@@ -1,0 +1,336 @@
+Function 'WinGetFuncArgCurrent'
+Lines executed:100.00% of 5
+No branches
+Calls executed:100.00% of 2
+
+Function 'WinGetFuncArgInFrame'
+Lines executed:42.16% of 102
+Branches executed:45.71% of 70
+Taken at least once:24.29% of 70
+Calls executed:26.67% of 30
+
+Function 'WinGetFuncArgInPartition'
+Lines executed:68.97% of 29
+Branches executed:85.71% of 14
+Taken at least once:42.86% of 14
+Calls executed:44.44% of 9
+
+Function 'WinRowsArePeers'
+Lines executed:80.00% of 15
+Branches executed:60.00% of 10
+Taken at least once:30.00% of 10
+Calls executed:38.46% of 13
+
+Function 'WinSetMarkPosition'
+Lines executed:93.33% of 15
+Branches executed:75.00% of 8
+Taken at least once:62.50% of 8
+Calls executed:50.00% of 8
+
+Function 'WinGetPartitionRowCount'
+Lines executed:100.00% of 3
+No branches
+Calls executed:100.00% of 1
+
+Function 'WinGetCurrentPosition'
+Lines executed:100.00% of 2
+No branches
+No calls
+
+Function 'WinGetPartitionLocalMemory'
+Lines executed:100.00% of 5
+Branches executed:100.00% of 2
+Taken at least once:100.00% of 2
+Calls executed:100.00% of 1
+
+Function 'window_gettupleslot'
+Lines executed:85.29% of 34
+Branches executed:70.59% of 34
+Taken at least once:52.94% of 34
+Calls executed:30.00% of 30
+
+Function 'are_peers'
+Lines executed:100.00% of 8
+Branches executed:100.00% of 2
+Taken at least once:100.00% of 2
+Calls executed:100.00% of 1
+
+Function 'GetAggInitVal'
+Lines executed:100.00% of 6
+No branches
+Calls executed:100.00% of 5
+
+Function 'initialize_peragg'
+Lines executed:83.87% of 93
+Branches executed:86.49% of 74
+Taken at least once:63.51% of 74
+Calls executed:45.00% of 60
+
+Function 'ExecReScanWindowAgg'
+Lines executed:0.00% of 20
+Branches executed:0.00% of 26
+Taken at least once:0.00% of 26
+Calls executed:0.00% of 9
+
+Function 'ExecEndWindowAgg'
+Lines executed:100.00% of 15
+Branches executed:100.00% of 6
+Taken at least once:100.00% of 6
+Calls executed:100.00% of 8
+
+Function 'ExecInitWindowAgg'
+Lines executed:97.64% of 127
+Branches executed:96.15% of 52
+Taken at least once:84.62% of 52
+Calls executed:84.09% of 44
+
+Function 'ExecWindowAgg'
+Lines executed:91.03% of 78
+Branches executed:89.66% of 58
+Taken at least once:77.59% of 58
+Calls executed:70.00% of 30
+
+Function 'calculate_frame_offsets'
+Lines executed:84.62% of 26
+Branches executed:66.67% of 24
+Taken at least once:50.00% of 24
+Calls executed:33.33% of 30
+
+Function 'update_grouptailpos'
+Lines executed:77.27% of 22
+Branches executed:100.00% of 10
+Taken at least once:80.00% of 10
+Calls executed:77.78% of 9
+
+Function 'update_frametailpos'
+Lines executed:81.19% of 101
+Branches executed:86.27% of 102
+Taken at least once:71.57% of 102
+Calls executed:61.90% of 42
+
+Function 'update_frameheadpos'
+Lines executed:88.54% of 96
+Branches executed:84.62% of 104
+Taken at least once:68.27% of 104
+Calls executed:67.50% of 40
+
+Function 'row_is_in_frame'
+Lines executed:94.74% of 38
+Branches executed:100.00% of 42
+Taken at least once:90.48% of 42
+Calls executed:100.00% of 5
+
+Function 'release_partition'
+Lines executed:100.00% of 15
+Branches executed:100.00% of 10
+Taken at least once:100.00% of 10
+Calls executed:100.00% of 4
+
+Function 'spool_tuples'
+Lines executed:96.77% of 31
+Branches executed:100.00% of 22
+Taken at least once:90.91% of 22
+Calls executed:100.00% of 7
+
+Function 'begin_partition'
+Lines executed:100.00% of 45
+Branches executed:100.00% of 20
+Taken at least once:95.00% of 20
+Calls executed:100.00% of 7
+
+Function 'prepare_tuplestore'
+Lines executed:100.00% of 40
+Branches executed:100.00% of 28
+Taken at least once:92.86% of 28
+Calls executed:100.00% of 9
+
+Function 'eval_windowfunction'
+Lines executed:81.25% of 16
+Branches executed:100.00% of 8
+Taken at least once:87.50% of 8
+Calls executed:75.00% of 4
+
+Function 'eval_windowaggregates'
+Lines executed:95.50% of 111
+Branches executed:95.12% of 82
+Taken at least once:87.80% of 82
+Calls executed:71.43% of 28
+
+Function 'finalize_windowaggregate'
+Lines executed:81.48% of 27
+Branches executed:100.00% of 20
+Taken at least once:90.00% of 20
+Calls executed:100.00% of 6
+
+Function 'advance_windowaggregate_base'
+Lines executed:73.68% of 57
+Branches executed:58.33% of 48
+Taken at least once:50.00% of 48
+Calls executed:42.86% of 28
+
+Function 'advance_windowaggregate'
+Lines executed:91.67% of 60
+Branches executed:84.62% of 52
+Taken at least once:67.31% of 52
+Calls executed:63.33% of 30
+
+Function 'initialize_windowaggregate'
+Lines executed:100.00% of 15
+Branches executed:100.00% of 4
+Taken at least once:100.00% of 4
+Calls executed:100.00% of 4
+
+Function 'ExecQualAndReset'
+Lines executed:100.00% of 4
+No branches
+Calls executed:100.00% of 2
+
+Function 'ExecQual'
+Lines executed:100.00% of 5
+Branches executed:100.00% of 2
+Taken at least once:100.00% of 2
+Calls executed:100.00% of 2
+
+Function 'ExecProject'
+Lines executed:100.00% of 9
+No branches
+Calls executed:100.00% of 2
+
+Function 'ExecEvalExprNoReturnSwitchContext'
+Lines executed:100.00% of 5
+No branches
+Calls executed:100.00% of 3
+
+Function 'ExecEvalExprSwitchContext'
+Lines executed:100.00% of 5
+No branches
+Calls executed:100.00% of 3
+
+Function 'ExecEvalExprNoReturn'
+Lines executed:100.00% of 3
+No branches
+Calls executed:100.00% of 1
+
+Function 'ExecEvalExpr'
+Lines executed:100.00% of 2
+No branches
+Calls executed:100.00% of 1
+
+Function 'ExecProcNode'
+Lines executed:75.00% of 4
+Branches executed:100.00% of 2
+Taken at least once:50.00% of 2
+Calls executed:50.00% of 2
+
+Function 'ExecCopySlot'
+Lines executed:100.00% of 3
+No branches
+Calls executed:100.00% of 1
+
+Function 'ExecClearTuple'
+Lines executed:100.00% of 3
+No branches
+Calls executed:100.00% of 1
+
+Function 'slot_getattr'
+Lines executed:100.00% of 5
+Branches executed:100.00% of 2
+Taken at least once:100.00% of 2
+Calls executed:100.00% of 1
+
+Function 'slot_getsomeattrs'
+Lines executed:100.00% of 4
+Branches executed:100.00% of 2
+Taken at least once:50.00% of 2
+Calls executed:100.00% of 1
+
+Function 'GETSTRUCT'
+Lines executed:100.00% of 2
+No branches
+No calls
+
+Function 'list_nth'
+Lines executed:100.00% of 2
+No branches
+Calls executed:100.00% of 1
+
+Function 'list_nth_cell'
+Lines executed:100.00% of 2
+No branches
+No calls
+
+Function 'list_length'
+Lines executed:100.00% of 2
+Branches executed:100.00% of 2
+Taken at least once:100.00% of 2
+No calls
+
+Function 'newNode'
+Lines executed:100.00% of 4
+No branches
+Calls executed:100.00% of 1
+
+Function 'DatumGetInt64'
+Lines executed:100.00% of 2
+No branches
+No calls
+
+Function 'DatumGetPointer'
+Lines executed:100.00% of 2
+No branches
+No calls
+
+Function 'ObjectIdGetDatum'
+Lines executed:100.00% of 2
+No branches
+No calls
+
+Function 'BoolGetDatum'
+Lines executed:100.00% of 2
+Branches executed:100.00% of 2
+Taken at least once:100.00% of 2
+No calls
+
+Function 'DatumGetBool'
+Lines executed:100.00% of 2
+No branches
+No calls
+
+Function 'MemoryContextSwitchTo'
+Lines executed:100.00% of 4
+No branches
+No calls
+
+File '/home/ahsanul/ftw_cost/ftw/engines/src/postgresql-18.0/src/backend/executor/nodeWindowAgg.c'
+Lines executed:84.33% of 1257
+Creating 'nodeWindowAgg.c.gcov'
+
+File '/home/ahsanul/ftw_cost/ftw/engines/src/postgresql-18.0/src/include/executor/executor.h'
+Lines executed:97.30% of 37
+Creating 'executor.h.gcov'
+
+File '/home/ahsanul/ftw_cost/ftw/engines/src/postgresql-18.0/src/include/executor/tuptable.h'
+Lines executed:100.00% of 15
+Creating 'tuptable.h.gcov'
+
+File '/home/ahsanul/ftw_cost/ftw/engines/src/postgresql-18.0/src/include/access/htup_details.h'
+Lines executed:100.00% of 2
+Creating 'htup_details.h.gcov'
+
+File '/home/ahsanul/ftw_cost/ftw/engines/src/postgresql-18.0/src/include/nodes/pg_list.h'
+Lines executed:100.00% of 6
+Creating 'pg_list.h.gcov'
+
+File '/home/ahsanul/ftw_cost/ftw/engines/src/postgresql-18.0/src/include/nodes/nodes.h'
+Lines executed:100.00% of 4
+Creating 'nodes.h.gcov'
+
+File '/home/ahsanul/ftw_cost/ftw/engines/src/postgresql-18.0/src/include/postgres.h'
+Lines executed:100.00% of 10
+Creating 'postgres.h.gcov'
+
+File '/home/ahsanul/ftw_cost/ftw/engines/src/postgresql-18.0/src/include/utils/palloc.h'
+Lines executed:100.00% of 4
+Creating 'palloc.h.gcov'
+
+Lines executed:85.17% of 1335
