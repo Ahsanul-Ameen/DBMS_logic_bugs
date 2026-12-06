@@ -29,8 +29,17 @@ FROM t;                                                                     -- 1
 
 **Expected:** 1 for the comparison in every query. The window result is not a column, so by the rules in "Collating Sequences" the collation of the column `c` (NOCASE) decides, and `'b '` equals `'B '` under NOCASE. The plain aggregate, the single-window query and the query with two identical windows all return 1.
 
-**Actual:** when the query has two windows with different definitions (different PARTITION BY, a different ORDER BY or frame, or one of them `OVER ()`), and (in every case we saw) the compared window comes after the other window in the select list, the comparison returns 0. It appears to use the collation of the window's argument column (`a`, BINARY) instead of `c`'s. With RTRIM and NOCASE swapped between the two columns the result flips the same way (`'B '` vs `'B'`: 0 instead of 1).
+**Actual:** when the query has two windows with different definitions (different PARTITION BY, a different ORDER BY or frame, or one of them `OVER ()`), and the compared window comes after the other one in the select list, the comparison `window result = column` returns 0: it is evaluated with BINARY instead of the column's collation. It is not the collation of the window's argument: with both columns RTRIM the same thing happens (second test case below). Written the other way round (`column = window result`), or with a single window, the comparison uses the column's collation. Seen with the results of min, max, lag, lead, first_value, last_value and nth_value.
 
-**Related:** ticket [9ece23d2] ("Default collation sequences and affinities lost when window function added to query"), fixed by check-in 62742fd264 (2019-07-08), covers a plain column losing its collation when a window function is present (test `window9.test` 2.x). This case is different: the window function's own result gets a collation, and only when a second, differently defined window is present. It is present in every version tried, including current trunk.
+```sql
+CREATE TABLE u(k INTEGER PRIMARY KEY, p INTEGER, a TEXT COLLATE RTRIM, c TEXT COLLATE RTRIM);
+INSERT INTO u VALUES (1, 0, 'b ', 'b');
+SELECT max(a) OVER (PARTITION BY p) = c FROM u;                                   -- 1
+SELECT count(*) OVER (ORDER BY k), max(a) OVER (PARTITION BY p) = c FROM u;       -- 1, 0 (expected 1, 1)
+SELECT count(*) OVER (ORDER BY k), c = max(a) OVER (PARTITION BY p) FROM u;       -- 1, 1
+SELECT count(*) OVER (ORDER BY k), first_value(a) OVER (PARTITION BY p ORDER BY k) = c FROM u;  -- 1, 0
+```
+
+**Related:** ticket [9ece23d2] ("Default collation sequences and affinities lost when window function added to query"), fixed by check-in 62742fd264 (2019-07-08), covers a plain column losing its collation when a window function is present (test `window9.test` 2.x). This case is different: a plain column keeps its collation here; what goes wrong is a comparison whose left operand is a window function result, and only when a second, differently defined window is present. It is present in every version tried, including current trunk.
 
 **How it was found:** automated testing of window functions (comparing each window query with the same query where the window value is replaced by its computed literal).

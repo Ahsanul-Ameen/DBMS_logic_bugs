@@ -36,6 +36,7 @@ class Flags:
     collate_text: bool = False      # rule 5: naive variant wraps text literal in COLLATE <col>
     text_tie_check: bool = True     # rule 5b: drop MIN/MAX(text) when the extreme value is not unique under the collation
     float_tolerance: bool = True    # compare floats with a justified tolerance (False = bit-exact)
+    tiebreak: bool = True           # tie-sensitive class: append the row key k to ORDER BY in Q and H
 
 
 TOL_REL = 1e-12   # tolerance = TOL_REL * (1 + sum of |numeric values| in the table)
@@ -92,21 +93,25 @@ class Win:
     frame: str | None = None    # one of FULL_FRAMES when ORDER BY is present
     text_col: str | None = None  # set for MIN/MAX over a text column
     coll: str | None = None     # that column's collation
+    kind: str | None = None     # "row" (row-dependent) or "tie" (tie-sensitive); None = whole/partition
 
-    def sql(self):
+    def sql(self, tiebreak=True):
         a = "*" if self.arg is None else self.arg
         over = []
         if self.part:
             over.append("PARTITION BY " + ", ".join(self.part))
         if self.order:
-            over.append("ORDER BY " + self.order)
+            order = self.order
+            if self.kind == "tie" and tiebreak:
+                order += ", k"          # tiebreaker rule: the unique key fixes the order of tied rows
+            over.append("ORDER BY " + order)
         if self.frame:
             over.append(self.frame)
         return f"{self.fn}({a}) OVER ({' '.join(over)})"
 
     @property
     def cls(self):
-        return "partition" if self.part else "whole"
+        return self.kind or ("partition" if self.part else "whole")
 
 
 @dataclass
@@ -122,8 +127,8 @@ class Query:
             s += f" WHERE {self.where}"
         return s
 
-    def original_sql(self):
-        return self.sql([f"({w.sql()})" for w in self.windows])
+    def original_sql(self, tiebreak=True):
+        return self.sql([f"({w.sql(tiebreak)})" for w in self.windows])
 
 
 class Skip(Exception):
@@ -138,6 +143,14 @@ class Skip(Exception):
 def fold_window(con, q, w, flags):
     """Return the SQL expression that replaces window w in Q'."""
     where = f" WHERE {q.where}" if (q.where and flags.where_in_helper) else ""
+    if w.kind in ("row", "tie"):
+        # one value per row: look it up by the unique, non-NULL key k
+        rows = con.execute(f"SELECT k, {w.sql(flags.tiebreak)} FROM t{where}").fetchall()
+        if not rows:
+            return "NULL"
+        _tie_check(con, q, w, [v for _, v in rows], flags, where)
+        arms = " ".join(f"WHEN {lit(k)} THEN {lit(v, flags, w.coll)}" for k, v in rows)
+        return f"(CASE k {arms} ELSE NULL END)"
     if not w.part:
         rows = con.execute(f"SELECT {w.sql()} FROM t{where} LIMIT 1").fetchall()
         v = rows[0][0] if rows else None
@@ -224,7 +237,7 @@ def compare(a_rows, b_rows, tol):
 
 def check(con, q, flags, scale=1.0):
     """Run Q, fold, run Q'. Returns a dict describing the outcome."""
-    out = {"q": q.original_sql(), "status": None}
+    out = {"q": q.original_sql(flags.tiebreak), "status": None}
     t0 = time.perf_counter()
     try:
         qrows = con.execute(out["q"]).fetchall()
@@ -343,7 +356,90 @@ TXT_T = ["{0}", "{0} = 'a'", "{0} = {C}", "{0} < 'b'", "length({0})", "typeof({0
          "({0}) IS NULL", "{0} || 'x'", "{C} < {0}"]
 
 
+ORDER_ANY = ["i1", "r1", "g1", "g2", "t1"]          # columns with ties
+ORDER_NUM = ["i1", "r1", "g1"]                      # numeric, for RANGE frames with an offset
+DIRS = ["", " DESC", " DESC NULLS LAST", " NULLS FIRST"]
+ROW_FRAMES = [None, None, "RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
+              "RANGE BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING",
+              "GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW", "GROUPS BETWEEN CURRENT ROW AND 1 FOLLOWING"]
+OFFSET_FRAMES = ["RANGE BETWEEN 1 PRECEDING AND 1 FOLLOWING", "RANGE BETWEEN 2 PRECEDING AND CURRENT ROW",
+                 "RANGE BETWEEN CURRENT ROW AND 1 FOLLOWING"]
+ROWS_FRAMES = ["ROWS BETWEEN 1 PRECEDING AND CURRENT ROW", "ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
+               "ROWS BETWEEN CURRENT ROW AND 2 FOLLOWING", "ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING"]
+AGGS = ["COUNT", "SUM", "AVG", "MIN", "MAX", "TOTAL"]
+
+
+def _value_arg(rng, db):
+    """A column argument; returns (arg, text_col, coll) where text_col/coll are set for text columns."""
+    if rng.random() < 0.3:
+        col = rng.choice(TXT_COLS)
+        return col, col, (db.g2_coll if col == "g2" else db.t1_coll)
+    return rng.choice(NUM_COLS + ["k"]), None, None
+
+
+def gen_row_window(rng, db):
+    """Row-dependent: one value per row, but determined even when ORDER BY has ties (peers get one value,
+    or the ORDER BY is the unique key)."""
+    part = list(rng.choice(PARTS)) if rng.random() < 0.5 else []
+    family = rng.choice(["rank", "rank", "running", "running", "offset", "unique"])
+    if family == "rank":
+        fn = rng.choice(["RANK", "DENSE_RANK", "PERCENT_RANK", "CUME_DIST"])
+        return Win(fn, "", part, rng.choice(ORDER_ANY) + rng.choice(DIRS), None, kind="row"), False
+    if family in ("running", "offset"):
+        fn = rng.choice(AGGS)
+        arg, tcol, coll = (None, None, None) if (fn == "COUNT" and rng.random() < 0.4) else _value_arg(rng, db)
+        if arg in TXT_COLS and fn in ("SUM", "AVG", "TOTAL"):
+            arg, tcol, coll = "i1", None, None
+        if family == "running":
+            order, frame = rng.choice(ORDER_ANY) + rng.choice(DIRS), rng.choice(ROW_FRAMES)
+        else:
+            order, frame = rng.choice(ORDER_NUM) + rng.choice(["", " DESC"]), rng.choice(OFFSET_FRAMES)
+        is_text = fn in ("MIN", "MAX") and tcol is not None
+        return Win(fn, arg, part, order, frame, tcol if is_text else None, coll if is_text else None, kind="row"), is_text
+    # "unique": ORDER BY the key, so even order-dependent functions are determined
+    order = "k" + rng.choice(["", " DESC"])
+    w, is_text = _order_dependent(rng, db, part, order)
+    w.kind = "row"
+    return w, is_text
+
+
+def _order_dependent(rng, db, part, order):
+    fn = rng.choice(["ROW_NUMBER", "NTILE", "LAG", "LEAD", "FIRST_VALUE", "LAST_VALUE", "NTH_VALUE", "AGG_ROWS"])
+    if fn == "ROW_NUMBER":
+        return Win("ROW_NUMBER", "", part, order), False
+    if fn == "NTILE":
+        return Win("NTILE", str(rng.randint(2, 4)), part, order), False
+    arg, tcol, coll = _value_arg(rng, db)
+    if fn in ("LAG", "LEAD"):
+        a = arg if rng.random() < 0.6 else f"{arg}, {rng.randint(1, 3)}"
+        return Win(fn, a, part, order), tcol is not None
+    if fn in ("FIRST_VALUE", "LAST_VALUE"):
+        return Win(fn, arg, part, order, rng.choice([None] + ROWS_FRAMES)), tcol is not None
+    if fn == "NTH_VALUE":
+        return Win(fn, f"{arg}, {rng.randint(1, 3)}", part, order, rng.choice([None] + ROWS_FRAMES)), tcol is not None
+    agg = rng.choice(AGGS)
+    if agg == "COUNT" and rng.random() < 0.4:
+        arg, tcol, coll = None, None, None
+    if arg in TXT_COLS and agg in ("SUM", "AVG", "TOTAL"):
+        arg, tcol, coll = "i1", None, None
+    is_text = agg in ("MIN", "MAX") and tcol is not None
+    return Win(agg, arg, part, order, rng.choice(ROWS_FRAMES), tcol if is_text else None,
+               coll if is_text else None), is_text
+
+
+def gen_tie_window(rng, db):
+    """Tie-sensitive: the value depends on the order of tied rows; the tiebreaker rule appends k to ORDER BY."""
+    part = list(rng.choice(PARTS)) if rng.random() < 0.5 else []
+    w, is_text = _order_dependent(rng, db, part, rng.choice(ORDER_ANY) + rng.choice(DIRS))
+    w.kind = "tie"
+    return w, is_text
+
+
 def gen_window(rng, db, cls):
+    if cls == "row":
+        return gen_row_window(rng, db)
+    if cls == "tie":
+        return gen_tie_window(rng, db)
     part = list(rng.choice(PARTS)) if cls == "partition" else []
     order = frame = None
     if rng.random() < 0.35:
