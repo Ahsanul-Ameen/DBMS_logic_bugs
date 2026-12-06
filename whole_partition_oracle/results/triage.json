@@ -64,5 +64,12 @@
       "verdict": "dbms_candidate",
       "note": "k=138: MAX(t1) OVER (PARTITION BY i1 % 2) = 'a' (t1 RTRIM) vs g2 = 'A' (NOCASE); plain comparison and one-window query give 1, the two-window query gives 0"
     }
-  ]
+  ],
+  "prior_report_check": {
+    "date": "2026-12-06",
+    "forum": "No SQLite forum post describes this case (searches for window functions with collation / COLLATE / MIN-MAX comparisons).",
+    "related_ticket": "9ece23d2ca (2019-07-08, closed), 'Default collation sequences and affinities lost when window function added to query', fixed by check-in 62742fd264. Its tests (window9.test 2.x) cover a plain column losing its collation when a window function is present; they do not cover a window result compared with a column of another collation in a query with two differently defined windows.",
+    "still_present": "Reproduces on 3.43.2, 3.45.3, 3.53.3 and 3.55.0 (trunk 2026-10-28, check-in 994f05ccd1, sqlite.org/fiddle).",
+    "status": "Candidate not reported before, as far as we can find. Not posted; draft in sqlite_bug_report_draft.md."
+  }
 }
