@@ -1,0 +1,15 @@
+
+==== window oracle summary (3561 s) ====
+ 5375700  sqlite3 FOLD | attempted
+  529631  sqlite3 FOLD | checked GROUP BY helper
+  265153  sqlite3 FOLD | checked aggregate helper
+ 1167859  sqlite3 FOLD | checked row-key helper
+ 1962643  sqlite3 FOLD | compared
+  425039  sqlite3 FOLD | helper rows 0
+  515410  sqlite3 FOLD | helper rows 1
+  479994  sqlite3 FOLD | helper rows 10+
+  542202  sqlite3 FOLD | helper rows 2-9
+       2  sqlite3 FOLD | ignored (both sides fail)
+   16453  sqlite3 FOLD | ignored (error in setup query)
+     693  sqlite3 FOLD | ignored (too many rows)
+       9  sqlite3 FOLD | ignored (value has no exact literal)

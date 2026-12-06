@@ -1,0 +1,21 @@
+
+==== window oracle summary (29 s) ====
+       8  duckdb SELFJOIN | MISMATCH | COUNT(*) over a ROWS frame
+    3420  duckdb SELFJOIN | attempted
+     325  duckdb SELFJOIN | checked: COUNT(*) over a ROWS frame
+     344  duckdb SELFJOIN | checked: COUNT(*) over the partition
+     282  duckdb SELFJOIN | checked: DENSE_RANK
+     313  duckdb SELFJOIN | checked: FIRST_VALUE
+     261  duckdb SELFJOIN | checked: LAG
+     274  duckdb SELFJOIN | checked: LEAD
+     317  duckdb SELFJOIN | checked: RANK
+     292  duckdb SELFJOIN | checked: ROW_NUMBER
+     264  duckdb SELFJOIN | checked: aggregate over a ROWS frame
+     286  duckdb SELFJOIN | checked: aggregate over the partition
+     282  duckdb SELFJOIN | checked: running aggregate (default frame)
+    3240  duckdb SELFJOIN | compared
+     249  duckdb SELFJOIN | rows 0
+     518  duckdb SELFJOIN | rows 1
+    1150  duckdb SELFJOIN | rows 10+
+    1323  duckdb SELFJOIN | rows 2-9
+       2  duckdb SELFJOIN | FIRST SEEN | COUNT(*) over a ROWS frame

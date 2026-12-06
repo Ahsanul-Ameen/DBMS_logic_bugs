@@ -1,0 +1,1509 @@
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.v)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 1 rows: [4, 0.0]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (13, CAST('-0.0' AS DOUBLE), 2, 19, 0.374);
+INSERT INTO wtwin VALUES (12, CAST('-0.0' AS DOUBLE), 2, 8, 0.567);
+INSERT INTO wtwin VALUES (8, NULL, 1, -2, -0.563);
+INSERT INTO wtwin VALUES (5, NULL, 3, 16, 0.3);
+INSERT INTO wtwin VALUES (10, CAST('-0.0' AS DOUBLE), 3, -1, 0.35);
+INSERT INTO wtwin VALUES (14, 1.0, 1, 3, 0.177);
+INSERT INTO wtwin VALUES (6, 2.0, 2, 16, 0.138);
+INSERT INTO wtwin VALUES (2, 0.0, 2, 2, -0.81);
+INSERT INTO wtwin VALUES (1, 0.0, 2, -3, 0.057);
+INSERT INTO wtwin VALUES (4, 1.0, 4, 9, -0.945);
+INSERT INTO wtwin VALUES (7, NULL, 2, 9, -0.157);
+INSERT INTO wtwin VALUES (9, 0.0, 1, 5, 0.192);
+INSERT INTO wtwin VALUES (11, CAST('-0.0' AS DOUBLE), 2, NULL, -0.089);
+INSERT INTO wtwin VALUES (15, 0.0, 1, 10, -0.862);
+INSERT INTO wtwin VALUES (3, 0.0, 1, NULL, -0.931);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.v) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.v) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.v) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f)
+filter: signbit(wtwin.p)
+Q     -> 1 rows: [5, 0.0]
+truth -> 1 rows: [5, 1.0]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (8, 0.0, 1, 3, -0.877);
+INSERT INTO wtwin VALUES (2, 2.0, 2, 15, 0.12);
+INSERT INTO wtwin VALUES (4, NULL, 4, NULL, -0.593);
+INSERT INTO wtwin VALUES (9, 0.0, 2, 8, 0.562);
+INSERT INTO wtwin VALUES (1, 0.0, 1, 8, -0.055);
+INSERT INTO wtwin VALUES (6, CAST('-0.0' AS DOUBLE), 3, 8, -0.008);
+INSERT INTO wtwin VALUES (5, 2.0, 4, 6, -0.037);
+INSERT INTO wtwin VALUES (3, NULL, 4, 11, 0.113);
+INSERT INTO wtwin VALUES (7, 2.0, 4, -1, -0.47);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE signbit(wtwin.p);
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE signbit(wtwin.p);
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE signbit(wtwin.p);
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE signbit(wtwin.p);
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +2s
+window: COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.f DESC, wtwin.rowid ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING EXCLUDE GROUP)
+filter: signbit(wtwin.p)
+Q     -> 1 rows: [2, 0]
+truth -> 1 rows: [2, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (2, 1.0, 3, 5, 0.656);
+INSERT INTO wtwin VALUES (6, 1.0, 3, 2, 0.445);
+INSERT INTO wtwin VALUES (4, CAST('-0.0' AS DOUBLE), 4, 13, 0.202);
+INSERT INTO wtwin VALUES (1, 0.0, 4, 6, -0.202);
+INSERT INTO wtwin VALUES (5, 0.0, 1, 14, 0.876);
+INSERT INTO wtwin VALUES (3, 1.0, 1, 16, 0.821);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.f DESC, wtwin.rowid ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING EXCLUDE GROUP) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.f DESC, wtwin.rowid ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING EXCLUDE GROUP) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE signbit(wtwin.p);
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE signbit(wtwin.p);
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.f DESC, wtwin.rowid ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING EXCLUDE GROUP) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE signbit(wtwin.p);
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +3s
+window: NTILE(3) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.rowid)
+filter: signbit(wtwin.p)
+Q     -> 2 rows: [6, 2] [9, 1]
+truth -> 2 rows: [6, 1] [9, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (7, 0.0, 3, 10, 0.154);
+INSERT INTO wtwin VALUES (9, 2.0, 2, 6, -0.138);
+INSERT INTO wtwin VALUES (5, 1.0, 1, 13, -0.126);
+INSERT INTO wtwin VALUES (11, 0.0, 3, 6, 0.082);
+INSERT INTO wtwin VALUES (17, NULL, 2, NULL, -0.888);
+INSERT INTO wtwin VALUES (6, 1.0, 1, 14, -0.239);
+INSERT INTO wtwin VALUES (3, CAST('-0.0' AS DOUBLE), 3, 4, 0.42);
+INSERT INTO wtwin VALUES (16, 2.0, 2, -4, -0.06);
+INSERT INTO wtwin VALUES (4, 0.0, 4, 2, 0.585);
+INSERT INTO wtwin VALUES (13, CAST('-0.0' AS DOUBLE), 2, 14, 0.461);
+INSERT INTO wtwin VALUES (8, 0.0, 2, 17, 0.057);
+INSERT INTO wtwin VALUES (1, 0.0, 2, 17, -0.521);
+INSERT INTO wtwin VALUES (12, NULL, 3, -4, -0.246);
+INSERT INTO wtwin VALUES (10, 2.0, 4, 14, 0.765);
+INSERT INTO wtwin VALUES (18, 1.0, 3, 13, -0.574);
+INSERT INTO wtwin VALUES (15, 1.0, 4, 5, 0.314);
+INSERT INTO wtwin VALUES (14, 1.0, 3, 14, 0.004);
+INSERT INTO wtwin VALUES (2, 1.0, 3, 18, 0.041);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, NTILE(3) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.rowid) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, NTILE(3) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.rowid) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE signbit(wtwin.p);
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE signbit(wtwin.p);
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, NTILE(3) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.rowid) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE signbit(wtwin.p);
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +3s
+window: LAST_VALUE(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.rowid)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 1 rows: [7, 1]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (8, 2.0, 3, -3, -0.863);
+INSERT INTO wtwin VALUES (5, 1.0, 2, 4, 0.04);
+INSERT INTO wtwin VALUES (9, 1.0, 3, 5, -0.604);
+INSERT INTO wtwin VALUES (7, 2.0, 1, NULL, 0.228);
+INSERT INTO wtwin VALUES (1, 1.0, 2, -2, -0.113);
+INSERT INTO wtwin VALUES (4, 2.0, 3, NULL, -0.808);
+INSERT INTO wtwin VALUES (6, 0.0, 1, 10, -0.071);
+INSERT INTO wtwin VALUES (2, CAST('-0.0' AS DOUBLE), 1, 9, -0.429);
+INSERT INTO wtwin VALUES (3, 2.0, 3, 6, -0.49);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, LAST_VALUE(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.rowid) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, LAST_VALUE(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.rowid) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, LAST_VALUE(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.rowid) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +3s
+window: COUNT(*) OVER (PARTITION BY wtwin.p)
+filter: CAST(wtwin.p AS VARCHAR) LIKE '-%'
+Q     -> 3 rows: [4, 3] [10, 3] [14, 3]
+truth -> 3 rows: [4, 6] [10, 6] [14, 6]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (3, 1.0, 2, 9, 0.551);
+INSERT INTO wtwin VALUES (12, 1.0, 1, NULL, 0.028);
+INSERT INTO wtwin VALUES (16, CAST('-0.0' AS DOUBLE), 2, -5, -0.663);
+INSERT INTO wtwin VALUES (10, 1.0, 2, NULL, 0.408);
+INSERT INTO wtwin VALUES (8, CAST('-0.0' AS DOUBLE), 3, 8, -0.054);
+INSERT INTO wtwin VALUES (6, 0.0, 1, 14, -0.008);
+INSERT INTO wtwin VALUES (9, NULL, 4, 14, 0.948);
+INSERT INTO wtwin VALUES (14, 0.0, 1, NULL, -0.617);
+INSERT INTO wtwin VALUES (13, 2.0, 1, 16, -0.753);
+INSERT INTO wtwin VALUES (18, 2.0, 2, NULL, 0.716);
+INSERT INTO wtwin VALUES (2, CAST('-0.0' AS DOUBLE), 4, 7, 0.266);
+INSERT INTO wtwin VALUES (5, NULL, 1, 18, -0.725);
+INSERT INTO wtwin VALUES (17, 0.0, 3, NULL, -0.799);
+INSERT INTO wtwin VALUES (20, NULL, 3, 11, -0.974);
+INSERT INTO wtwin VALUES (4, CAST('-0.0' AS DOUBLE), 1, -4, -0.231);
+INSERT INTO wtwin VALUES (1, 2.0, 1, -5, -0.922);
+INSERT INTO wtwin VALUES (15, 1.0, 1, 7, -0.451);
+INSERT INTO wtwin VALUES (19, 2.0, 1, -2, -0.197);
+INSERT INTO wtwin VALUES (7, 2.0, 2, 9, -0.06);
+INSERT INTO wtwin VALUES (11, 1.0, 2, 17, -0.409);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +3s
+window: MAX(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id RANGE BETWEEN UNBOUNDED PRECEDING AND 0 FOLLOWING)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 1 rows: [0, 17]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (3, CAST('-0.0' AS DOUBLE), 3, 17, 0.464);
+INSERT INTO wtwin VALUES (1, 0.0, 4, -4, 0.086);
+INSERT INTO wtwin VALUES (4, 0.0, 3, 19, 0.784);
+INSERT INTO wtwin VALUES (2, 2.0, 4, 12, -0.973);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, MAX(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id RANGE BETWEEN UNBOUNDED PRECEDING AND 0 FOLLOWING) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MAX(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id RANGE BETWEEN UNBOUNDED PRECEDING AND 0 FOLLOWING) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, MAX(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id RANGE BETWEEN UNBOUNDED PRECEDING AND 0 FOLLOWING) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MAX(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id RANGE BETWEEN UNBOUNDED PRECEDING AND 0 FOLLOWING) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +4s
+window: AVG(wtwin.o) OVER (PARTITION BY wtwin.p)
+filter: (signbit(wtwin.p)) AND {W} IS NOT NULL
+Q     -> 3 rows: [4, 2.0] [7, 2.0] [17, 2.0]
+truth -> 3 rows: [4, 2.2857142857142856] [7, 2.2857142857142856] [17, 2.2857142857142856]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (20, 0.0, 3, 14, 0.734);
+INSERT INTO wtwin VALUES (6, 1.0, 3, 10, -0.984);
+INSERT INTO wtwin VALUES (12, 2.0, 2, -5, -0.49);
+INSERT INTO wtwin VALUES (18, 0.0, 1, -5, 0.375);
+INSERT INTO wtwin VALUES (11, CAST('-0.0' AS DOUBLE), 1, 16, -0.832);
+INSERT INTO wtwin VALUES (10, NULL, 4, 6, -0.212);
+INSERT INTO wtwin VALUES (14, 2.0, 4, 18, 0.892);
+INSERT INTO wtwin VALUES (7, CAST('-0.0' AS DOUBLE), 4, 19, -0.77);
+INSERT INTO wtwin VALUES (16, NULL, 1, -3, 0.399);
+INSERT INTO wtwin VALUES (13, 2.0, 2, 8, -0.581);
+INSERT INTO wtwin VALUES (1, 0.0, 4, 5, -0.09);
+INSERT INTO wtwin VALUES (15, 1.0, 2, NULL, 0.033);
+INSERT INTO wtwin VALUES (9, 1.0, 2, NULL, -0.384);
+INSERT INTO wtwin VALUES (2, NULL, 3, 12, -0.167);
+INSERT INTO wtwin VALUES (19, 1.0, 3, 0, -0.216);
+INSERT INTO wtwin VALUES (17, 0.0, 2, -5, -0.583);
+INSERT INTO wtwin VALUES (3, 1.0, 3, -2, -0.874);
+INSERT INTO wtwin VALUES (5, CAST('-0.0' AS DOUBLE), 1, 7, 0.099);
+INSERT INTO wtwin VALUES (4, NULL, 4, 0, -0.412);
+INSERT INTO wtwin VALUES (8, 1.0, 3, 18, 0.63);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, AVG(wtwin.o) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, AVG(wtwin.o) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE (signbit(wtwin.p)) AND wtwin.w IS NOT NULL;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE (signbit(wtwin.p)) AND wfence.w IS NOT NULL;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, AVG(wtwin.o) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE (signbit(wtwin.p)) AND wtwin.w IS NOT NULL;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, AVG(wtwin.o) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE (signbit(wtwin.p)) AND wtwin.w IS NOT NULL;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +4s
+window: SUM(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id)
+filter: CAST(wtwin.p AS VARCHAR) LIKE '-%'
+Q     -> 1 rows: [3, 3]
+truth -> 1 rows: [3, 4]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (6, 2.0, 4, 0, -0.334);
+INSERT INTO wtwin VALUES (1, 1.0, 2, 7, -0.979);
+INSERT INTO wtwin VALUES (5, 1.0, 2, -4, 0.762);
+INSERT INTO wtwin VALUES (4, CAST('-0.0' AS DOUBLE), 3, 0, 0.415);
+INSERT INTO wtwin VALUES (2, 0.0, 1, 12, -0.328);
+INSERT INTO wtwin VALUES (3, 1.0, 2, NULL, -0.087);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, SUM(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +6s
+window: MIN(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 2 rows: [0, -0.944] [9, -0.944]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (13, CAST('-0.0' AS DOUBLE), 1, 17, 0.38);
+INSERT INTO wtwin VALUES (5, 1.0, 4, NULL, 0.405);
+INSERT INTO wtwin VALUES (2, CAST('-0.0' AS DOUBLE), 3, NULL, 0.031);
+INSERT INTO wtwin VALUES (8, 0.0, 2, 6, -0.3);
+INSERT INTO wtwin VALUES (12, NULL, 4, 12, -0.181);
+INSERT INTO wtwin VALUES (18, 1.0, 2, 19, 0.351);
+INSERT INTO wtwin VALUES (10, 0.0, 4, 7, -0.751);
+INSERT INTO wtwin VALUES (1, NULL, 1, 1, -0.814);
+INSERT INTO wtwin VALUES (16, 1.0, 3, 14, -0.458);
+INSERT INTO wtwin VALUES (4, CAST('-0.0' AS DOUBLE), 2, 14, -0.31);
+INSERT INTO wtwin VALUES (6, CAST('-0.0' AS DOUBLE), 1, -1, 0.874);
+INSERT INTO wtwin VALUES (7, 2.0, 2, 7, 0.395);
+INSERT INTO wtwin VALUES (3, 2.0, 4, 1, 0.892);
+INSERT INTO wtwin VALUES (14, 0.0, 1, 18, -0.944);
+INSERT INTO wtwin VALUES (15, 2.0, 4, 18, 0.357);
+INSERT INTO wtwin VALUES (11, 1.0, 3, 6, 0.523);
+INSERT INTO wtwin VALUES (9, 2.0, 2, 10, -0.363);
+INSERT INTO wtwin VALUES (17, CAST('-0.0' AS DOUBLE), 4, -5, 0.233);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, MIN(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, MIN(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC) AS w FROM wtwin WHERE wtwin.v > 3) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +7s
+window: PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f NULLS LAST)
+filter: CAST(wtwin.p AS VARCHAR) LIKE '-%'
+Q     -> 2 rows: [4, 1.0] [5, 0.0]
+truth -> 2 rows: [4, 0.75] [5, 0.0]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (5, 2.0, 4, 19, 0.239);
+INSERT INTO wtwin VALUES (13, 0.0, 3, 15, 0.154);
+INSERT INTO wtwin VALUES (9, NULL, 4, 11, 0.978);
+INSERT INTO wtwin VALUES (7, 1.0, 2, NULL, -0.373);
+INSERT INTO wtwin VALUES (3, CAST('-0.0' AS DOUBLE), 3, 6, 0.648);
+INSERT INTO wtwin VALUES (11, CAST('-0.0' AS DOUBLE), 1, 17, 0.022);
+INSERT INTO wtwin VALUES (10, 2.0, 1, 15, 0.916);
+INSERT INTO wtwin VALUES (12, 0.0, 4, 17, 0.975);
+INSERT INTO wtwin VALUES (6, 0.0, 2, 18, 0.101);
+INSERT INTO wtwin VALUES (8, 2.0, 1, 14, -0.749);
+INSERT INTO wtwin VALUES (4, NULL, 4, 2, 0.136);
+INSERT INTO wtwin VALUES (1, NULL, 2, -3, 0.857);
+INSERT INTO wtwin VALUES (2, 2.0, 3, NULL, -0.426);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f NULLS LAST) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f NULLS LAST) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f NULLS LAST) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +8s
+window: AVG(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p)
+filter: CAST(wtwin.p AS VARCHAR) LIKE '-%'
+Q     -> 3 rows: [0, 9.666666666666666] [1, 9.666666666666666] [9, 9.666666666666666]
+truth -> 3 rows: [0, 9.333333333333334] [1, 9.333333333333334] [9, 9.333333333333334]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (16, CAST('-0.0' AS DOUBLE), 3, 16, -0.217);
+INSERT INTO wtwin VALUES (6, CAST('-0.0' AS DOUBLE), 4, 16, -0.676);
+INSERT INTO wtwin VALUES (10, 0.0, 3, 19, -0.766);
+INSERT INTO wtwin VALUES (13, 1.0, 1, 8, 0.763);
+INSERT INTO wtwin VALUES (12, NULL, 1, 4, -0.052);
+INSERT INTO wtwin VALUES (2, 1.0, 1, 8, -0.508);
+INSERT INTO wtwin VALUES (8, 0.0, 3, NULL, 0.378);
+INSERT INTO wtwin VALUES (17, 0.0, 2, 18, -0.206);
+INSERT INTO wtwin VALUES (14, NULL, 3, 8, -0.371);
+INSERT INTO wtwin VALUES (7, CAST('-0.0' AS DOUBLE), 1, 4, 0.37);
+INSERT INTO wtwin VALUES (11, 0.0, 2, 19, 0.483);
+INSERT INTO wtwin VALUES (4, 1.0, 3, 3, -0.126);
+INSERT INTO wtwin VALUES (15, 1.0, 2, 5, -0.9);
+INSERT INTO wtwin VALUES (1, NULL, 2, 9, 0.307);
+INSERT INTO wtwin VALUES (18, 1.0, 2, 5, -0.023);
+INSERT INTO wtwin VALUES (3, NULL, 4, 0, 0.934);
+INSERT INTO wtwin VALUES (9, 0.0, 4, -1, -0.597);
+INSERT INTO wtwin VALUES (5, 1.0, 1, 5, 0.164);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, AVG(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, AVG(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, AVG(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +8s
+window: SUM(wtwin.f) OVER (PARTITION BY wtwin.p)
+filter: signbit(wtwin.p)
+Q     -> 1 rows: [11, 0.599]
+truth -> 1 rows: [11, -0.32400000000000007]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (7, 2.0, 3, -3, 0.85);
+INSERT INTO wtwin VALUES (15, CAST('-0.0' AS DOUBLE), 2, 14, 0.244);
+INSERT INTO wtwin VALUES (5, 0.0, 3, -4, -0.192);
+INSERT INTO wtwin VALUES (13, NULL, 1, 9, -0.683);
+INSERT INTO wtwin VALUES (1, 1.0, 4, 10, 0.652);
+INSERT INTO wtwin VALUES (6, 1.0, 3, 8, -0.183);
+INSERT INTO wtwin VALUES (8, 0.0, 1, 17, -0.104);
+INSERT INTO wtwin VALUES (3, CAST('-0.0' AS DOUBLE), 2, 14, 0.916);
+INSERT INTO wtwin VALUES (12, NULL, 1, 14, 0.128);
+INSERT INTO wtwin VALUES (9, 2.0, 1, 0, -0.565);
+INSERT INTO wtwin VALUES (10, 2.0, 2, -1, -0.863);
+INSERT INTO wtwin VALUES (14, CAST('-0.0' AS DOUBLE), 3, NULL, 0.599);
+INSERT INTO wtwin VALUES (16, 2.0, 1, 4, -0.346);
+INSERT INTO wtwin VALUES (11, 1.0, 3, 8, 0.241);
+INSERT INTO wtwin VALUES (2, 0.0, 3, 8, -0.456);
+INSERT INTO wtwin VALUES (4, 0.0, 2, 9, -0.126);
+INSERT INTO wtwin VALUES (17, 0.0, 1, 0, -0.171);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE signbit(wtwin.p);
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE signbit(wtwin.p);
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE signbit(wtwin.p);
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE signbit(wtwin.p);
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +16s
+window: PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC NULLS FIRST)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 3 rows: [4, 1.0] [5, 0.0] [6, 0.25]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (9, 2.0, 2, 10, 0.087);
+INSERT INTO wtwin VALUES (13, 2.0, 1, 6, 0.461);
+INSERT INTO wtwin VALUES (8, 0.0, 3, 19, 0.482);
+INSERT INTO wtwin VALUES (6, 2.0, 2, 9, -0.272);
+INSERT INTO wtwin VALUES (11, CAST('-0.0' AS DOUBLE), 1, NULL, 0.228);
+INSERT INTO wtwin VALUES (14, CAST('-0.0' AS DOUBLE), 4, 3, -0.911);
+INSERT INTO wtwin VALUES (3, CAST('-0.0' AS DOUBLE), 3, 14, -0.158);
+INSERT INTO wtwin VALUES (12, 0.0, 2, 3, -0.84);
+INSERT INTO wtwin VALUES (7, 1.0, 2, NULL, -0.249);
+INSERT INTO wtwin VALUES (5, 2.0, 4, 4, 0.36);
+INSERT INTO wtwin VALUES (17, 0.0, 3, 16, -0.39);
+INSERT INTO wtwin VALUES (4, 1.0, 4, 2, 0.157);
+INSERT INTO wtwin VALUES (2, 2.0, 3, 14, 0.28);
+INSERT INTO wtwin VALUES (10, NULL, 4, 6, 0.511);
+INSERT INTO wtwin VALUES (1, 2.0, 4, 2, -0.501);
+INSERT INTO wtwin VALUES (16, 1.0, 1, 15, -0.101);
+INSERT INTO wtwin VALUES (15, 2.0, 4, 12, -0.24);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC NULLS FIRST) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC NULLS FIRST) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC NULLS FIRST) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC NULLS FIRST) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +16s
+window: SUM(wtwin.id) OVER (PARTITION BY wtwin.p)
+filter: signbit(wtwin.p)
+Q     -> 2 rows: [10, 11] [11, 11]
+truth -> 2 rows: [10, 24] [11, 24]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (9, NULL, 4, NULL, -0.28);
+INSERT INTO wtwin VALUES (3, 2.0, 1, NULL, -0.234);
+INSERT INTO wtwin VALUES (11, 1.0, 4, 18, 0.874);
+INSERT INTO wtwin VALUES (5, 0.0, 3, 7, -0.288);
+INSERT INTO wtwin VALUES (8, 0.0, 3, 12, 0.12);
+INSERT INTO wtwin VALUES (10, 2.0, 2, 5, -0.718);
+INSERT INTO wtwin VALUES (12, NULL, 4, -5, -0.36);
+INSERT INTO wtwin VALUES (1, NULL, 1, 10, 0.628);
+INSERT INTO wtwin VALUES (6, 2.0, 3, 14, 0.006);
+INSERT INTO wtwin VALUES (2, 1.0, 4, 11, -0.567);
+INSERT INTO wtwin VALUES (7, CAST('-0.0' AS DOUBLE), 4, 5, -0.45);
+INSERT INTO wtwin VALUES (4, CAST('-0.0' AS DOUBLE), 1, 19, 0.819);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, SUM(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE signbit(wtwin.p);
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE signbit(wtwin.p);
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE signbit(wtwin.p);
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE signbit(wtwin.p);
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +17s
+window: MAX(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 1 rows: [5, 4]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (2, 1.0, 2, NULL, 0.224);
+INSERT INTO wtwin VALUES (3, 1.0, 3, 5, 0.446);
+INSERT INTO wtwin VALUES (4, 2.0, 1, 12, -0.853);
+INSERT INTO wtwin VALUES (6, NULL, 1, 8, 0.117);
+INSERT INTO wtwin VALUES (5, 1.0, 4, 14, 0.415);
+INSERT INTO wtwin VALUES (1, CAST('-0.0' AS DOUBLE), 4, -2, 0.779);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, MAX(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MAX(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MAX(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +18s
+window: NTH_VALUE(wtwin.p, 2) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC, wtwin.rowid)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 2 rows: [2, 0.0] [4, 0.0]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (4, NULL, 1, 3, -0.282);
+INSERT INTO wtwin VALUES (1, 0.0, 2, NULL, -0.936);
+INSERT INTO wtwin VALUES (3, CAST('-0.0' AS DOUBLE), 3, -2, 0.531);
+INSERT INTO wtwin VALUES (6, 0.0, 2, 10, -0.215);
+INSERT INTO wtwin VALUES (5, CAST('-0.0' AS DOUBLE), 3, 13, 0.541);
+INSERT INTO wtwin VALUES (2, 1.0, 3, 15, 0.171);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, NTH_VALUE(wtwin.p, 2) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, NTH_VALUE(wtwin.p, 2) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, NTH_VALUE(wtwin.p, 2) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, NTH_VALUE(wtwin.p, 2) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +19s
+window: AVG(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.rowid ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 7 rows: [1, 3.0] [2, 3.0] [3, 4.0] [6, 1.0] [12, 4.0] [17, 2.0] [19, 3.5]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (15, 1.0, 3, 16, -0.426);
+INSERT INTO wtwin VALUES (6, CAST('-0.0' AS DOUBLE), 3, 2, -0.284);
+INSERT INTO wtwin VALUES (1, CAST('-0.0' AS DOUBLE), 3, -3, 0.067);
+INSERT INTO wtwin VALUES (14, CAST('-0.0' AS DOUBLE), 4, 4, 0.858);
+INSERT INTO wtwin VALUES (3, 0.0, 2, NULL, -0.579);
+INSERT INTO wtwin VALUES (9, 1.0, 3, -5, 0.942);
+INSERT INTO wtwin VALUES (19, CAST('-0.0' AS DOUBLE), 1, 18, 0.475);
+INSERT INTO wtwin VALUES (11, 1.0, 3, NULL, 0.581);
+INSERT INTO wtwin VALUES (20, 2.0, 3, 17, 0.209);
+INSERT INTO wtwin VALUES (12, 2.0, 3, 16, -0.897);
+INSERT INTO wtwin VALUES (10, 2.0, 3, NULL, -0.424);
+INSERT INTO wtwin VALUES (17, 0.0, 4, 17, 0.542);
+INSERT INTO wtwin VALUES (8, CAST('-0.0' AS DOUBLE), 4, -2, -0.599);
+INSERT INTO wtwin VALUES (13, 0.0, 4, 17, -0.228);
+INSERT INTO wtwin VALUES (18, 0.0, 1, 11, -0.124);
+INSERT INTO wtwin VALUES (4, NULL, 3, 16, 0.87);
+INSERT INTO wtwin VALUES (2, 0.0, 4, 8, -0.028);
+INSERT INTO wtwin VALUES (5, CAST('-0.0' AS DOUBLE), 3, -4, 0.156);
+INSERT INTO wtwin VALUES (7, NULL, 3, 17, 0.961);
+INSERT INTO wtwin VALUES (16, CAST('-0.0' AS DOUBLE), 4, 9, 0.691);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, AVG(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.rowid ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, AVG(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.rowid ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, AVG(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.rowid ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +19s
+window: COUNT(wtwin.f) OVER (PARTITION BY wtwin.p)
+filter: CAST(wtwin.p AS VARCHAR) LIKE '-%'
+Q     -> 2 rows: [3, 2] [9, 2]
+truth -> 2 rows: [3, 3] [9, 3]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (5, 2.0, 2, -3, 0.869);
+INSERT INTO wtwin VALUES (9, 1.0, 4, 5, 0.872);
+INSERT INTO wtwin VALUES (7, 2.0, 2, -3, 0.369);
+INSERT INTO wtwin VALUES (8, CAST('-0.0' AS DOUBLE), 4, 2, 0.433);
+INSERT INTO wtwin VALUES (4, NULL, 4, -5, 0.953);
+INSERT INTO wtwin VALUES (1, 1.0, 3, 4, -0.455);
+INSERT INTO wtwin VALUES (10, 2.0, 4, 18, 0.135);
+INSERT INTO wtwin VALUES (6, NULL, 2, 2, -0.564);
+INSERT INTO wtwin VALUES (3, 0.0, 2, 4, 0.413);
+INSERT INTO wtwin VALUES (2, CAST('-0.0' AS DOUBLE), 4, -3, -0.902);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +21s
+window: MIN(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id RANGE BETWEEN 2 FOLLOWING AND UNBOUNDED FOLLOWING)
+filter: signbit(wtwin.p)
+Q     -> 3 rows: [2, NULL] [10, NULL] [14, 5]
+truth -> 3 rows: [2, 10] [10, 10] [14, 5]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (9, 2.0, 2, -5, 0.394);
+INSERT INTO wtwin VALUES (17, 2.0, 1, 6, 0.856);
+INSERT INTO wtwin VALUES (10, CAST('-0.0' AS DOUBLE), 3, 18, 0.121);
+INSERT INTO wtwin VALUES (5, 1.0, 2, 7, 0.6);
+INSERT INTO wtwin VALUES (4, NULL, 1, 15, 0.316);
+INSERT INTO wtwin VALUES (1, 1.0, 2, -4, -0.084);
+INSERT INTO wtwin VALUES (16, CAST('-0.0' AS DOUBLE), 3, NULL, 0.932);
+INSERT INTO wtwin VALUES (7, 1.0, 3, 7, 0.233);
+INSERT INTO wtwin VALUES (14, NULL, 1, 16, -0.265);
+INSERT INTO wtwin VALUES (8, 0.0, 4, 7, -0.408);
+INSERT INTO wtwin VALUES (11, CAST('-0.0' AS DOUBLE), 1, 5, 0.128);
+INSERT INTO wtwin VALUES (13, 0.0, 2, 11, 0.758);
+INSERT INTO wtwin VALUES (15, 0.0, 3, 10, 0.515);
+INSERT INTO wtwin VALUES (3, 0.0, 3, 9, 0.51);
+INSERT INTO wtwin VALUES (6, CAST('-0.0' AS DOUBLE), 1, 19, -0.975);
+INSERT INTO wtwin VALUES (2, 1.0, 3, -1, 0.411);
+INSERT INTO wtwin VALUES (12, 1.0, 2, NULL, -0.399);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, MIN(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id RANGE BETWEEN 2 FOLLOWING AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id RANGE BETWEEN 2 FOLLOWING AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE signbit(wtwin.p);
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE signbit(wtwin.p);
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id RANGE BETWEEN 2 FOLLOWING AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE signbit(wtwin.p);
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +21s
+window: RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.p)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 3 rows: [2, 1] [5, 1] [8, 1]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (9, 1.0, 4, 3, -0.401);
+INSERT INTO wtwin VALUES (5, 1.0, 4, 14, -0.432);
+INSERT INTO wtwin VALUES (4, CAST('-0.0' AS DOUBLE), 3, -3, 0.674);
+INSERT INTO wtwin VALUES (7, 2.0, 2, -5, 0.578);
+INSERT INTO wtwin VALUES (2, 1.0, 2, -1, 0.038);
+INSERT INTO wtwin VALUES (6, CAST('-0.0' AS DOUBLE), 4, -4, 0.542);
+INSERT INTO wtwin VALUES (8, 2.0, 4, 15, 0.069);
+INSERT INTO wtwin VALUES (1, CAST('-0.0' AS DOUBLE), 2, 8, -0.894);
+INSERT INTO wtwin VALUES (3, CAST('-0.0' AS DOUBLE), 1, 17, -0.521);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +22s
+window: MAX(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 2 rows: [0, 0.0] [15, 0.0]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (5, CAST('-0.0' AS DOUBLE), 2, 9, -0.075);
+INSERT INTO wtwin VALUES (18, CAST('-0.0' AS DOUBLE), 1, -4, -0.042);
+INSERT INTO wtwin VALUES (14, 2.0, 1, -2, 0.573);
+INSERT INTO wtwin VALUES (16, NULL, 1, 13, -0.444);
+INSERT INTO wtwin VALUES (11, 2.0, 1, 4, 0.455);
+INSERT INTO wtwin VALUES (15, 0.0, 1, -1, -0.517);
+INSERT INTO wtwin VALUES (8, 2.0, 4, NULL, 0.287);
+INSERT INTO wtwin VALUES (17, 1.0, 2, 16, -0.126);
+INSERT INTO wtwin VALUES (6, 1.0, 2, -5, -0.509);
+INSERT INTO wtwin VALUES (9, NULL, 1, 6, 0.696);
+INSERT INTO wtwin VALUES (2, 0.0, 3, 18, -0.763);
+INSERT INTO wtwin VALUES (19, 0.0, 3, 13, 0.99);
+INSERT INTO wtwin VALUES (1, NULL, 1, 6, 0.242);
+INSERT INTO wtwin VALUES (12, 1.0, 2, NULL, 0.396);
+INSERT INTO wtwin VALUES (3, 1.0, 3, 16, -0.356);
+INSERT INTO wtwin VALUES (13, CAST('-0.0' AS DOUBLE), 2, 13, -0.226);
+INSERT INTO wtwin VALUES (10, NULL, 2, 9, 0.724);
+INSERT INTO wtwin VALUES (4, 2.0, 4, -3, -0.462);
+INSERT INTO wtwin VALUES (7, 0.0, 4, 6, -0.913);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, MAX(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MAX(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, MAX(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE wtwin.v > 3) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MAX(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +27s
+window: LAG(wtwin.o, 2) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id, wtwin.rowid)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 1 rows: [2, NULL]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (2, 1.0, 3, 11, -0.257);
+INSERT INTO wtwin VALUES (5, 0.0, 4, 17, 0.284);
+INSERT INTO wtwin VALUES (8, CAST('-0.0' AS DOUBLE), 1, 14, -0.794);
+INSERT INTO wtwin VALUES (4, 0.0, 1, 1, -0.764);
+INSERT INTO wtwin VALUES (10, NULL, 1, 6, -0.74);
+INSERT INTO wtwin VALUES (3, 2.0, 4, 16, 0.342);
+INSERT INTO wtwin VALUES (12, 2.0, 1, 4, 0.411);
+INSERT INTO wtwin VALUES (7, 2.0, 3, 4, 0.4);
+INSERT INTO wtwin VALUES (11, 2.0, 4, -5, 0.503);
+INSERT INTO wtwin VALUES (1, 1.0, 3, 15, 0.327);
+INSERT INTO wtwin VALUES (6, 0.0, 4, -4, 0.985);
+INSERT INTO wtwin VALUES (9, NULL, 4, 2, -0.081);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, LAG(wtwin.o, 2) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id, wtwin.rowid) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, LAG(wtwin.o, 2) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id, wtwin.rowid) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, LAG(wtwin.o, 2) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id, wtwin.rowid) AS w FROM wtwin WHERE wtwin.v > 3) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, LAG(wtwin.o, 2) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id, wtwin.rowid) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +28s
+window: AVG(wtwin.id) OVER (PARTITION BY wtwin.p)
+filter: CAST(wtwin.p AS VARCHAR) LIKE '-%'
+Q     -> 2 rows: [7, 5.5] [10, 5.5]
+truth -> 2 rows: [7, 8.0] [10, 8.0]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (5, 0.0, 1, -5, -0.691);
+INSERT INTO wtwin VALUES (2, 1.0, 2, 18, -0.087);
+INSERT INTO wtwin VALUES (11, 0.0, 1, 11, 0.783);
+INSERT INTO wtwin VALUES (10, 0.0, 2, 5, 0.099);
+INSERT INTO wtwin VALUES (3, 2.0, 2, 13, 0.353);
+INSERT INTO wtwin VALUES (8, NULL, 4, 18, 0.794);
+INSERT INTO wtwin VALUES (9, 2.0, 3, -2, -0.15);
+INSERT INTO wtwin VALUES (7, CAST('-0.0' AS DOUBLE), 2, 14, 0.519);
+INSERT INTO wtwin VALUES (1, 2.0, 1, -3, -0.386);
+INSERT INTO wtwin VALUES (6, CAST('-0.0' AS DOUBLE), 1, 2, 0.691);
+INSERT INTO wtwin VALUES (4, CAST('-0.0' AS DOUBLE), 2, 14, -0.046);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, AVG(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, AVG(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, AVG(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +28s
+window: COUNT(*) OVER (PARTITION BY wtwin.p)
+filter: CAST(wtwin.p AS VARCHAR) LIKE '-%'
+Q     -> 3 rows: [1, 3] [3, 3] [10, 3]
+truth -> 3 rows: [1, 6] [3, 6] [10, 6]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (3, 1.0, 2, 10, 0.307);
+INSERT INTO wtwin VALUES (6, CAST('-0.0' AS DOUBLE), 1, 2, 0.191);
+INSERT INTO wtwin VALUES (4, 0.0, 1, NULL, 0.478);
+INSERT INTO wtwin VALUES (13, CAST('-0.0' AS DOUBLE), 2, -5, -0.02);
+INSERT INTO wtwin VALUES (10, 0.0, 4, 16, 0.086);
+INSERT INTO wtwin VALUES (5, 1.0, 2, 1, 0.719);
+INSERT INTO wtwin VALUES (8, 0.0, 2, 19, 0.641);
+INSERT INTO wtwin VALUES (14, NULL, 4, 6, 0.953);
+INSERT INTO wtwin VALUES (11, 2.0, 1, -4, 0.785);
+INSERT INTO wtwin VALUES (1, NULL, 3, 9, -0.554);
+INSERT INTO wtwin VALUES (2, CAST('-0.0' AS DOUBLE), 3, 19, -0.169);
+INSERT INTO wtwin VALUES (7, 2.0, 3, 18, 0.613);
+INSERT INTO wtwin VALUES (9, 2.0, 4, 0, -0.979);
+INSERT INTO wtwin VALUES (12, 1.0, 2, 1, 0.064);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +29s
+window: COUNT(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC)
+filter: CAST(wtwin.p AS VARCHAR) LIKE '-%'
+Q     -> 5 rows: [4, 2] [9, 4] [11, 4] [13, 5] [14, 2]
+truth -> 5 rows: [4, 2] [9, 4] [11, 4] [13, 7] [14, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (3, 2.0, 1, 19, -0.852);
+INSERT INTO wtwin VALUES (13, 2.0, 4, 2, -0.298);
+INSERT INTO wtwin VALUES (15, 2.0, 4, 9, 0.407);
+INSERT INTO wtwin VALUES (5, 0.0, 2, -5, -0.079);
+INSERT INTO wtwin VALUES (4, CAST('-0.0' AS DOUBLE), 4, NULL, -0.087);
+INSERT INTO wtwin VALUES (12, 2.0, 1, 11, -0.235);
+INSERT INTO wtwin VALUES (6, 2.0, 4, 18, -0.968);
+INSERT INTO wtwin VALUES (2, 2.0, 2, -3, 0.681);
+INSERT INTO wtwin VALUES (7, 0.0, 2, -5, -0.804);
+INSERT INTO wtwin VALUES (1, CAST('-0.0' AS DOUBLE), 3, 14, 0.567);
+INSERT INTO wtwin VALUES (16, 1.0, 3, -5, 0.095);
+INSERT INTO wtwin VALUES (8, CAST('-0.0' AS DOUBLE), 3, 13, -0.421);
+INSERT INTO wtwin VALUES (11, NULL, 2, 13, -0.006);
+INSERT INTO wtwin VALUES (10, CAST('-0.0' AS DOUBLE), 2, 18, 0.773);
+INSERT INTO wtwin VALUES (9, CAST('-0.0' AS DOUBLE), 4, 13, 0.717);
+INSERT INTO wtwin VALUES (14, 1.0, 1, 11, 0.553);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +31s
+window: SUM(wtwin.f) FILTER (WHERE wtwin.f IS NOT NULL) OVER (PARTITION BY wtwin.p)
+filter: CAST(wtwin.p AS VARCHAR) LIKE '-%'
+Q     -> 2 rows: [4, 0.132] [6, 0.132]
+truth -> 2 rows: [4, 0.43] [6, 0.43]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (4, 0.0, 4, 10, 0.633);
+INSERT INTO wtwin VALUES (3, NULL, 3, 13, -0.98);
+INSERT INTO wtwin VALUES (5, 0.0, 1, 10, -0.335);
+INSERT INTO wtwin VALUES (6, 1.0, 2, 5, -0.113);
+INSERT INTO wtwin VALUES (7, CAST('-0.0' AS DOUBLE), 3, -4, -0.797);
+INSERT INTO wtwin VALUES (1, 1.0, 1, 6, -0.581);
+INSERT INTO wtwin VALUES (2, CAST('-0.0' AS DOUBLE), 4, 4, 0.929);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, SUM(wtwin.f) FILTER (WHERE wtwin.f IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.f) FILTER (WHERE wtwin.f IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.f) FILTER (WHERE wtwin.f IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.f) FILTER (WHERE wtwin.f IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +31s
+window: COUNT(wtwin.v) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.rowid ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)
+filter: signbit(wtwin.p)
+Q     -> 2 rows: [3, 2] [16, 1]
+truth -> 2 rows: [3, 4] [16, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (1, NULL, 1, NULL, 0.765);
+INSERT INTO wtwin VALUES (3, 0.0, 3, 10, -0.507);
+INSERT INTO wtwin VALUES (2, 0.0, 3, 15, 0.92);
+INSERT INTO wtwin VALUES (4, CAST('-0.0' AS DOUBLE), 1, -1, -0.672);
+INSERT INTO wtwin VALUES (15, CAST('-0.0' AS DOUBLE), 2, -2, 0.35);
+INSERT INTO wtwin VALUES (14, CAST('-0.0' AS DOUBLE), 2, -3, -0.065);
+INSERT INTO wtwin VALUES (11, 0.0, 4, 6, -0.903);
+INSERT INTO wtwin VALUES (10, CAST('-0.0' AS DOUBLE), 2, 15, 0.049);
+INSERT INTO wtwin VALUES (12, 2.0, 3, 10, -0.45);
+INSERT INTO wtwin VALUES (17, 2.0, 1, 14, 0.748);
+INSERT INTO wtwin VALUES (5, 2.0, 2, NULL, -0.475);
+INSERT INTO wtwin VALUES (8, NULL, 2, -2, 0.358);
+INSERT INTO wtwin VALUES (6, 0.0, 1, 9, -0.547);
+INSERT INTO wtwin VALUES (16, NULL, 1, 12, -0.951);
+INSERT INTO wtwin VALUES (9, 0.0, 4, NULL, -0.419);
+INSERT INTO wtwin VALUES (7, NULL, 3, 4, 0.91);
+INSERT INTO wtwin VALUES (13, CAST('-0.0' AS DOUBLE), 1, 1, 0.262);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(wtwin.v) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.rowid ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.v) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.rowid ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE signbit(wtwin.p);
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE signbit(wtwin.p);
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.v) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.rowid ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE signbit(wtwin.p);
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.v) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.rowid ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE signbit(wtwin.p);
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +31s
+window: MIN(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 2 rows: [0, 0.0] [7, 0.0]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (3, CAST('-0.0' AS DOUBLE), 4, 8, 0.218);
+INSERT INTO wtwin VALUES (8, 0.0, 1, 1, 0.298);
+INSERT INTO wtwin VALUES (5, NULL, 3, 13, -0.532);
+INSERT INTO wtwin VALUES (9, 0.0, 4, -4, 0.693);
+INSERT INTO wtwin VALUES (2, NULL, 2, 17, -0.313);
+INSERT INTO wtwin VALUES (7, CAST('-0.0' AS DOUBLE), 2, 8, -0.223);
+INSERT INTO wtwin VALUES (6, 2.0, 2, 9, -0.778);
+INSERT INTO wtwin VALUES (4, CAST('-0.0' AS DOUBLE), 1, -2, -0.672);
+INSERT INTO wtwin VALUES (1, CAST('-0.0' AS DOUBLE), 2, 10, -0.256);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, MIN(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, MIN(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +34s
+window: LEAD(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id, wtwin.f, wtwin.rowid)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 3 rows: [3, 11] [5, NULL] [9, 14]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (4, NULL, 3, 19, 0.382);
+INSERT INTO wtwin VALUES (8, NULL, 4, 9, 0.968);
+INSERT INTO wtwin VALUES (1, CAST('-0.0' AS DOUBLE), 4, 2, -0.025);
+INSERT INTO wtwin VALUES (10, CAST('-0.0' AS DOUBLE), 3, 19, -0.346);
+INSERT INTO wtwin VALUES (6, 1.0, 4, 14, -0.691);
+INSERT INTO wtwin VALUES (15, CAST('-0.0' AS DOUBLE), 2, 16, -0.583);
+INSERT INTO wtwin VALUES (9, 2.0, 4, 18, 0.671);
+INSERT INTO wtwin VALUES (5, 0.0, 2, 9, 0.762);
+INSERT INTO wtwin VALUES (2, 1.0, 4, 18, 0.028);
+INSERT INTO wtwin VALUES (11, CAST('-0.0' AS DOUBLE), 3, 7, -0.901);
+INSERT INTO wtwin VALUES (13, 1.0, 2, 18, -0.227);
+INSERT INTO wtwin VALUES (12, 0.0, 1, -4, -0.815);
+INSERT INTO wtwin VALUES (3, 0.0, 3, -3, -0.34);
+INSERT INTO wtwin VALUES (14, 0.0, 4, 8, -0.456);
+INSERT INTO wtwin VALUES (7, 2.0, 1, 16, 0.757);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, LEAD(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id, wtwin.f, wtwin.rowid) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, LEAD(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id, wtwin.f, wtwin.rowid) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, LEAD(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id, wtwin.f, wtwin.rowid) AS w FROM wtwin WHERE wtwin.v > 3) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, LEAD(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id, wtwin.f, wtwin.rowid) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +36s
+window: MIN(wtwin.o) FILTER (WHERE wtwin.id IS NOT NULL) OVER (PARTITION BY wtwin.p)
+filter: CAST(wtwin.p AS VARCHAR) LIKE '-%'
+Q     -> 1 rows: [5, 3]
+truth -> 1 rows: [5, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (2, 2.0, 1, 1, -0.085);
+INSERT INTO wtwin VALUES (6, 0.0, 1, 11, 0.547);
+INSERT INTO wtwin VALUES (7, CAST('-0.0' AS DOUBLE), 2, 12, 0.824);
+INSERT INTO wtwin VALUES (10, 1.0, 1, NULL, 0.186);
+INSERT INTO wtwin VALUES (5, 1.0, 1, 0, -0.363);
+INSERT INTO wtwin VALUES (9, CAST('-0.0' AS DOUBLE), 3, 10, -0.647);
+INSERT INTO wtwin VALUES (8, 0.0, 4, 19, 0.732);
+INSERT INTO wtwin VALUES (13, 2.0, 1, 8, 0.578);
+INSERT INTO wtwin VALUES (4, 1.0, 2, -2, 0.414);
+INSERT INTO wtwin VALUES (3, NULL, 2, 15, 0.481);
+INSERT INTO wtwin VALUES (1, 2.0, 3, 8, 0.668);
+INSERT INTO wtwin VALUES (11, 0.0, 3, 0, -0.433);
+INSERT INTO wtwin VALUES (14, 0.0, 2, -5, -0.705);
+INSERT INTO wtwin VALUES (12, 1.0, 1, -3, -0.206);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, MIN(wtwin.o) FILTER (WHERE wtwin.id IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN(wtwin.o) FILTER (WHERE wtwin.id IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN(wtwin.o) FILTER (WHERE wtwin.id IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +37s
+window: COUNT(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 3 rows: [2, 2] [5, 5] [7, 4]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (2, NULL, 1, 12, 0.206);
+INSERT INTO wtwin VALUES (7, 1.0, 4, 14, -0.791);
+INSERT INTO wtwin VALUES (5, CAST('-0.0' AS DOUBLE), 2, 15, 0.705);
+INSERT INTO wtwin VALUES (1, NULL, 1, 3, -0.557);
+INSERT INTO wtwin VALUES (9, NULL, 2, -2, -0.079);
+INSERT INTO wtwin VALUES (4, CAST('-0.0' AS DOUBLE), 3, -5, -0.814);
+INSERT INTO wtwin VALUES (8, 0.0, 1, 17, 0.644);
+INSERT INTO wtwin VALUES (3, CAST('-0.0' AS DOUBLE), 4, -3, 0.384);
+INSERT INTO wtwin VALUES (6, 0.0, 3, 8, -0.127);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +38s
+window: COUNT(*) OVER (PARTITION BY wtwin.p)
+filter: CAST(wtwin.p AS VARCHAR) LIKE '-%'
+Q     -> 2 rows: [0, 2] [3, 2]
+truth -> 2 rows: [0, 3] [3, 3]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (3, CAST('-0.0' AS DOUBLE), 2, 6, 0.984);
+INSERT INTO wtwin VALUES (2, 0.0, 2, 0, 0.032);
+INSERT INTO wtwin VALUES (4, NULL, 2, -1, -0.862);
+INSERT INTO wtwin VALUES (1, CAST('-0.0' AS DOUBLE), 1, 11, -0.353);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +38s
+window: CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 1 rows: [0, 0.5]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (1, CAST('-0.0' AS DOUBLE), 1, 8, 0.655);
+INSERT INTO wtwin VALUES (2, NULL, 1, 10, 0.46);
+INSERT INTO wtwin VALUES (4, 0.0, 1, -5, -0.002);
+INSERT INTO wtwin VALUES (5, 1.0, 4, NULL, 0.191);
+INSERT INTO wtwin VALUES (3, 1.0, 3, 2, -0.56);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +38s
+window: PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id)
+filter: CAST(wtwin.p AS VARCHAR) LIKE '-%'
+Q     -> 5 rows: [1, 0.75] [2, 0.25] [8, 1.0] [14, 0.5] [15, 0.0]
+truth -> 5 rows: [1, 0.6666666666666666] [2, 0.16666666666666666] [8, 1.0] [14, 0.5] [15, 0.0]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (14, 2.0, 3, -1, 0.877);
+INSERT INTO wtwin VALUES (11, CAST('-0.0' AS DOUBLE), 2, 6, 0.146);
+INSERT INTO wtwin VALUES (7, CAST('-0.0' AS DOUBLE), 2, 10, 0.677);
+INSERT INTO wtwin VALUES (17, 2.0, 2, NULL, -0.796);
+INSERT INTO wtwin VALUES (16, NULL, 4, 12, 0.784);
+INSERT INTO wtwin VALUES (6, 1.0, 2, 17, 0.93);
+INSERT INTO wtwin VALUES (13, NULL, 2, NULL, -0.737);
+INSERT INTO wtwin VALUES (10, 1.0, 2, 8, 0.638);
+INSERT INTO wtwin VALUES (15, CAST('-0.0' AS DOUBLE), 3, -1, 0.73);
+INSERT INTO wtwin VALUES (2, NULL, 4, 5, 0.885);
+INSERT INTO wtwin VALUES (1, 1.0, 4, -3, 0.968);
+INSERT INTO wtwin VALUES (4, NULL, 3, 15, -0.597);
+INSERT INTO wtwin VALUES (18, 2.0, 4, 5, 0.618);
+INSERT INTO wtwin VALUES (12, 0.0, 3, 17, -0.298);
+INSERT INTO wtwin VALUES (9, CAST('-0.0' AS DOUBLE), 1, -3, -0.34);
+INSERT INTO wtwin VALUES (5, CAST('-0.0' AS DOUBLE), 3, 13, 0.059);
+INSERT INTO wtwin VALUES (3, NULL, 2, -1, 0.806);
+INSERT INTO wtwin VALUES (8, 0.0, 4, -2, 0.929);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +38s
+window: MIN(wtwin.id) OVER (PARTITION BY wtwin.p)
+filter: CAST(wtwin.p AS VARCHAR) LIKE '-%'
+Q     -> 2 rows: [0, 4] [9, 4]
+truth -> 2 rows: [0, 2] [9, 2]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (12, CAST('-0.0' AS DOUBLE), 1, -4, 0.273);
+INSERT INTO wtwin VALUES (7, 1.0, 2, 19, -0.531);
+INSERT INTO wtwin VALUES (11, 1.0, 4, 18, -0.635);
+INSERT INTO wtwin VALUES (10, 1.0, 3, 7, 0.136);
+INSERT INTO wtwin VALUES (2, 0.0, 2, NULL, -0.18);
+INSERT INTO wtwin VALUES (3, 2.0, 1, 17, -0.873);
+INSERT INTO wtwin VALUES (1, 1.0, 4, 13, -0.054);
+INSERT INTO wtwin VALUES (8, NULL, 4, 13, -0.955);
+INSERT INTO wtwin VALUES (9, 1.0, 3, 11, -0.721);
+INSERT INTO wtwin VALUES (4, CAST('-0.0' AS DOUBLE), 4, 1, 0.56);
+INSERT INTO wtwin VALUES (6, NULL, 2, 14, -0.085);
+INSERT INTO wtwin VALUES (5, 1.0, 3, 17, 0.52);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, MIN(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +39s
+window: COUNT(*) FILTER (WHERE wtwin.id IS NOT NULL) OVER (PARTITION BY wtwin.p)
+filter: signbit(wtwin.p)
+Q     -> 3 rows: [0, 3] [4, 3] [12, 3]
+truth -> 3 rows: [0, 5] [4, 5] [12, 5]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (6, CAST('-0.0' AS DOUBLE), 3, NULL, 0.488);
+INSERT INTO wtwin VALUES (14, 1.0, 3, -3, -0.457);
+INSERT INTO wtwin VALUES (8, 1.0, 1, NULL, -0.065);
+INSERT INTO wtwin VALUES (12, 2.0, 1, NULL, 0.599);
+INSERT INTO wtwin VALUES (4, CAST('-0.0' AS DOUBLE), 1, -4, -0.687);
+INSERT INTO wtwin VALUES (7, 2.0, 3, -3, -0.679);
+INSERT INTO wtwin VALUES (2, 1.0, 3, -1, 0.57);
+INSERT INTO wtwin VALUES (9, 0.0, 1, 0, -0.513);
+INSERT INTO wtwin VALUES (3, 0.0, 2, -1, 0.385);
+INSERT INTO wtwin VALUES (1, 2.0, 4, 5, 0.549);
+INSERT INTO wtwin VALUES (15, 2.0, 3, 18, 0.708);
+INSERT INTO wtwin VALUES (5, 1.0, 3, -1, 0.201);
+INSERT INTO wtwin VALUES (13, CAST('-0.0' AS DOUBLE), 1, 12, -0.196);
+INSERT INTO wtwin VALUES (11, NULL, 2, 1, -0.238);
+INSERT INTO wtwin VALUES (10, 2.0, 4, 8, -0.479);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(*) FILTER (WHERE wtwin.id IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) FILTER (WHERE wtwin.id IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE signbit(wtwin.p);
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE signbit(wtwin.p);
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) FILTER (WHERE wtwin.id IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE signbit(wtwin.p);
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) FILTER (WHERE wtwin.id IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE signbit(wtwin.p);
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +39s
+window: AVG(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 3 rows: [0, 0.15500000000000003] [3, 0.2596] [9, 0.52]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (6, CAST('-0.0' AS DOUBLE), 4, 4, -0.21);
+INSERT INTO wtwin VALUES (9, 0.0, 3, 0, 0.275);
+INSERT INTO wtwin VALUES (3, 1.0, 3, -1, 0.512);
+INSERT INTO wtwin VALUES (7, CAST('-0.0' AS DOUBLE), 4, -4, -0.005);
+INSERT INTO wtwin VALUES (4, 0.0, 2, NULL, 0.693);
+INSERT INTO wtwin VALUES (10, 2.0, 4, 15, 0.636);
+INSERT INTO wtwin VALUES (8, NULL, 1, 9, 0.226);
+INSERT INTO wtwin VALUES (1, 1.0, 1, -2, 0.458);
+INSERT INTO wtwin VALUES (2, 0.0, 4, 3, 0.718);
+INSERT INTO wtwin VALUES (5, CAST('-0.0' AS DOUBLE), 3, 9, 0.52);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, AVG(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, AVG(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, AVG(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +39s
+window: MIN(wtwin.o) OVER (PARTITION BY wtwin.p)
+filter: CAST(wtwin.p AS VARCHAR) LIKE '-%'
+Q     -> 1 rows: [10, 4]
+truth -> 1 rows: [10, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (6, 2.0, 4, 5, -0.107);
+INSERT INTO wtwin VALUES (14, 1.0, 1, 17, 0.22);
+INSERT INTO wtwin VALUES (10, 1.0, 2, 18, -0.638);
+INSERT INTO wtwin VALUES (1, 0.0, 3, 17, -0.332);
+INSERT INTO wtwin VALUES (11, 0.0, 1, 9, -0.679);
+INSERT INTO wtwin VALUES (8, 0.0, 3, 10, -0.207);
+INSERT INTO wtwin VALUES (4, 2.0, 1, 15, -0.123);
+INSERT INTO wtwin VALUES (12, 0.0, 4, 7, 0.824);
+INSERT INTO wtwin VALUES (13, 0.0, 1, NULL, -0.106);
+INSERT INTO wtwin VALUES (5, CAST('-0.0' AS DOUBLE), 3, 0, 0.848);
+INSERT INTO wtwin VALUES (7, CAST('-0.0' AS DOUBLE), 4, 9, 0.633);
+INSERT INTO wtwin VALUES (9, CAST('-0.0' AS DOUBLE), 2, 1, 0.042);
+INSERT INTO wtwin VALUES (2, 2.0, 3, 4, -0.103);
+INSERT INTO wtwin VALUES (15, NULL, 1, 19, -0.33);
+INSERT INTO wtwin VALUES (3, NULL, 4, 12, -0.643);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, MIN(wtwin.o) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN(wtwin.o) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN(wtwin.o) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +40s
+window: PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 4 rows: [4, 0.3333333333333333] [5, 0.8333333333333334] [7, 0.3333333333333333] [12, 0.0]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (2, 2.0, 4, 13, 0.492);
+INSERT INTO wtwin VALUES (4, 2.0, 1, 17, -0.965);
+INSERT INTO wtwin VALUES (13, 0.0, 1, 8, 0.376);
+INSERT INTO wtwin VALUES (1, NULL, 1, NULL, 0.292);
+INSERT INTO wtwin VALUES (8, CAST('-0.0' AS DOUBLE), 3, -5, -0.117);
+INSERT INTO wtwin VALUES (9, CAST('-0.0' AS DOUBLE), 1, -5, -0.832);
+INSERT INTO wtwin VALUES (12, 1.0, 1, 13, -0.851);
+INSERT INTO wtwin VALUES (10, CAST('-0.0' AS DOUBLE), 3, -1, -0.41);
+INSERT INTO wtwin VALUES (3, 1.0, 4, 3, -0.333);
+INSERT INTO wtwin VALUES (11, 0.0, 3, 6, -0.148);
+INSERT INTO wtwin VALUES (6, 2.0, 3, 18, 0.652);
+INSERT INTO wtwin VALUES (7, 0.0, 4, 10, -0.659);
+INSERT INTO wtwin VALUES (5, CAST('-0.0' AS DOUBLE), 4, 14, 0.362);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +40s
+window: COUNT(*) OVER (PARTITION BY wtwin.p)
+filter: signbit(wtwin.p)
+Q     -> 4 rows: [7, 4] [8, 4] [10, 4] [11, 4]
+truth -> 4 rows: [7, 5] [8, 5] [10, 5] [11, 5]
+same rows, 4 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (1, 0.0, 3, -5, 0.704);
+INSERT INTO wtwin VALUES (14, 0.0, 3, -2, -0.721);
+INSERT INTO wtwin VALUES (13, 1.0, 4, 5, -0.232);
+INSERT INTO wtwin VALUES (16, CAST('-0.0' AS DOUBLE), 2, NULL, 0.435);
+INSERT INTO wtwin VALUES (5, 1.0, 4, 11, -0.36);
+INSERT INTO wtwin VALUES (18, 0.0, 2, 14, 0.154);
+INSERT INTO wtwin VALUES (10, CAST('-0.0' AS DOUBLE), 2, NULL, 0.92);
+INSERT INTO wtwin VALUES (6, CAST('-0.0' AS DOUBLE), 3, 16, 0.976);
+INSERT INTO wtwin VALUES (12, CAST('-0.0' AS DOUBLE), 4, 14, 0.84);
+INSERT INTO wtwin VALUES (17, 0.0, 3, NULL, -0.662);
+INSERT INTO wtwin VALUES (8, CAST('-0.0' AS DOUBLE), 2, 12, -0.871);
+INSERT INTO wtwin VALUES (9, CAST('-0.0' AS DOUBLE), 3, 15, 0.268);
+INSERT INTO wtwin VALUES (3, NULL, 2, 4, 0.31);
+INSERT INTO wtwin VALUES (7, 1.0, 2, NULL, -0.716);
+INSERT INTO wtwin VALUES (2, NULL, 2, -3, -0.58);
+INSERT INTO wtwin VALUES (15, 2.0, 2, 12, 0.372);
+INSERT INTO wtwin VALUES (11, NULL, 4, 5, 0.731);
+INSERT INTO wtwin VALUES (4, CAST('-0.0' AS DOUBLE), 3, NULL, -0.269);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE signbit(wtwin.p);
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE signbit(wtwin.p);
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE signbit(wtwin.p);
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE signbit(wtwin.p);
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +41s
+window: DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC NULLS FIRST)
+filter: CAST(wtwin.p AS VARCHAR) LIKE '-%'
+Q     -> 2 rows: [1, 1] [12, 2]
+truth -> 2 rows: [1, 4] [12, 7]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (16, NULL, 1, 2, 0.813);
+INSERT INTO wtwin VALUES (3, CAST('-0.0' AS DOUBLE), 3, 19, -0.028);
+INSERT INTO wtwin VALUES (13, 1.0, 2, -2, 0.314);
+INSERT INTO wtwin VALUES (6, 1.0, 4, 12, 0.617);
+INSERT INTO wtwin VALUES (1, 2.0, 4, NULL, 0.727);
+INSERT INTO wtwin VALUES (14, 2.0, 2, 12, -0.772);
+INSERT INTO wtwin VALUES (2, 0.0, 1, 12, 0.35);
+INSERT INTO wtwin VALUES (9, NULL, 2, NULL, -0.474);
+INSERT INTO wtwin VALUES (12, 0.0, 3, 6, -0.219);
+INSERT INTO wtwin VALUES (10, 2.0, 1, -5, 0.71);
+INSERT INTO wtwin VALUES (11, 2.0, 2, 5, 0.95);
+INSERT INTO wtwin VALUES (4, 0.0, 3, 3, -0.376);
+INSERT INTO wtwin VALUES (8, CAST('-0.0' AS DOUBLE), 4, 19, -0.595);
+INSERT INTO wtwin VALUES (5, 0.0, 1, 1, 0.038);
+INSERT INTO wtwin VALUES (7, 0.0, 4, 8, 0.726);
+INSERT INTO wtwin VALUES (15, 2.0, 2, 14, 0.791);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC NULLS FIRST) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC NULLS FIRST) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC NULLS FIRST) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +42s
+window: DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 1 rows: [0, 2]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (2, CAST('-0.0' AS DOUBLE), 3, NULL, -0.402);
+INSERT INTO wtwin VALUES (4, 0.0, 1, 14, -0.215);
+INSERT INTO wtwin VALUES (3, NULL, 1, -2, 0.566);
+INSERT INTO wtwin VALUES (1, 2.0, 1, 8, -0.302);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +42s
+window: ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.rowid)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 3 rows: [4, 3] [5, 2] [10, 7]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (10, 0.0, 3, 19, -0.738);
+INSERT INTO wtwin VALUES (14, 2.0, 3, -4, 0.15);
+INSERT INTO wtwin VALUES (15, NULL, 4, 1, 0.08);
+INSERT INTO wtwin VALUES (6, 2.0, 3, 10, -0.645);
+INSERT INTO wtwin VALUES (13, CAST('-0.0' AS DOUBLE), 3, -3, 0.499);
+INSERT INTO wtwin VALUES (9, CAST('-0.0' AS DOUBLE), 2, -2, 0.765);
+INSERT INTO wtwin VALUES (1, 1.0, 1, -1, 0.618);
+INSERT INTO wtwin VALUES (8, 1.0, 3, 19, 0.62);
+INSERT INTO wtwin VALUES (4, 1.0, 1, 13, 0.958);
+INSERT INTO wtwin VALUES (5, 1.0, 4, 18, -0.137);
+INSERT INTO wtwin VALUES (12, CAST('-0.0' AS DOUBLE), 1, 0, -0.989);
+INSERT INTO wtwin VALUES (7, 1.0, 3, NULL, -0.838);
+INSERT INTO wtwin VALUES (3, 0.0, 4, 4, 0.941);
+INSERT INTO wtwin VALUES (11, 0.0, 1, 6, -0.621);
+INSERT INTO wtwin VALUES (2, 0.0, 4, 6, 0.088);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +43s
+window: LAG(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.rowid)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 2 rows: [4, 0.0] [8, 0.0]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (9, 2.0, 3, 1, -0.6);
+INSERT INTO wtwin VALUES (11, CAST('-0.0' AS DOUBLE), 2, 17, -0.7);
+INSERT INTO wtwin VALUES (10, 0.0, 2, NULL, 0.962);
+INSERT INTO wtwin VALUES (2, CAST('-0.0' AS DOUBLE), 2, 19, 0.418);
+INSERT INTO wtwin VALUES (6, CAST('-0.0' AS DOUBLE), 3, 7, -0.747);
+INSERT INTO wtwin VALUES (5, 1.0, 1, 6, 0.529);
+INSERT INTO wtwin VALUES (4, 0.0, 1, 5, 0.927);
+INSERT INTO wtwin VALUES (1, 0.0, 1, 3, 0.47);
+INSERT INTO wtwin VALUES (12, CAST('-0.0' AS DOUBLE), 1, 19, -0.173);
+INSERT INTO wtwin VALUES (8, 1.0, 3, 3, 0.934);
+INSERT INTO wtwin VALUES (3, NULL, 3, 12, -0.996);
+INSERT INTO wtwin VALUES (7, 0.0, 3, 2, -0.444);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, LAG(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.rowid) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, LAG(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.rowid) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, LAG(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.rowid) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +44s
+window: LAG(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.rowid)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 1 rows: [8, NULL]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (4, 1.0, 2, -4, 0.685);
+INSERT INTO wtwin VALUES (7, 1.0, 4, 13, 0.835);
+INSERT INTO wtwin VALUES (9, NULL, 3, 15, 0.922);
+INSERT INTO wtwin VALUES (6, 1.0, 2, 0, 0.538);
+INSERT INTO wtwin VALUES (8, 2.0, 2, NULL, -0.938);
+INSERT INTO wtwin VALUES (1, 1.0, 4, 14, 0.935);
+INSERT INTO wtwin VALUES (2, 0.0, 3, 14, -0.637);
+INSERT INTO wtwin VALUES (3, 1.0, 4, 7, 0.818);
+INSERT INTO wtwin VALUES (10, CAST('-0.0' AS DOUBLE), 4, -1, 0.908);
+INSERT INTO wtwin VALUES (5, 2.0, 3, 9, -0.358);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, LAG(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, LAG(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, LAG(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +45s
+window: SUM(wtwin.f) OVER (PARTITION BY wtwin.p)
+filter: CAST(wtwin.p AS VARCHAR) LIKE '-%'
+Q     -> 1 rows: [11, 0.277]
+truth -> 1 rows: [11, -0.895]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (12, 1.0, 2, 4, -0.688);
+INSERT INTO wtwin VALUES (8, 2.0, 3, 17, 0.782);
+INSERT INTO wtwin VALUES (3, 1.0, 2, -3, -0.72);
+INSERT INTO wtwin VALUES (6, 0.0, 2, 0, 0.856);
+INSERT INTO wtwin VALUES (10, 2.0, 2, 2, 0.522);
+INSERT INTO wtwin VALUES (11, NULL, 2, 7, -0.982);
+INSERT INTO wtwin VALUES (17, 0.0, 4, 16, -0.192);
+INSERT INTO wtwin VALUES (5, 2.0, 1, 5, -0.832);
+INSERT INTO wtwin VALUES (1, 0.0, 4, 18, -0.062);
+INSERT INTO wtwin VALUES (15, 0.0, 1, 2, 0.636);
+INSERT INTO wtwin VALUES (4, 0.0, 1, -1, 0.675);
+INSERT INTO wtwin VALUES (18, CAST('-0.0' AS DOUBLE), 2, 7, 0.277);
+INSERT INTO wtwin VALUES (9, 0.0, 1, 4, -0.918);
+INSERT INTO wtwin VALUES (14, 1.0, 2, 6, 0.029);
+INSERT INTO wtwin VALUES (16, 2.0, 2, 15, -0.34);
+INSERT INTO wtwin VALUES (13, 1.0, 2, -3, 0.379);
+INSERT INTO wtwin VALUES (2, CAST('-0.0' AS DOUBLE), 1, NULL, -0.765);
+INSERT INTO wtwin VALUES (7, 2.0, 3, -1, 0.582);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +45s
+window: ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.rowid)
+filter: CAST(wtwin.p AS VARCHAR) LIKE '-%'
+Q     -> 2 rows: [8, 1] [11, 2]
+truth -> 2 rows: [8, 4] [11, 7]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (7, 0.0, 3, NULL, 0.345);
+INSERT INTO wtwin VALUES (14, 2.0, 2, -3, 0.216);
+INSERT INTO wtwin VALUES (13, 2.0, 4, 15, 0.476);
+INSERT INTO wtwin VALUES (5, 1.0, 2, -1, -0.688);
+INSERT INTO wtwin VALUES (9, 0.0, 1, 19, 0.265);
+INSERT INTO wtwin VALUES (11, NULL, 2, 6, 0.202);
+INSERT INTO wtwin VALUES (2, 0.0, 3, 13, -0.025);
+INSERT INTO wtwin VALUES (12, NULL, 3, 5, -0.286);
+INSERT INTO wtwin VALUES (3, CAST('-0.0' AS DOUBLE), 2, 16, -0.832);
+INSERT INTO wtwin VALUES (4, 0.0, 2, -1, -0.245);
+INSERT INTO wtwin VALUES (1, 1.0, 3, -1, -0.054);
+INSERT INTO wtwin VALUES (6, CAST('-0.0' AS DOUBLE), 1, 4, 0.783);
+INSERT INTO wtwin VALUES (8, 0.0, 3, 0, 0.542);
+INSERT INTO wtwin VALUES (10, 2.0, 1, 10, -0.842);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +45s
+window: AVG(wtwin.id) OVER (PARTITION BY wtwin.p)
+filter: CAST(wtwin.p AS VARCHAR) LIKE '-%'
+Q     -> 3 rows: [5, 9.333333333333334] [10, 9.333333333333334] [16, 9.333333333333334]
+truth -> 3 rows: [5, 8.6] [10, 8.6] [16, 8.6]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (6, 2.0, 2, -2, 0.571);
+INSERT INTO wtwin VALUES (12, 0.0, 4, 18, -0.952);
+INSERT INTO wtwin VALUES (16, 0.0, 2, 14, -0.787);
+INSERT INTO wtwin VALUES (19, 2.0, 2, 1, -0.784);
+INSERT INTO wtwin VALUES (10, 2.0, 1, 11, -0.947);
+INSERT INTO wtwin VALUES (7, CAST('-0.0' AS DOUBLE), 4, 2, 0.356);
+INSERT INTO wtwin VALUES (2, 1.0, 4, NULL, -0.435);
+INSERT INTO wtwin VALUES (17, NULL, 2, 5, -0.446);
+INSERT INTO wtwin VALUES (18, 1.0, 2, 17, -0.86);
+INSERT INTO wtwin VALUES (3, 0.0, 3, NULL, 0.928);
+INSERT INTO wtwin VALUES (13, CAST('-0.0' AS DOUBLE), 3, 15, 0.954);
+INSERT INTO wtwin VALUES (5, NULL, 2, 7, -0.945);
+INSERT INTO wtwin VALUES (9, 2.0, 2, 19, -0.938);
+INSERT INTO wtwin VALUES (15, NULL, 2, 14, -0.571);
+INSERT INTO wtwin VALUES (14, 1.0, 4, NULL, 0.733);
+INSERT INTO wtwin VALUES (4, 1.0, 4, NULL, -0.353);
+INSERT INTO wtwin VALUES (8, CAST('-0.0' AS DOUBLE), 4, -5, 0.214);
+INSERT INTO wtwin VALUES (1, NULL, 3, 8, 0.642);
+INSERT INTO wtwin VALUES (11, 2.0, 2, 11, -0.455);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, AVG(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, AVG(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, AVG(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE CAST(wtwin.p AS VARCHAR) LIKE '-%';
+
+==== duckdb FENCE | designed table / value-distinguishing filter on the partition column | +46s
+window: COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p NULLS LAST)
+filter: length(CAST(wtwin.p AS VARCHAR)) % 2 = 0
+Q     -> 0 rows: 
+truth -> 2 rows: [1, 4] [3, 4]
+different set of rows
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER, p DOUBLE, o INTEGER, v INTEGER, f DOUBLE);
+INSERT INTO wtwin VALUES (3, 0.0, 4, 19, -0.345);
+INSERT INTO wtwin VALUES (4, CAST('-0.0' AS DOUBLE), 1, 12, -0.231);
+INSERT INTO wtwin VALUES (2, 0.0, 3, 18, 0.776);
+INSERT INTO wtwin VALUES (1, CAST('-0.0' AS DOUBLE), 3, 2, 0.553);
+INSERT INTO wtwin VALUES (7, NULL, 1, 15, -0.432);
+INSERT INTO wtwin VALUES (5, NULL, 2, 3, 0.753);
+INSERT INTO wtwin VALUES (6, NULL, 2, 14, 0.407);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p NULLS LAST) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p NULLS LAST) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p NULLS LAST) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p NULLS LAST) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(CAST(wtwin.p AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | SQLancer table / value-distinguishing filter on the partition column | +7859s
+window: NTILE(3) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid)
+filter: length(CAST(t0.c0 AS VARCHAR)) % 2 = 0
+Q     -> 14 rows: [42, 1] [44, 1] [45, 1] [46, 1] [47, 1] [50, 1] [51, 1] [55, 1] [56, 1] [57, 1] [58, 1] [60, 1] ...
+truth -> 15 rows: [42, 1] [44, 1] [45, 1] [46, 1] [47, 1] [48, 1] [50, 1] [51, 1] [55, 1] [56, 1] [57, 1] [58, 1] ...
+different set of rows
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, NTILE(3) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, NTILE(3) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) AS w FROM t0 WHERE 1=1) AS t0 WHERE length(CAST(t0.c0 AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(t0.c0 AS VARCHAR)) % 2 = 0;
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, NTILE(3) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) AS w FROM t0 WHERE 1=1) SELECT t0.wk0, t0.w FROM t0 WHERE length(CAST(t0.c0 AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, NTILE(3) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) AS w FROM t0 WHERE 1=1) AS t0 WHERE length(CAST(t0.c0 AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | SQLancer table / value-distinguishing filter on the partition column | +9554s
+window: FIRST_VALUE(t44.c0) OVER (PARTITION BY t44.c0 ORDER BY t44.c0, t44.rowid)
+filter: length(CAST(t44.c0 AS VARCHAR)) % 2 = 0
+Q     -> 13 rows: [10, 1.068473123E9] [12, 1.09705466E9] [13, 0.6399660937260762] [14, -6.53349253E8] [16, 0.9077126144751085] [17, 1.798291759E9] [18, -1.79951803E8] [19, 0.2927744708449147] [20, 0.8449528799513455] [21, 0.5357258350705522] [22, 0.4247139972526296] [23, 0.3418037718047886] ...
+truth -> 14 rows: [6, 0.0] [10, 1.068473123E9] [12, 1.09705466E9] [13, 0.6399660937260762] [14, -6.53349253E8] [16, 0.9077126144751085] [17, 1.798291759E9] [18, -1.79951803E8] [19, 0.2927744708449147] [20, 0.8449528799513455] [21, 0.5357258350705522] [22, 0.4247139972526296] ...
+different set of rows
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t44.rowid AS wk0, FIRST_VALUE(t44.c0) OVER (PARTITION BY t44.c0 ORDER BY t44.c0, t44.rowid) AS w FROM t44 WHERE 1=1;
+SELECT t44.wk0, t44.w FROM (SELECT t44.rowid AS wk0, t44.*, FIRST_VALUE(t44.c0) OVER (PARTITION BY t44.c0 ORDER BY t44.c0, t44.rowid) AS w FROM t44 WHERE 1=1) AS t44 WHERE length(CAST(t44.c0 AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t44 ON t44.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(t44.c0 AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT t44.wk0, t44.w FROM (SELECT t44.rowid AS wk0, t44.*, FIRST_VALUE(t44.c0) OVER (PARTITION BY t44.c0 ORDER BY t44.c0, t44.rowid) AS w FROM t44 WHERE 1=1) AS t44 WHERE length(CAST(t44.c0 AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | SQLancer table / value-distinguishing filter on the partition column | +9554s
+window: MIN(t44.c0) OVER (PARTITION BY t44.c0 ORDER BY t44.c0)
+filter: length(CAST(t44.c0 AS VARCHAR)) % 2 = 0
+Q     -> 13 rows: [10, 1.068473123E9] [12, 1.09705466E9] [13, 0.6399660937260762] [14, -6.53349253E8] [16, 0.9077126144751085] [17, 1.798291759E9] [18, -1.79951803E8] [19, 0.2927744708449147] [20, 0.8449528799513455] [21, 0.5357258350705522] [22, 0.4247139972526296] [23, 0.3418037718047886] ...
+truth -> 14 rows: [6, 0.0] [10, 1.068473123E9] [12, 1.09705466E9] [13, 0.6399660937260762] [14, -6.53349253E8] [16, 0.9077126144751085] [17, 1.798291759E9] [18, -1.79951803E8] [19, 0.2927744708449147] [20, 0.8449528799513455] [21, 0.5357258350705522] [22, 0.4247139972526296] ...
+different set of rows
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t44.rowid AS wk0, MIN(t44.c0) OVER (PARTITION BY t44.c0 ORDER BY t44.c0) AS w FROM t44 WHERE 1=1;
+SELECT t44.wk0, t44.w FROM (SELECT t44.rowid AS wk0, t44.*, MIN(t44.c0) OVER (PARTITION BY t44.c0 ORDER BY t44.c0) AS w FROM t44 WHERE 1=1) AS t44 WHERE length(CAST(t44.c0 AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t44 ON t44.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(t44.c0 AS VARCHAR)) % 2 = 0;
+WITH t44 AS MATERIALIZED (SELECT t44.rowid AS wk0, t44.*, MIN(t44.c0) OVER (PARTITION BY t44.c0 ORDER BY t44.c0) AS w FROM t44 WHERE 1=1) SELECT t44.wk0, t44.w FROM t44 WHERE length(CAST(t44.c0 AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT t44.wk0, t44.w FROM (SELECT t44.rowid AS wk0, t44.*, MIN(t44.c0) OVER (PARTITION BY t44.c0 ORDER BY t44.c0) AS w FROM t44 WHERE 1=1) AS t44 WHERE length(CAST(t44.c0 AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | SQLancer table / value-distinguishing filter on the partition column | +9554s
+window: MAX(t44.c0) OVER (PARTITION BY t44.c0 ORDER BY t44.c0 DESC NULLS LAST)
+filter: length(CAST(t44.c0 AS VARCHAR)) % 2 = 0
+Q     -> 13 rows: [10, 1.068473123E9] [12, 1.09705466E9] [13, 0.6399660937260762] [14, -6.53349253E8] [16, 0.9077126144751085] [17, 1.798291759E9] [18, -1.79951803E8] [19, 0.2927744708449147] [20, 0.8449528799513455] [21, 0.5357258350705522] [22, 0.4247139972526296] [23, 0.3418037718047886] ...
+truth -> 14 rows: [6, 0.0] [10, 1.068473123E9] [12, 1.09705466E9] [13, 0.6399660937260762] [14, -6.53349253E8] [16, 0.9077126144751085] [17, 1.798291759E9] [18, -1.79951803E8] [19, 0.2927744708449147] [20, 0.8449528799513455] [21, 0.5357258350705522] [22, 0.4247139972526296] ...
+different set of rows
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t44.rowid AS wk0, MAX(t44.c0) OVER (PARTITION BY t44.c0 ORDER BY t44.c0 DESC NULLS LAST) AS w FROM t44 WHERE 1=1;
+SELECT t44.wk0, t44.w FROM (SELECT t44.rowid AS wk0, t44.*, MAX(t44.c0) OVER (PARTITION BY t44.c0 ORDER BY t44.c0 DESC NULLS LAST) AS w FROM t44 WHERE 1=1) AS t44 WHERE length(CAST(t44.c0 AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t44 ON t44.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(t44.c0 AS VARCHAR)) % 2 = 0;
+WITH t44 AS MATERIALIZED (SELECT t44.rowid AS wk0, t44.*, MAX(t44.c0) OVER (PARTITION BY t44.c0 ORDER BY t44.c0 DESC NULLS LAST) AS w FROM t44 WHERE 1=1) SELECT t44.wk0, t44.w FROM t44 WHERE length(CAST(t44.c0 AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT t44.wk0, t44.w FROM (SELECT t44.rowid AS wk0, t44.*, MAX(t44.c0) OVER (PARTITION BY t44.c0 ORDER BY t44.c0 DESC NULLS LAST) AS w FROM t44 WHERE 1=1) AS t44 WHERE length(CAST(t44.c0 AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | SQLancer table / value-distinguishing filter on the partition column | +17053s
+window: MAX(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC)
+filter: length(CAST(t0.c0 AS VARCHAR)) % 2 = 0
+Q     -> 12 rows: [38, -0.06441863722978447] [40, 1.490363917E9] [41, -1.0] [42, -3.66496917E8] [43, 1.522328212E9] [46, 1.661591166E9] [49, 1.918533014E9] [50, -0.10968170525931897] [54, -0.10838704760859375] [58, -0.22167574715769267] [62, -4.21334974E8] [63, -7.95115991E8]
+truth -> 13 rows: [38, -0.06441863722978447] [39, 0.0] [40, 1.490363917E9] [41, -1.0] [42, -3.66496917E8] [43, 1.522328212E9] [46, 1.661591166E9] [49, 1.918533014E9] [50, -0.10968170525931897] [54, -0.10838704760859375] [58, -0.22167574715769267] [62, -4.21334974E8] ...
+different set of rows
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, MAX(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, MAX(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) AS w FROM t0 WHERE 1=1) AS t0 WHERE length(CAST(t0.c0 AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(t0.c0 AS VARCHAR)) % 2 = 0;
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, MAX(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) AS w FROM t0 WHERE 1=1) SELECT t0.wk0, t0.w FROM t0 WHERE length(CAST(t0.c0 AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, MAX(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) AS w FROM t0 WHERE 1=1) AS t0 WHERE length(CAST(t0.c0 AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | SQLancer table / value-distinguishing filter on the partition column | +18458s
+window: COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING)
+filter: length(CAST(t0.c0 AS VARCHAR)) % 2 = 0
+Q     -> 7 rows: [17, 1] [19, 1] [21, 1] [22, 1] [23, 1] [29, 1] [30, 1]
+truth -> 8 rows: [17, 1] [19, 1] [20, 1] [21, 1] [22, 1] [23, 1] [29, 1] [30, 1]
+different set of rows
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING) AS w FROM t0 WHERE 0.2210950399728715;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING) AS w FROM t0 WHERE 0.2210950399728715) AS t0 WHERE length(CAST(t0.c0 AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(t0.c0 AS VARCHAR)) % 2 = 0;
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING) AS w FROM t0 WHERE 0.2210950399728715) SELECT t0.wk0, t0.w FROM t0 WHERE length(CAST(t0.c0 AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid ROWS BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING) AS w FROM t0 WHERE 0.2210950399728715) AS t0 WHERE length(CAST(t0.c0 AS VARCHAR)) % 2 = 0;
+
+==== duckdb FENCE | SQLancer table / value-distinguishing filter on the partition column | +34950s
+window: MAX(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+filter: length(CAST(t0.c0 AS VARCHAR)) % 2 = 0
+Q     -> 15 rows: [13, 0.5600840860454673] [14, 0.8655167562881136] [15, 1.496964613E9] [18, 1.006849522E9] [23, 0.7568033847211526] [24, 1.783209179E9] [25, 0.9311621276741321] [26, -2.23399856E8] [27, 1.595900189E9] [28, 0.8893705232716892] [29, 0.7407561183861989] [32, 0.1781570747362654] ...
+truth -> 16 rows: [13, 0.5600840860454673] [14, 0.8655167562881136] [15, 1.496964613E9] [17, 0.0] [18, 1.006849522E9] [23, 0.7568033847211526] [24, 1.783209179E9] [25, 0.9311621276741321] [26, -2.23399856E8] [27, 1.595900189E9] [28, 0.8893705232716892] [29, 0.7407561183861989] ...
+different set of rows
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, MAX(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, MAX(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS w FROM t0 WHERE 1=1) AS t0 WHERE length(CAST(t0.c0 AS VARCHAR)) % 2 = 0;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS NOT DISTINCT FROM wfence.wk0 WHERE length(CAST(t0.c0 AS VARCHAR)) % 2 = 0;
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, MAX(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS w FROM t0 WHERE 1=1) SELECT t0.wk0, t0.w FROM t0 WHERE length(CAST(t0.c0 AS VARCHAR)) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, MAX(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS w FROM t0 WHERE 1=1) AS t0 WHERE length(CAST(t0.c0 AS VARCHAR)) % 2 = 0;
+

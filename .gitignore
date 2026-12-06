@@ -1,0 +1,42 @@
+# Per-machine settings (copy folding_the_window/linux/local.env.example to local.env)
+folding_the_window/linux/local.env
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Archives (copies of this folder)
+*.tar.gz
+
+# Builds, engines and drivers made by the Windows scripts (build.ps1 -Freeze, windows/engines/, replay/engines/)
+folding_the_window/dist/
+folding_the_window/dist_*/
+folding_the_window/windows/engines/sqlite/
+folding_the_window/windows/engines/sqlite-cov/
+folding_the_window/windows/engines/*.jar
+folding_the_window/coverage/lines/
+folding_the_window/coverage/work/
+folding_the_window/replay/engines/
+folding_the_window/work/
+
+# Raw logs of the campaign and control runs (the tables in results/ are built from the .stats.txt files,
+# which stay tracked). Baseline logs (b24_*) are kept: they hold the baseline oracles' reports.
+folding_the_window/runs24/c24_*_seg*.txt
+folding_the_window/runs24/k24_*_seg*.txt
+!folding_the_window/runs24/*.stats.txt
+
+# Raw coverage line dumps (coverage.sh regenerates them; the tables are in results/)
+folding_the_window/coverage/lines_linux/
+
+# Scheduler state and server diagnostics
+folding_the_window/runs24/scheduler.log
+folding_the_window/runs24/scheduler.out
+folding_the_window/runs24/sync.log
+folding_the_window/runs24/diag.txt
+folding_the_window/runs24/diag_history.txt
+folding_the_window/runs24/stop_request.log
+folding_the_window/runs24/STOP_REQUEST*
+folding_the_window/runs24/pids/
+folding_the_window/runs24/work/
+folding_the_window/runs24/STOP
+folding_the_window/STOP_REQUEST

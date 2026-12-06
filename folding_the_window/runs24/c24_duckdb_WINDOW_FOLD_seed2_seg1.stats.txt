@@ -1,0 +1,13 @@
+
+==== window oracle summary (340 s) ====
+   13300  duckdb FOLD | attempted
+    1355  duckdb FOLD | checked GROUP BY helper
+     834  duckdb FOLD | checked aggregate helper
+    4214  duckdb FOLD | checked row-key helper
+    6403  duckdb FOLD | compared
+     277  duckdb FOLD | helper rows 0
+    1464  duckdb FOLD | helper rows 1
+    2301  duckdb FOLD | helper rows 10+
+    2361  duckdb FOLD | helper rows 2-9
+    3464  duckdb FOLD | ignored (error in setup query)
+       9  duckdb FOLD | ignored (too many rows)

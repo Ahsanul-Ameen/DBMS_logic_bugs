@@ -1,0 +1,2552 @@
+java.lang.AssertionError: CREATE TABLE IF NOT EXISTS t1 (c0 INTEGER , c1 BLOB , c2 BLOB NOT NULL CHECK ( x'') PRIMARY KEY DESC ON CONFLICT ROLLBACK UNIQUE , c3 INT , c4 INT , c5 BLOB , c6 INTEGER  CHECK ( load_extension(x'bb08'))) WITHOUT ROWID;
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 14 more
+--java.lang.AssertionError: CREATE TABLE IF NOT EXISTS t1 (c0 INTEGER , c1 BLOB , c2 BLOB NOT NULL CHECK ( x'') PRIMARY KEY DESC ON CONFLICT ROLLBACK UNIQUE , c3 INT , c4 INT , c5 BLOB , c6 INTEGER  CHECK ( load_extension(x'bb08'))) WITHOUT ROWID;
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+--	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+--	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+--	at org.sqlite.core.DB.throwex(DB.java:1153)
+--	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+--	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+--	at org.sqlite.core.DB.prepare(DB.java:265)
+--	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+--	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+--	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 14 more
+--
+-- Time: 2026/10/05 23:33:11
+-- Database: database0
+-- Database version: 3.54.0
+-- seed value: 3001
+PRAGMA cache_size = 50000;
+PRAGMA temp_store=MEMORY;
+PRAGMA synchronous=off;
+PRAGMA case_sensitive_like=ON;
+PRAGMA encoding = 'UTF-8';
+CREATE VIRTUAL TABLE vt0 USING fts5(c0);
+
+java.lang.AssertionError: CREATE TABLE t0 (c0 INTEGER  CHECK ( load_extension((~ (c0)), NULL)));
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 14 more
+--java.lang.AssertionError: CREATE TABLE t0 (c0 INTEGER  CHECK ( load_extension((~ (c0)), NULL)));
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+--	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+--	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+--	at org.sqlite.core.DB.throwex(DB.java:1153)
+--	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+--	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+--	at org.sqlite.core.DB.prepare(DB.java:265)
+--	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+--	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+--	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 14 more
+--
+-- Time: 2026/10/05 23:41:12
+-- Database: database1
+-- Database version: 3.54.0
+-- seed value: 3002
+PRAGMA cache_size = 50000;
+PRAGMA temp_store=MEMORY;
+PRAGMA synchronous=off;
+PRAGMA case_sensitive_like=ON;
+PRAGMA encoding = 'UTF-16le';
+
+java.lang.AssertionError: CREATE TABLE t0 (c0 REAL , c1 INT , c2 REAL  CHECK ( (((c2, x'', c2)) NOT BETWEEN ((((c0)GLOB(c0)), load_extension(c0), c0 COLLATE BINARY)) AND ((CAST(c0 AS TEXT), ((c0)||(c2)), ((c2) BETWEEN (c2) AND (c1)))))));
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 14 more
+--java.lang.AssertionError: CREATE TABLE t0 (c0 REAL , c1 INT , c2 REAL  CHECK ( (((c2, x'', c2)) NOT BETWEEN ((((c0)GLOB(c0)), load_extension(c0), c0 COLLATE BINARY)) AND ((CAST(c0 AS TEXT), ((c0)||(c2)), ((c2) BETWEEN (c2) AND (c1)))))));
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+--	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+--	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+--	at org.sqlite.core.DB.throwex(DB.java:1153)
+--	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+--	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+--	at org.sqlite.core.DB.prepare(DB.java:265)
+--	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+--	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+--	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 14 more
+--
+-- Time: 2026/10/05 23:42:57
+-- Database: database2
+-- Database version: 3.54.0
+-- seed value: 3003
+PRAGMA cache_size = 50000;
+PRAGMA temp_store=MEMORY;
+PRAGMA synchronous=off;
+PRAGMA case_sensitive_like=ON;
+PRAGMA encoding = 'UTF-8';
+
+java.lang.AssertionError: CREATE TABLE t0 (c0 INT , c1 INT , c2 BLOB UNIQUE ON CONFLICT ABORT CHECK ( ((load_extension(c2, c2)) NOT BETWEEN (c2) AND (((c1)<<(c0))))) );
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 14 more
+--java.lang.AssertionError: CREATE TABLE t0 (c0 INT , c1 INT , c2 BLOB UNIQUE ON CONFLICT ABORT CHECK ( ((load_extension(c2, c2)) NOT BETWEEN (c2) AND (((c1)<<(c0))))) );
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+--	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+--	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+--	at org.sqlite.core.DB.throwex(DB.java:1153)
+--	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+--	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+--	at org.sqlite.core.DB.prepare(DB.java:265)
+--	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+--	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+--	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 14 more
+--
+-- Time: 2026/10/05 23:58:24
+-- Database: database3
+-- Database version: 3.54.0
+-- seed value: 3004
+PRAGMA cache_size = 50000;
+PRAGMA temp_store=MEMORY;
+PRAGMA synchronous=off;
+PRAGMA case_sensitive_like=ON;
+PRAGMA encoding = 'UTF-8';
+
+java.lang.AssertionError: Found a potential bug, please check log for detail.
+	at sqlancer.Main$DBMSExecutor.run(Main.java:564)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+--java.lang.AssertionError: Found a potential bug, please check log for detail.
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:564)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--
+-- Time: 2026/10/05 23:59:17
+-- Database: database4
+-- Database version: 3.54.0
+-- seed value: 3005
+PRAGMA cache_size = 50000;
+PRAGMA temp_store=MEMORY;
+PRAGMA synchronous=off;
+PRAGMA encoding = 'UTF-16be';
+CREATE TEMP TABLE IF NOT EXISTS t0 (c0 TEXT );
+CREATE VIRTUAL TABLE rt1 USING rtree_i32(c0, c1, c2);
+PRAGMA main.application_id = 6863391529664271834;
+INSERT OR ROLLBACK INTO t0(c0) VALUES (0.5142986569962151), (NULL), (0.5142986569962151);
+INSERT OR IGNORE INTO rt1(c1) VALUES ('-1525191389');
+PRAGMA default_cache_size;
+PRAGMA temp.auto_vacuum;
+ROLLBACK TRANSACTION;
+PRAGMA main.mmap_size = -1707317208812895393;
+INSERT OR IGNORE INTO rt1(c1, c0) VALUES (0.8800036830819541, -1.525191389E9);
+REINDEX;
+END;
+END;
+COMMIT TRANSACTION;
+INSERT OR ABORT INTO t0(c0) VALUES (x'd38c'), (x''), (0.8800036830819541);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=692816397 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (+ ((((0.8064847503236109))<((6.92816397E8)))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '9223372036854775807 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE CASE WHEN x'29021feb' THEN NULL END COLLATE RTRIM;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '0 0 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '2 sz=126303871');
+DELETE FROM sqlite_stat1 WHERE ((('-977T656--4480342015512323743T\rqgi'))=(('-t'))) COLLATE NOCASE;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=692816397 noskipscan');
+DELETE FROM sqlite_stat1 WHERE CASE WHEN ((0.4625362729323814) ISNULL) THEN (((NULL)) BETWEEN ((6.92816397E8)) AND (('T1kV<g'))) ELSE CAST(0xffffffffa81109f0 AS TEXT) END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-624010724 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 0 noskipscan');
+DELETE FROM sqlite_stat1 WHERE 0.8813006163860858;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((('' COLLATE BINARY)OR('')))OR(GLOB(NULL, x'')));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-1243520788 noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=1655758909');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((~ ('')) IN ());
+DELETE FROM sqlite_stat1 WHERE (((('1063236180')==(NULL)))=((('') NOT NULL)));
+DELETE FROM sqlite_stat1 WHERE ((CASE WHEN '|J*VR' THEN 0x3215a456 ELSE -953266179 END) NOT BETWEEN (((0.3250664831385274)OR(0.7057738425775175))) AND (((NULL)|(0.28061733110961595))));
+DELETE FROM sqlite_stat1 WHERE (('0.3250664831385274')<=('s掃')) COLLATE NOCASE;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-805620043 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '2 sz=1690054024 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1928379748');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=1690054024 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-87391589 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '126303871 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CASE WHEN ((x'e68b')&(NULL)) THEN x'c239ea53' COLLATE BINARY END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-805620043 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1243520788');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=840279126 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-1528445827 682917758 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-624010724 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '-837434110 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-1243520788');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '0 -1928379748 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '0 sz=1360562483 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1005948928 noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((((((((((NULL)AND(x'002cc024')))AND(-1525191389)))AND('')))OR('-301886241'))))>=(((- (NULL)))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1005948928');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-1045089305 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered');
+DELETE FROM sqlite_stat1 WHERE CASE '-763950094' COLLATE BINARY  WHEN (('-1e500') IS TRUE) THEN '814740243' COLLATE BINARY END;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((NOT (0xffffffffa57679f4))) IS TRUE);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-7148270');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '1063236180 sz=-1077815468 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((('1094782654' IN ()))OR(((0.8669108745968358)LIKE(NULL)))))OR((NOT (x''))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1525191389 unordered');
+DELETE FROM sqlite_stat1 WHERE ((((((((COALESCE(DISTINCT x'5fad', NULL, 0.3042238086616986, x''))OR(0Xffffffff8d0f429c)))AND(((((NULL)OR(-160823035)))OR(0.8800036830819541)))))AND(((0.5935549217861892) IS FALSE))))OR((((((((('0.7057738425775175')OR(0.8394251831688541)))OR('靻ጔFiF2M 娺')))OR(-160823035)))OR(''))));
+DELETE FROM sqlite_stat1 WHERE (((((NULL, -1243520788, 1.26303871E8)) NOT BETWEEN (('0.7057738425775175', NULL, '-837434110')) AND ((x'', NULL, x'faf6')))) ISNULL);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((NULL) NOT NULL)) IS TRUE);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((NULL)) BETWEEN (('?)V7?FS0')) AND ((DATETIME(0X7873e7f, 0xffffffffc1b533e7, NULL, 0.29076597908516855, '692816397'))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=723964607 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 -887020739 sz=481348826');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 sz=-1897478342');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=362826181');
+DELETE FROM sqlite_stat1 WHERE (((x'e27d', x'', x'f9c1', 1992827198, '-1897478342')) NOT BETWEEN ((((-953266179)>>(0x3c257597)), CASE x''  WHEN x'' THEN 0.5935549217861892 END, TRIM(DISTINCT 0.3042238086616986, NULL), TRIM(DISTINCT 1.360562483E9, ''), ((NULL) NOT NULL))) AND (((((0.4076788133187752, 0x36529ae3, NULL, NULL, 0.4076788133187752)) BETWEEN ((x'af752cbf', x'fd9bf404', x'', x'', NULL)) AND (('QhAJ|Bd', 0.8064847503236109, '-402697462', NULL, 0.8064847503236109))), TRIM(x''), ((('-28802965'))<=((''))), CASE WHEN 'Ep)e' THEN NULL ELSE 'Y-eLs EF' END, (((NULL)) BETWEEN (('S2')) AND ((x'eff7'))))));
+DELETE FROM sqlite_stat1 WHERE NULLIF(DISTINCT 1.005948928E9, x'') COLLATE NOCASE;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered');
+DELETE FROM sqlite_stat1 WHERE ((CAST(0.07262352476555989 AS BLOB)) ISNULL);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=516860268');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '');
+DELETE FROM sqlite_stat1 WHERE (((NULL) IS TRUE) IN ());
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CASE WHEN (('-641792648')/(x'')) THEN LIKELY(0.22455526752965926) ELSE NULL END;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1077815468 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '1412554189 0 noskipscan');
+DELETE FROM sqlite_stat1 WHERE (NOT (SUBSTR(1.981047683E9, x'2d2f')));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '-1518962188');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=1520124195 noskipscan');
+DELETE FROM sqlite_stat1 WHERE (NOT (((('362826181')) BETWEEN ((x'6dc6')) AND ((NULL)))));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '');
+DELETE FROM sqlite_stat1 WHERE ((TRIM(DISTINCT '-1444611964', NULL))|(HEX(NULL)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=481348826 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((('-2096189397') NOT NULL)))!=((((0.7061391679490333) BETWEEN (x'f69a') AND (NULL)))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '2 -1776887137 sz=-1302214631 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-278469377 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE NULL COLLATE BINARY;
+DELETE FROM sqlite_stat1 WHERE CAST((x'' IN ()) AS INTEGER);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((((NULL))>((x'')))) NOT BETWEEN (((NULL) IS TRUE)) AND (')4u' COLLATE NOCASE));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '-30000424 0 sz=237094941 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-853574270 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((('', 0.8030896030343421, NULL, '', x'd5d3'))<=(('-641792648', NULL, NULL, NULL, x''))) IN (NULL COLLATE NOCASE));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '2 sz=-1518962188 noskipscan');
+DELETE FROM sqlite_stat1 WHERE 0x1ef792e0;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=466260248 noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((CASE WHEN x'1a6a' THEN 0.8800036830819541 WHEN -1897478342 THEN x'' WHEN 0.2684798705222726 THEN 0x1cb0ccda ELSE NULL END))>=((('tt<D\n/R3?' IN ('', '0.5935549217861892')))));
+DELETE FROM sqlite_stat1 WHERE (((- ('mE')))AND(CAST('82' AS BLOB)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '2 -300906414 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((NULL IN ('')))>>(CASE WHEN 'ꕢso#9p5RY' THEN 0.7015176784669073 ELSE NULL END));
+DELETE FROM sqlite_stat1 WHERE CAST((NOT (NULL)) AS BLOB);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-152458394 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((x'') ISNULL))IS NOT((+ (0.9155044400115631))));
+DELETE FROM sqlite_stat1 WHERE CAST(((x'')OR('0.7057738425775175')) AS BLOB);
+DELETE FROM sqlite_stat1 WHERE (+ (CASE x''  WHEN '' THEN 0.7015176784669073 END));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-429271710 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE NULL;
+DELETE FROM sqlite_stat1 WHERE ((((((6.82917758E8)OR(x'')))OR(0.5433679357994251)))IS NOT(((((((((((((NULL)OR(NULL)))AND(x'c2f4')))AND(0.8316813589002195)))AND(NULL)))AND(0.4978159936372343)))AND(x''))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((x'e885') BETWEEN (x'') AND (x'')) IN ());
+DELETE FROM sqlite_stat1 WHERE (NOT ((('0.4076788133187752')<<(NULL))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '-2010158784 2 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1797349244 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '2 748303053 sz=-29699062 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-624010724 noskipscan');
+DELETE FROM sqlite_stat1 WHERE (LIKELIHOOD(DISTINCT NULL, 0.5284437358607053) IN (CASE WHEN 0.9007711438281678 THEN 0.2360392905897415 END));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-641792648 sz=-1592953633 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 sz=-2064413811');
+DELETE FROM sqlite_stat1 WHERE CAST((('692816397') NOT BETWEEN (x'') AND (0.2360392905897415)) AS REAL);
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((CASE x''  WHEN NULL THEN -1449111905 END) IS TRUE);
+DELETE FROM sqlite_stat1 WHERE CASE (NULL IN ())  WHEN ((x'') NOT BETWEEN (x'') AND (0.4266147100027301)) THEN CAST(0Xffffffff8e4b4b4b AS TEXT) ELSE (('1e500') BETWEEN (NULL) AND ('-2096189397')) END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '');
+DELETE FROM sqlite_stat1 WHERE CAST(NULL COLLATE NOCASE AS INTEGER);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '1382190991 sz=-7148270 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '4 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-887020739');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=213616074');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 sz=-27164468 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '-1302214631 -763950094 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '476012846 sz=-1145768609 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=1095267978 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=390356846');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '-339820592 sz=1690054024 noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((NULL) NOT NULL) COLLATE RTRIM;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '');
+DELETE FROM sqlite_stat1 WHERE ((CASE 0.9861968440131701  WHEN x'cf2a' THEN x'' WHEN x'4dfd' THEN -1897478342 WHEN 1813412922 THEN '-1475278352' END) NOT BETWEEN (((x'') NOTNULL)) AND (((0.3291243602931214) BETWEEN (NULL) AND (x''))));
+DELETE FROM sqlite_stat1 WHERE ((((0.46796196041549554)IS NOT(''))) NOT NULL);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '2 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=714925906 noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((('' IN (0.7547474071934104))) NOT BETWEEN (LOWER('0.9007711438281678')) AND ((- (NULL))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CASE CASE '-1302214631'  WHEN x'8338' THEN 'QhAJ|Bd' END  WHEN (((x'7f54')) NOT BETWEEN ((-28802965)) AND ((x''))) THEN 0xffffffffedee49a0 COLLATE BINARY END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((((('YP7\r%h')AND('-1703720151')))AND(2129880404)), NULL COLLATE RTRIM, (((x'', 0.3291243602931214, x''))=((x'', x'', '682917758')))))=((((x'b372d6bf') NOTNULL), ((0.7547474071934104) ISNULL), CASE -853574270  WHEN NULL THEN 0.7811183936982868 END)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=723964607');
+DELETE FROM sqlite_stat1 WHERE CASE WHEN CAST(NULL AS NUMERIC) THEN (NOT (NULL)) WHEN (0.36932908556486976 IN ()) THEN (~ ('1658246314')) WHEN 1905051016 THEN GLOB('1009087895', 's2') END;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=545301869 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE CAST(CAST(x'' AS BLOB) AS INTEGER);
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE TRIM(DISTINCT ('1224540373' IN ()), NULL COLLATE RTRIM);
+DELETE FROM sqlite_stat1 WHERE ((CASE WHEN '0.7015176784669073' THEN 0.21793506433357035 WHEN -2.8802965E7 THEN 0.5744671250565838 WHEN 0.8573566863490735 THEN '1188642871' ELSE '-t' END)==(((0.870867375763794) ISNULL)));
+DELETE FROM sqlite_stat1 WHERE LIKE((('0.4076788133187752') NOT BETWEEN (NULL) AND (x'')), CASE WHEN NULL THEN x'f56f' ELSE x'' END, '0');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '2 sz=1212580367 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '1070184887 0 sz=-1464510354');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-805620043');
+DELETE FROM sqlite_stat1 WHERE ((((('-641792648')IS NOT(x''))))=(((('0.8669108745968358')-(0.5769217797564904)))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (CASE x'f859'  WHEN 0.6836884390695926 THEN NULL WHEN NULL THEN x'' WHEN '1382190991' THEN -853574270 ELSE x'' END IN (UPPER(DISTINCT x'')));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((NULL) BETWEEN ('') AND (x'51d0')) COLLATE NOCASE;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-303150688 noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE TRIM(DISTINCT LIKELIHOOD(DISTINCT '3Oe', 0.9423028678674489));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '0 sz=872819668 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=642812296 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1981047683');
+DELETE FROM sqlite_stat1 WHERE NULL;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-6702547 unordered');
+DELETE FROM sqlite_stat1 WHERE (+ (((x'b4aa') NOTNULL)));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=1829178504 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-425011643 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-1928379748 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+DELETE FROM sqlite_stat1 WHERE CAST(LIKELIHOOD('', 0.3844316044377202) AS TEXT);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-300906414 noskipscan');
+DELETE FROM sqlite_stat1 WHERE LIKELIHOOD((((('!w')OR(NULL)))OR(x'')), 0.03484422185125946);
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE '-27164468';
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=711139108 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((((x'e9cd')AND(0.14456556922247765)))AND('皊M')))!=(UNLIKELY('')));
+DELETE FROM sqlite_stat1 WHERE (((((((-279565750, 0.7779395262607608, ''))>=(('', '-1903521771', 687748598))))AND(CAST(x'' AS REAL))))OR(CAST('_~' AS TEXT)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '954893318 sz=880614180');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-1475278352 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-1451072532');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-1326701268 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-718166111 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1517180404 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-1091184481 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '1961076503');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1880907298');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-175430610');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '0 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE LIKELIHOOD(('1095267978' IN ()), 0.4962898416579362);
+DELETE FROM sqlite_stat1 WHERE CASE ('1439802765' IN ())  WHEN (('-1041715902') ISNULL) THEN ((x'b86e')LIKE(NULL)) END;
+DELETE FROM sqlite_stat1 WHERE (0xffffffffb28dfcbe COLLATE RTRIM IN ());
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((NULLIF('-278469377', -1239544049))<>((0.8951222206854998 IN ('2131913364', 0.5882168369633746))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ('' IN ()) COLLATE NOCASE;
+DELETE FROM sqlite_stat1 WHERE ((((0.3543874001573485)GLOB('V5	wg')))GLOB((x'' IN ())));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=402902850');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=1136903228 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 sz=921024404');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-2010158784 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=-574463262 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((0.45041752191354734 COLLATE BINARY) NOT BETWEEN (0x4baf07e1) AND ('906900706' COLLATE BINARY));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 sz=595591176 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((0.8060422713543568)-(x'')) COLLATE NOCASE;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1841532231 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1444899460');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '1923655894 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '-17047382 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE NULL;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '2 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '562599224 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered');
+DELETE FROM sqlite_stat1 WHERE (((NULL COLLATE BINARY))>=((CASE '-641792648'  WHEN NULL THEN '-959588982' ELSE 0.17754058282517582 END)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '0');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '0 sz=2072064231');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '1840015518 0 sz=1044874828 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '890771706 sz=-853574270 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '-874627730 1737645337 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-1831957890 noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((ROUND('', '0')))>((((((-1444611964)OR(NULL)))OR('')))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((CASE 'i}'  WHEN NULL THEN x'fdb7' ELSE 0.9888092671307139 END) IS TRUE);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 sz=-536131822');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((CASE WHEN x'' THEN 't' ELSE x'' END) NOTNULL);
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=226140013');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((json_object(NULL, ''))IS(NULL COLLATE BINARY));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CAST(x'' AS NUMERIC) COLLATE RTRIM;
+DELETE FROM sqlite_stat1 WHERE (((('', 0.21716838339589573, 1829178504)) BETWEEN (('', x'', '-887020739')) AND ((NULL, 0Xffffffffac670c0a, -1.897478342E9))) IN ());
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-1897910682');
+DELETE FROM sqlite_stat1 WHERE (('(\Tf')IS NOT(CAST('-303150688' AS TEXT)));
+DELETE FROM sqlite_stat1 WHERE ((~ (NULL)) IN ());
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1720298878 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '1492833410 sz=-1592953633 noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((((0.46796196041549554, 'dP]aoUO', NULL)) BETWEEN ((x'', 'w/z6', x'')) AND ((NULL, x'', x'')))) NOT NULL);
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered');
+DELETE FROM sqlite_stat1 WHERE (((('1451730274')<=(0.7811183936982868)))!=(((x'') NOT BETWEEN (NULL) AND (0.1638912721149699))));
+DELETE FROM sqlite_stat1 WHERE ((x'8efe') NOT BETWEEN (LOWER(x'')) AND ((+ ('-s'))));
+DELETE FROM sqlite_stat1 WHERE (+ (('-1475278352' IN ())));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 -1090000866 sz=-60156080');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1932902823');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-145925574 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=1932479190 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=614548719 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '0 sz=-368952879 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=-806554683');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((0.647328324598521 COLLATE NOCASE) IS FALSE);
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=269322446 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=138273869');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=430305887 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-1545589305 sz=1187599014 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((-1.471689763E9)) BETWEEN (((NOT (NULL)))) AND ((((((((((NULL)OR('-425011643')))AND(x'')))AND(0Xffffffffd839f764)))AND('0y')))));
+DELETE FROM sqlite_stat1 WHERE x'';
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '582613411 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '0 unordered');
+DELETE FROM sqlite_stat1 WHERE (((NULL)) NOT BETWEEN ((((((0.8384662558212406)OR(0.7015176784669073)))OR('-2064413811')))) AND (('0.4978159936372343')));
+DELETE FROM sqlite_stat1 WHERE CAST(x'adf1' COLLATE BINARY AS INTEGER);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '0 sz=990009132 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 241866787 sz=553857435');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '1967938490 0 sz=867046446 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 sz=-288851573 noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '2 sz=-415328389');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '-429271710 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((((((((((1.412554189E9, '', 0.17601706113216342, '1992827198', NULL)) NOT BETWEEN (('*z?H.Q!+l', -29699062, x'', NULL, NULL)) AND ((-1475278352, 'JEk8o*揼[', x'ad22', 0.7139585281756097, ''))))AND((((0.6287207500828187))==((-1835020362))))))OR(((NULL)IS NOT(x'd1d5')))))OR(json_array_length(-1))))OR('143881594'));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '-1055793777 sz=-853574270 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (- ((NULL IN ())));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '872819668 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1946069344 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE json_remove((((((((('0.647328324598521')AND(x'')))AND(-799509553)))OR(x'9cf1')))OR(-2.064413811E9)), CAST(NULL AS TEXT));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '516860268 sz=237094941 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1739612403 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '1930412230 sz=-2096189397');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=1 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-1539974259 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-1424858894');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-114337011 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 sz=-1661642370 noskipscan');
+DELETE FROM sqlite_stat1 WHERE (('' IN (NULL, 0x52628f8f)) IN ());
+DELETE FROM sqlite_stat1 WHERE json_patch((((0.14456556922247765)) BETWEEN ((NULL)) AND ((NULL))), (NOT ('\r2UB')));
+DELETE FROM sqlite_stat1 WHERE ROUND(0.6485223107805852 COLLATE BINARY, (('*9?H.Q!+l')<<(-1125918508)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '0 sz=-1');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (- (((((x'')AND(x'')))OR(''))));
+DELETE FROM sqlite_stat1 WHERE NULL;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '1932683117 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '2 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE '1797349244';
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((('-761497622' COLLATE RTRIM)AND(CAST(NULL AS REAL))))AND((-731679848 IN ())));
+DELETE FROM sqlite_stat1 WHERE CASE WHEN ((((x'')OR(NULL)))OR(x'')) THEN ((0.2621711288620241) NOT BETWEEN (NULL) AND (0Xffffffffab865c52)) END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered');
+DELETE FROM sqlite_stat1 WHERE CASE x''  WHEN (+ (0.029895471576241506)) THEN ((0.8036696840812871)IS('|')) WHEN COALESCE(0.5238582015085189, 0.017079593677151617) THEN ((2133303682)&(x'')) WHEN NULL THEN CASE NULL  WHEN NULL THEN x'' WHEN '-1077815468' THEN NULL WHEN '-278469377' THEN -2.8802965E7 END END;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((NULL COLLATE BINARY)/('pW꽭\r!R?'));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '2 sz=2128077950 unordered');
+DELETE FROM sqlite_stat1 WHERE (- (x''));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-757110725');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE NULL COLLATE RTRIM;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '0 sz=-1490056360 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-27164468');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '0 0 sz=-278469377 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((((x'')+(0.8800036830819541)))AND(DATE(130217573, 1520124195, ''))))AND((0X30bf205c IN ())));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((+ ('VVjP/'))) NOT BETWEEN (CAST('B*' AS TEXT)) AND (-1253699963 COLLATE NOCASE));
+DELETE FROM sqlite_stat1 WHERE ((CASE ''  WHEN 'I^' THEN 0Xffffffffdaadddd2 ELSE 0.2132004777013563 END)>(((0xffffffffe6aad645) NOT BETWEEN ('130217573') AND ('匊簺-'))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '-6702547');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=390356846 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1233633328 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=1520124195');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '1098926678 sz=35258150');
+DELETE FROM sqlite_stat1 WHERE CAST(CASE WHEN x'' THEN '911383267' END AS INTEGER);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '1905051016');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '272778311 sz=2073888949 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (~ ((x'' IN (x'5526'))));
+DELETE FROM sqlite_stat1 WHERE (+ (((0x2f0988ef)+(NULL))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 sz=1232997547 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-1441418912 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '581458789 sz=1905051016');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-87391589 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '1451730274');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=491758471');
+DELETE FROM sqlite_stat1 WHERE CAST(x'6160' AS BLOB) COLLATE NOCASE;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '-336941228 2');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '-145925574 -1163558521 sz=1503757795 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((0xffffffffd3cd58f3) IS TRUE)) NOT BETWEEN (((x'e803') NOT BETWEEN (0.6287207500828187) AND (237094941))) AND (((NULL)LIKE(x'bf1c1c59'))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=1390390087 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '1992827198 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CAST((((NULL, 'q_r|', 0.8669108745968358, '|%Y-', 0.3326826399070083))<(('', 0.3107338594545018, NULL, -967936958, 0.6448883212020848))) AS NUMERIC);
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+DELETE FROM sqlite_stat1 WHERE CAST((((NULL))==((NULL))) AS TEXT);
+DELETE FROM sqlite_stat1 WHERE ((((NULL))==((x''))) IN ());
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1218998315 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=1129049380 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '0 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '723964607 2 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-557823597 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 -634177731 sz=-804973356 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((CAST(NULL AS BLOB)))<(((('2093473812')LIKE(x'')))));
+DELETE FROM sqlite_stat1 WHERE ((CASE WHEN 1658246314 THEN '' ELSE x'' END) NOT BETWEEN ((('WE娜V籚z粸CÕ')%(0.04963065538490019))) AND (((('C/ h')) NOT BETWEEN ((NULL)) AND (('1248029486')))));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((0Xffffffffb34269e2)) NOT BETWEEN ((1.06323618E9 COLLATE BINARY)) AND ((CAST(0.9994607769536152 AS TEXT))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ('1212580367' IN ());
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=850480639 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '-675013918 2 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1797349244 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '371065568 sz=-1102732864 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((((0X3f5926e7 IN ('516860268')))OR((NOT ('-604869350')))))OR((('[]')!=('-1332145388'))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-1996055453 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=1188642871 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '1585486955 sz=-303150688 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1655758909 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (- ((('d웠<&{3')*(NULL))));
+DELETE FROM sqlite_stat1 WHERE json_array_length(((((((((NULL)OR(NULL)))AND('')))OR(x'835c6d04')))OR('-6702547')));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-774964264');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '2119429866 sz=1095267978 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '2 sz=97684987 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-145925574 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '0 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 325027051 sz=1764535803');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=752730948 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((0.22161805680703717) NOT BETWEEN (x'') AND (-1601751173)) COLLATE RTRIM;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-303150688 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '0 sz=-30000424 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1009087895');
+DELETE FROM sqlite_stat1 WHERE ((((x'') NOT BETWEEN (x'') AND (NULL))) NOT BETWEEN (((0X7ef36554) IS TRUE)) AND (((NULL)<=('j姥B'))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 1905051016 sz=-279565750 noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((x'2f14')>=(0.5212799853068687)) IN ());
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=362826181 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE x'';
+DELETE FROM sqlite_stat1 WHERE CASE WHEN CAST('1008372449' AS TEXT) THEN 0.13237090601808343 WHEN ('-1469121863' IN ()) THEN (1675854439 IN ()) WHEN ((((x'')AND(6.42812296E8)))OR(x'')) THEN CASE '0.21793506433357035'  WHEN '' THEN '881405158' ELSE x'' END END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 sz=-1897652052 noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((0.4266147100027301) NOTNULL) IN ());
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '28939128');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+DELETE FROM sqlite_stat1 WHERE '9';
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-1213503791 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '2 -1776887137 sz=-278469377 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE TRIM((((NULL, 0Xffffffffff92ed12, '840279126')) BETWEEN ((NULL, '', 0.9722286372164356)) AND ((x'', NULL, 0.7066510708761733))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '673045590');
+DELETE FROM sqlite_stat1 WHERE ((((((((NULL COLLATE RTRIM)AND(((NULL)<('1171366494')))))OR(0x4d8396cd COLLATE NOCASE)))OR(((0.6485223107805852)*(x'')))))OR(CAST(NULL AS TEXT)));
+DELETE FROM sqlite_stat1 WHERE ((((0.9268187418505371)>>('1212580367'))) NOT BETWEEN ((('-425011643')<(-1916489115))) AND (COALESCE(DISTINCT x'7058c0eb', 'V5	wg')));
+DELETE FROM sqlite_stat1 WHERE COALESCE((- ('\*')), CASE 3.90356846E8  WHEN NULL THEN '-1903521771' END, 139881600 COLLATE BINARY, (('1005948928')=(0.6687781720136304)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 -2018863874 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1224540373 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '865934347 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE CAST(-305083071 COLLATE NOCASE AS NUMERIC);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-244380153');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=323251334 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '-542836942 0 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '-1201207313 651370310 sz=394288969 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-128451624 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=374756654 noskipscan');
+DELETE FROM sqlite_stat1 WHERE NULL;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '2 -769336883 sz=481348826 noskipscan');
+DELETE FROM sqlite_stat1 WHERE LIKELIHOOD(DISTINCT x'' COLLATE BINARY, 0.5794741418344292);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '1109855410');
+DELETE FROM sqlite_stat1 WHERE CASE (('')|(0.6574218058060842))  WHEN ((('1360562483', NULL, '-805620043'))<>((0.018850943650421947, 0X294b8a0d, x''))) THEN ((((((((NULL)OR('206 -6477049440754059720-1658973989932012374-651:-7870199984428344441:539415970459660941T')))OR('')))AND('-1600981228')))OR('642812296')) WHEN (0Xfffffffff80fdbb8 IN ()) THEN ((x'') NOT NULL) WHEN x'' THEN NULL ELSE (+ (NULL)) END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '0');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((('692816397')<('')) IN (''));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE '!FX';
+DELETE FROM sqlite_stat1 WHERE TYPEOF((- ('H')));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '-626779223 1');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '1696717482 sz=-1928379748 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=1701678622 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=-1903521771 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-888870648 sz=1096940027 unordered');
+DELETE FROM sqlite_stat1 WHERE ((((0.07262352476555989)>(0.16337584784942483)))LIKE(((NULL) IS FALSE)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CAST(('-521196068' IN (NULL)) AS INTEGER);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1723390384');
+DELETE FROM sqlite_stat1 WHERE ((x'' IN ()) IN (((NULL) IS TRUE), CASE 0xffffffff84f38b8d  WHEN NULL THEN '.1' ELSE '>|J먭*Y' END));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '1658246314 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((((NULL)) NOT BETWEEN (('~3+}')) AND (('1905051016')))) BETWEEN ((~ (x'4d63'))) AND (CAST(NULL AS INTEGER)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=1714620100 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '2');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((HEX(DISTINCT x'8675'))<=(CAST(x'' AS INTEGER)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1791528536 noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((((NULL) NOT BETWEEN ('N뼈ZTBl') AND ('350012098')), CAST('' AS NUMERIC), '82'))>(((('1212580367')LIKE(NULL)), CAST('ꌤS|[' AS TEXT), ((((((((NULL)OR('-6702547')))OR('^[')))AND(-1.444611964E9)))OR(NULL)))));
+DELETE FROM sqlite_stat1 WHERE IFNULL((- ('')), HEX(DISTINCT '1095267978'));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '0 -459444371 -152458394 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 sz=-168248398 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '748303053 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (- (CASE WHEN x'' THEN 'NG' WHEN -2.010158784E9 THEN NULL WHEN '먭Q' THEN x'' END));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=1046859779 noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '911383267 sz=1523161075 noskipscan');
+DELETE FROM sqlite_stat1 WHERE (('-624010724' COLLATE RTRIM)OR(CAST(NULL AS INTEGER)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '-397962095 sz=1283312454 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((((((-6.24010724E8)OR(-773412141)))AND(0.5210161644166251)))AND(0.7890266910311926)))OR(x'')) COLLATE RTRIM;
+DELETE FROM sqlite_stat1 WHERE (NULL IN (NULL)) COLLATE NOCASE;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-801718892 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((-763950094 COLLATE NOCASE) IS FALSE);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+DELETE FROM sqlite_stat1 WHERE CASE WHEN x'' THEN x'' WHEN 0.9715255565307547 THEN '_~' WHEN 0.8036696840812871 THEN 0.2684798705222726 ELSE '-2045131375' END COLLATE NOCASE;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '1882387116 sz=-837157798 noskipscan');
+DELETE FROM sqlite_stat1 WHERE CAST((('82')!=(x'')) AS REAL);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-1816146970 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '-1088505287 sz=1813412922 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((-8.87020739E8) ISNULL);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-1145768609');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '0 -1037555179 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '2 sz=-207474232 noskipscan');
+DELETE FROM sqlite_stat1 WHERE CAST((0X309ebe61 IN ()) AS TEXT);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((0Xffffffffad491684)>=(x'5086'))) NOT BETWEEN ((((('1894025240')OR('-29699062')))AND('3Oe'))) AND (((-1.52458394E8) BETWEEN (NULL) AND (NULL))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1094782654 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((x'e969')OR((('!w')<<(0xffffffff853c3b76)))))OR((((('457145444')AND('390356846')))AND(x''))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-1332145388');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=861733688');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE LOWER(((-1312049733)-(0Xffffffffd6405d9d)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '1070184887 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1822322140 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-2019765767 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '2 sz=-1084965013');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-1769356785 sz=466260248 unordered');
+DELETE FROM sqlite_stat1 WHERE LIKE((- (NULL)), NULL COLLATE BINARY, 'Z');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-297783023 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 sz=504827312 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=-624010724');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=2070739256 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '1212580367 sz=-1344239748');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=1456920905');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((HEX(0.3699002951439596)) BETWEEN (CASE '3oe'  WHEN NULL THEN NULL END) AND (((((((((((((NULL)AND('')))OR(x'')))AND('687748598')))OR('-1465035746')))AND(x'4242')))AND(0x5687a562))));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=-1464510354 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=567996900 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-1320352179 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '-1755540206 sz=-699441831 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CASE CASE 0.23473941237951834  WHEN '1972443403' THEN 'ls' ELSE NULL END  WHEN 0.7260744155660818 COLLATE BINARY THEN (+ (0.43501963269776955)) WHEN ((0.572668114542626)IS NOT(NULL)) THEN json_remove(0.6964973517391598, x'1f4cd16e') WHEN CAST(x'e0ff' AS REAL) THEN ((-1.449111905E9)IS('背V]')) ELSE 0Xffffffffe28684b3 END;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1474969132 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-393772781');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-1293565664 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-278469377');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (+ ((((('-28802965')AND(0Xfffffffff0475c83)))AND(-1.525191389E9))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=167252746 unordered');
+DELETE FROM sqlite_stat1 WHERE (~ (CASE ''  WHEN '2045685783' THEN 814740243 ELSE NULL END));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '0 sz=1690748757 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '2 1299116355 sz=-1703720151 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-953266179 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=2049769217 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered');
+DELETE FROM sqlite_stat1 WHERE (((+ (0.4867136503299192))) BETWEEN (((NULL)AND(0.6865134162966156))) AND ((NULL IN ())));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '809500847 sz=840279126 noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((x'')) BETWEEN ((0x2a9ce752)) AND ((''))) IN ());
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1232720912 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '');
+DELETE FROM sqlite_stat1 WHERE load_extension((((NULL, x'4c52', '', x'', NULL))>=(('-837434110', NULL, 0.08950925629567485, 0xfffffffffab59780, NULL))), CASE WHEN 0.7062447616707577 THEN 0.46796196041549554 ELSE x'4a3d2f5c' END);
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '2 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-6702547 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=1617395162 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '-1773082632 sz=-1302214631 noskipscan');
+DELETE FROM sqlite_stat1 WHERE CAST((~ (x'')) AS REAL);
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=1189489844');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '0 sz=1070184887');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=570624584 noskipscan');
+DELETE FROM sqlite_stat1 WHERE TRIM(((((x'')OR(1.094782654E9)))AND(x'')));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '839674262 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (~ (((NULL) IS FALSE)));
+DELETE FROM sqlite_stat1 WHERE (((((- (0.07262352476555989)))OR(('-402697462' IN ()))))AND(((x'')LIKE(9.11383267E8))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-7148270 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CAST(0.18016644250787783 AS NUMERIC) COLLATE BINARY;
+DELETE FROM sqlite_stat1 WHERE CASE WHEN ((126303871)>=(NULL)) THEN LIKELY('516860268') ELSE ((x'')-('-955202495')) END;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-1416148046 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-1907668149 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (~ (0.22226107649113291)) COLLATE NOCASE;
+DELETE FROM sqlite_stat1 WHERE ((CASE WHEN x'f0ac' THEN '-2096189397' ELSE '?~\rS8' END) NOT BETWEEN (((NULL) NOT BETWEEN (NULL) AND (0.5212799853068687))) AND (json('')));
+DELETE FROM sqlite_stat1 WHERE LTRIM(('-1961896372' IN ()), '' COLLATE RTRIM);
+DELETE FROM sqlite_stat1 WHERE x'';
+DELETE FROM sqlite_stat1 WHERE (~ (0.31064764497008357));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-1313479823');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '0 sz=1690054024 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((NULL)IS(NULL)))<((((x'5ccf', '0.2360392905897415', x''))<((0X5b623d1d, NULL, 1.224540373E9)))));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '4 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-2096189397 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-719064257');
+DELETE FROM sqlite_stat1 WHERE ((((0.18764569549497045)IS('mE')))+(CASE WHEN x'' THEN NULL WHEN 0.559272458573642 THEN NULL WHEN 0.4388716577402618 THEN x'8bb7' ELSE NULL END));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((0.733147888083944)>(0.8813006163860858))) NOT NULL);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-1532073347 sz=-6702547 noskipscan');
+DELETE FROM sqlite_stat1 WHERE (('iU' IN (0x12c028b9, '', '948129791')) IN ());
+DELETE FROM sqlite_stat1 WHERE (((((((x'', x'', '1467796636', 0.4315496254666473, 0Xffffffffd9f6c1eb)) NOT BETWEEN ((NULL, 0xffffffffa2754432, NULL, 'Sn\H', '')) AND ((x'', 0.02462257121795841, x'', 0.23165422428486415, NULL))))AND(((((((((930502569)OR(-3.01886241E8)))AND(NULL)))AND(x'9999')))OR(-1145221200)))))AND(NULLIF(NULL, NULL)));
+DELETE FROM sqlite_stat1 WHERE ((LIKELY(0.08821061219979243)) NOT BETWEEN (((((0.39870203822100303)AND(x'2b09')))OR(x'e4be'))) AND (((((0.9932828208332969)OR(x'c493')))OR(0x3aca7492))));
+DELETE FROM sqlite_stat1 WHERE ((('D<v''~')GLOB(x'')) IN ());
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '0 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((x'5b7f', '|^', 0.9547503646959056)) BETWEEN ((((x'')||('')), CAST(NULL AS REAL), ((NULL)-('0.9268187418505371')))) AND ((((0.4266147100027301) BETWEEN ('2132568701') AND (NULL)), (+ (NULL)), NULL)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1009087895 noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1188642871');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-315257900');
+DELETE FROM sqlite_stat1 WHERE IFNULL('<n⬊zBpL3', NULL) COLLATE NOCASE;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '-64457931 sz=-531391202');
+DELETE FROM sqlite_stat1 WHERE ((((NULL)|(x'')))IS(((((NULL)OR('-1844101684')))OR(x''))));
+DELETE FROM sqlite_stat1 WHERE CAST((~ (NULL)) AS TEXT);
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=1683847421 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (NULL IN (NULL)) COLLATE RTRIM;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-1121899424 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '-1444611964 sz=950362783');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=644180959 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((-8.5357427E8)==(NULL)))>=(NULLIF(DISTINCT NULL, 0.6485223107805852)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '-104490021 sz=-320798170');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CAST((((('jv*^Jg?[p')OR(NULL)))AND(NULL)) AS NUMERIC);
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '-54644561 sz=-1061315552 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=693339537');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 21421295');
+DELETE FROM sqlite_stat1 WHERE ((x'')OR(TRIM(DISTINCT x'')));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '481348826 noskipscan');
+DELETE FROM sqlite_stat1 WHERE LENGTH(0.29076597908516855) COLLATE NOCASE;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CASE HEX('	-[UoQLBH')  WHEN ((NULL)=(x'43dc')) THEN (((NULL)) BETWEEN ((NULL)) AND ((0Xffffffff93447108))) ELSE (('961449244')/(0.607727815975489)) END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1322925444 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 sz=-1518962188 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 sz=1451730274');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-1045089305 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-870937411 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '2 sz=1009087895 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-824214713 noskipscan');
+DELETE FROM sqlite_stat1 WHERE -458590301;
+DELETE FROM sqlite_stat1 WHERE (~ (((0X10dcac6c)+('-887020739'))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((('ZZ' IN ('', '972277282')))/((NOT (NULL))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1097632215 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-1139538982');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '-1055496284 sz=-2061122577 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '1981047683 1565882484');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '-1281768339 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '-82808558 noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((CAST(NULL AS TEXT))AND(((' ') NOT BETWEEN (x'') AND (NULL))));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-953266179');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (CAST('<]^	' AS INTEGER) IN ((+ ('-624010724')), ((x'')-(0.44640178203544634))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((((((((0.835928371714149)AND('1094782654')))AND('E겯')))AND(NULL)))AND(x'')))AND((((('476012846')AND(0.330843016085)))AND(-7148270.0))));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '0 -1552741850 sz=-1475278352 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-1999184386 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CAST(IFNULL(0.7551486884118862, NULL) AS REAL);
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1753533802 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-641792648 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-1903521771');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=1630535786 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((+ ('-949648885'))) IS TRUE);
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '711139108 488366748 sz=-480531100');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '-2077716403 366673958 sz=-953266179 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-303150688 0 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1690054024 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1391381072');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '190340092 0 sz=1953892107 unordered');
+DELETE FROM sqlite_stat1 WHERE ((('586498013' IN ()))GLOB('-550102462'));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE LOWER((~ ('206 -6477049440754059720-1658973989932012374-651:-7870199984428344441:539415970459660941T')));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-777446551 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (NOT (((('-1971820079')) NOT BETWEEN ((x'')) AND (('1703746760')))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE '-917620226';
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE NULL;
+DELETE FROM sqlite_stat1 WHERE ((((0.3256849168186049)>('-920580822')))>=(((-4.25011643E8) ISNULL)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '0 1946467238 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((NOT ('1400839817'))) NOT BETWEEN (((0.6436382528590247)+('-1449111905'))) AND (CASE WHEN NULL THEN -1469496705 WHEN x'5cac' THEN x'4b8a' WHEN '' THEN '-122192873' ELSE '-1741971406' END));
+COMMIT TRANSACTION;
+REINDEX;
+PRAGMA main.busy_timeout;
+INSERT OR FAIL INTO rt1 VALUES (x'', ((x'')/((((x'6190')) BETWEEN (('#0U\f')) AND ((NULL))))), x'e55b');
+BEGIN  TRANSACTION;
+COMMIT TRANSACTION;
+ROLLBACK TRANSACTION;
+DELETE FROM sqlite_stat1 WHERE ((CAST(x'2568' AS BLOB))||(CASE '.9'  WHEN 0.8394251831688541 THEN '' END));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-375457211 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '1791812827 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1441419235 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '197449391 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((((((((('	|')%('<]^	')))OR((('v/') NOTNULL))))AND(NULL COLLATE RTRIM)))OR(((NULL) NOTNULL))))OR(TRIM(0.7543915979086695, NULL)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '2 2 sz=-1897478342 noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((((797699847)OR(NULL)))AND(x'89a1')))/(((0.8030896030343421)!=(x'34cd'))));
+DELETE FROM sqlite_stat1 WHERE CASE WHEN (+ (x'155e')) THEN (- (0.870867375763794)) END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1069605555');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE '390356846';
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-1861316950 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (+ ('-7148270' COLLATE RTRIM));
+DELETE FROM sqlite_stat1 WHERE ((COALESCE(0.3291243602931214, x'5e0b')) NOT BETWEEN (CASE WHEN NULL THEN NULL END) AND ((- ('	|'))));
+DELETE FROM sqlite_stat1 WHERE (((((x''))>=((NULL))))<((('[V^Kso5')LIKE(0.6287207500828187))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((x'') BETWEEN (NULL) AND (0.39080355153123936)) IN ());
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 1094782654 noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((x'')||(-1.471689763E9))) NOT BETWEEN (((-1.897478342E9) BETWEEN ('n*') AND (x''))) AND ((+ (x''))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=1295817074 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '2 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1212580367');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 sz=-1156804439 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CASE WHEN CASE NULL  WHEN '-2091539009' THEN x'' END THEN CAST(0.9300424357007256 AS TEXT) END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 -418897140 sz=516860268');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=1971250622 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '');
+DELETE FROM sqlite_stat1 WHERE ((1431879449)/(((((0.07262352476555989)AND(0.4491961200417579)))AND(0.7271403048868548))));
+DELETE FROM sqlite_stat1 WHERE x'5f0f';
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 sz=1184554741');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '1813412922 sz=1520124195 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '-2010158784 0 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=2016538753');
+DELETE FROM sqlite_stat1 WHERE ((((NULL) NOT BETWEEN (0.3326826399070083) AND (87860138))) BETWEEN (((x'')>(0.18860837646694928))) AND (((('')) BETWEEN ((x'')) AND ((251207306)))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=2094548823 noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((CAST('-1525191389' AS INTEGER)) BETWEEN ((((('1e500')AND(NULL)))AND(NULL))) AND (((((NULL)AND(x'')))OR(x''))));
+DELETE FROM sqlite_stat1 WHERE (((('') BETWEEN ('183172927') AND ('')))<<(((-1815662943)&(-2010158784))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1799922516 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-648189817 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=738801083');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '');
+DELETE FROM sqlite_stat1 WHERE (~ ((((x''))>=(('0.7057738425775175')))));
+DELETE FROM sqlite_stat1 WHERE CASE WHEN '213616074' THEN 2084178020 WHEN NULL THEN '215874237' WHEN '1224540373' THEN 'Jf' END COLLATE BINARY;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1846998632 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((x'4cd4')/('鰭K.b6')) IN ());
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 0 sz=39023845 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE CAST(IFNULL(DISTINCT 1451730274, 1.382190991E9) AS NUMERIC);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+DELETE FROM sqlite_stat1 WHERE CASE WHEN ((NULL)LIKE(-1.60823035E8)) THEN ((0.8037127775595837) NOTNULL) WHEN ((0Xffffffffbb69a055) IS TRUE) THEN (~ ('-620566838')) WHEN x'4a02' COLLATE BINARY THEN ']pvH6i' END;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((CAST(0.5778278754745162 AS TEXT))<(LOWER(DISTINCT NULL)));
+DELETE FROM sqlite_stat1 WHERE (~ (NULL));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-2038575077 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '');
+DELETE FROM sqlite_stat1 WHERE ((((0.8766840090728758) NOT NULL))<=(((0.9888092671307139)GLOB(NULL))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '516860268 sz=-1332145388 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '0 0 sz=-2023584736 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=-1471689763');
+DELETE FROM sqlite_stat1 WHERE '476012846';
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((+ ('1Q')))IS(((((x'2c46e9aa')AND(NULL)))OR('QhAJ|Bd'))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE 0.06834291181382857 COLLATE RTRIM;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '0 0 noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((NULL, x'', '')) NOT BETWEEN (((NULL IN ('5Y0')), ((0.4591466453612597)-('')), -1.471689763E9 COLLATE BINARY)) AND ((CAST(0.4072321117356471 AS INTEGER), ((('0.8064847503236109', x'c34e', x'', x'', 'x询	'))>(('8', x'', '-1643057655', 0.35707437836045286, x'75f7'))), ((((-550421548)OR(0.7569355854577791)))AND('쯝C')))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-853574270 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '0 2 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE TYPEOF(DISTINCT load_extension(NULL, x''));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-760418470 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '1935886423 sz=-425011643 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '2 unordered');
+DELETE FROM sqlite_stat1 WHERE ((NOT ('FewzO0Mg*')) IN ());
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '');
+DELETE FROM sqlite_stat1 WHERE ((((237094941)<<(-1016861364)))OR(COALESCE(0.8183684323682691, NULL)));
+DELETE FROM sqlite_stat1 WHERE CASE ((x'')OR(x'219254a4'))  WHEN CAST(0.8263817473026713 AS REAL) THEN 0Xffffffff88e548e9 COLLATE RTRIM END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 sz=1703850474 unordered');
+DELETE FROM sqlite_stat1 WHERE json_array_length(TYPEOF(0xffffffff82c756cc), ((x'')-(0.052513052004079186)));
+DELETE FROM sqlite_stat1 WHERE (~ (((0xffffffff8d0f429c)+(x''))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=957596246 noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE SUBSTR(x'a925' COLLATE NOCASE, ((x'') ISNULL));
+DELETE FROM sqlite_stat1 WHERE LENGTH(TRIM('', '-1903521771'));
+DELETE FROM sqlite_stat1 WHERE (('1470750809' COLLATE NOCASE) NOT BETWEEN (((x'02a2')<>(0.3107338594545018))) AND (CAST('1736597792' AS REAL)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=50156835 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-898415492 sz=-1697437022 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 sz=-1096851251 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '0 -520746421 noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((((x'7969')OR(x'2494')))AND('673782780')))<>(((((0.5237551818339963)AND(-415328389)))AND('1373341265'))));
+DELETE FROM sqlite_stat1 WHERE 0Xffffffffcd0231cc;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=-300906414');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((NOT (-160823035)))IS(((((((((((((x'')AND(0.023414511189730036)))AND(NULL)))AND('ZZ')))AND(1069278413)))AND(0Xffffffff8e8a9015)))AND(x'408a35f9'))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((((((('-278469377' IN ('R}')))OR(('2003355824' IN ()))))OR((((NULL)) BETWEEN (('1005948928')) AND ((0.35945090600052454))))))AND((('-507810622')||('WYqi')))))OR(('-763950094' IN ())));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-734095843 noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-543577297');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '0 sz=1188642871');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=2063307977');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=1212580367 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=378893505');
+DELETE FROM sqlite_stat1 WHERE ((CAST(0.14456556922247765 AS NUMERIC)) NOT BETWEEN ('-396466527' COLLATE NOCASE) AND (UNLIKELY(0x2c287f90)));
+DELETE FROM sqlite_stat1 WHERE ((x'' COLLATE RTRIM)||(((0X6d070c88)IS NOT(NULL))));
+DELETE FROM sqlite_stat1 WHERE ((('-641792648' IN ('')))<<(0.5740594293435334));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=1829178504 noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((x'' COLLATE RTRIM)LIKE((((NULL, 0.8958451250157108, '0.3326826399070083')) BETWEEN (('1507948895', 0.30747308913460125, NULL)) AND ((0.22226107649113291, NULL, NULL)))));
+DELETE FROM sqlite_stat1 WHERE (((LIKELIHOOD('K~1\nD9', 0.035362514115773847)))<=(((('\n敔') IS TRUE))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-887020739 noskipscan');
+DELETE FROM sqlite_stat1 WHERE (- ((NOT ('mtVMb,[0'))));
+DELETE FROM sqlite_stat1 WHERE ((((((((((-1.897478342E9)AND(x'b906')))AND(0.48020618778909274)))AND(0Xffffffffd34d3bc8)))AND(x''))) IS TRUE);
+DELETE FROM sqlite_stat1 WHERE (('T1kV<g') NOT BETWEEN ('1451730274') AND (x'')) COLLATE NOCASE;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-1351885961 -193355218');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 sz=727614054 noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((((((CAST(x'' AS NUMERIC))AND(CAST(x'4fdf' AS TEXT))))OR(' +' COLLATE NOCASE)))AND((0.6597576700086367 IN ()))))AND((+ ('-1341507682'))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (+ (LIKELY('-2096189397')));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-866396472 0 sz=-551795115');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-1723410124 unordered');
+DELETE FROM sqlite_stat1 WHERE 'HZJY~';
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((('87866351')) NOT BETWEEN ((NULL)) AND (('젙H'))))GLOB(CAST(x'345ff355' AS REAL)));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 sz=-160823035 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE '-29699062';
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=894148383');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '1393521049 sz=-1663142885 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((0.02801321135488677)) NOT BETWEEN ((CAST('_Yusy0lB' AS REAL))) AND (((0.08713213182180679 IN ()))));
+DELETE FROM sqlite_stat1 WHERE ((((0.5827164343839188) NOT BETWEEN (NULL) AND (NULL))) ISNULL);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((CAST(NULL AS REAL)) ISNULL);
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((0.6448883212020848 COLLATE RTRIM, NULL COLLATE NOCASE, (((-1471689763)) NOT BETWEEN ((x'1d82')) AND ((0X3a199c2a)))))>=(((0.0264288765289884 IN ()), (('J5<') NOTNULL), SQLITE_COMPILEOPTION_USED(NULL))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '-1447808147 unordered');
+DELETE FROM sqlite_stat1 WHERE (((((((((NOT ('e')))AND(((((NULL)OR(x'')))AND(x'5624')))))AND((~ (NULL)))))AND(((-2.78469377E8)-(x'')))))AND(((x'')*(x'6d3d'))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((x'ff17'))>((CAST(NULL AS BLOB))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '2 sz=126303871');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1256082093 unordered');
+DELETE FROM sqlite_stat1 WHERE CAST(((x'') IS TRUE) AS BLOB);
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (+ ((~ ('-1518962188'))));
+DELETE FROM sqlite_stat1 WHERE (((((NOT (x'')))OR(CAST(-743059766 AS REAL))))AND(CASE -4.25011643E8  WHEN x'' THEN NULL WHEN NULL THEN 0.18830213049006428 WHEN x'' THEN 0Xffffffffaf125c16 END));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-805620043 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((NULL) BETWEEN (1382190991) AND (0.8262008656749851))) ISNULL);
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE '0.9888092671307139';
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((CASE ''  WHEN x'' THEN 1170905352 WHEN '687748598' THEN x'' WHEN x'' THEN 5.19541472E8 END))!=(((((0.1709301785902516)) BETWEEN ((NULL)) AND ((0.18016644250787783))))));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=197386907 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-487656857 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=296659332 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-1706744538 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '696757918 0 sz=1946648737');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (NOT (x''));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CASE WHEN CASE 0xfffffffffaca829b  WHEN x'' THEN NULL END THEN ((0.8669108745968358) NOT BETWEEN (-237677152) AND (0xffffffffee0194df)) WHEN (~ (NULL)) THEN (~ (-763950094)) WHEN (((x'', NULL, '', 0.562684860663869, 0.4554340435732007, '-2114187705', -279565750)) BETWEEN ((NULL, 642812296, '-2064413811', '602650084', 0.598889711544196, '-667605545', x'')) AND (('F꣌4p\&k', NULL, NULL, x'', '쭫a', x'', ''))) THEN ((x'')*('BJ?')) ELSE NULL COLLATE NOCASE END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-805620043 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE CAST(((x'1713')=('')) AS TEXT);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1776887137 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '0 sz=-844907340 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-1332145388 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-29699062 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '2 sz=-869324537 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '2 unordered');
+DELETE FROM sqlite_stat1 WHERE CAST((('-54700115') IS TRUE) AS TEXT);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-730828764 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '0 unordered');
+DELETE FROM sqlite_stat1 WHERE ((((((NULL)*(x'')))AND(CAST(x'cede' AS REAL))))OR((((x'', x'', -279565750)) BETWEEN (('', NULL, x'')) AND (('', '1905051016', '-1556223704')))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=138792614');
+DELETE FROM sqlite_stat1 WHERE json((NOT (-6.41792648E8)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '2 2 sz=2142342058');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((CASE WHEN 0xffffffffdb6bf749 THEN x'' ELSE NULL END)<<(((NULL) IS TRUE)));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '-1863096977 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-2069468935 noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((CASE WHEN NULL THEN x'1df7' END) BETWEEN ((x'' IN (NULL, '213616074'))) AND ((('x>') IS FALSE)));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1223268953 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=1053547765 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '2 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-769577775');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-1263828907 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '-429271710 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-1435143018');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '-84350789 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=1074021292 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((NULL) IS FALSE))||((NULL IN ())));
+DELETE FROM sqlite_stat1 WHERE ((LTRIM('-1592953633'))||((('-1928379748')AND(-655981521))));
+DELETE FROM sqlite_stat1 WHERE (- (PRINTF(0.23152084193568234)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1704283615 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' noskipscan');
+DELETE FROM sqlite_stat1 WHERE (~ (('W^gx' IN ())));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '1981047683 1992827198 sz=-966130350 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-459451108');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=1181802154 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-414236784 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((('_YUSY0LB') NOT BETWEEN (NULL) AND (0.6028584154569064)))=((('-1074556078')<(''))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=373735922 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1920738560 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((x'2b7a') BETWEEN (NULL) AND (0.017079593677151617)))<=(0.12047918630701293 COLLATE BINARY));
+DELETE FROM sqlite_stat1 WHERE (((x''))<(((NULL IN (NULL)))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=371141565 unordered');
+DELETE FROM sqlite_stat1 WHERE ((((((0.46776186395953645)<=('n9^xHg[')))OR(((NULL)=(x'')))))AND(('됨V5h' IN (x''))));
+DELETE FROM sqlite_stat1 WHERE (- (NULL)) COLLATE RTRIM;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE json_insert(((x'')>(0.09957617734756008)), (('s.㚵X4*') IS TRUE), CAST(x'ad47' AS TEXT), ((x'1252') BETWEEN (-1899339874) AND ('567201036')), (('0.9715255565307547') NOT BETWEEN (x'7370') AND (x'67c4')));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '-1145768609 0 sz=-6702547 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=1436266964 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1271724167');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '-1824197653 0 sz=-1826332546 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1980917753');
+DELETE FROM sqlite_stat1 WHERE RTRIM((NOT (x'')));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (('-29180254' COLLATE RTRIM) NOT BETWEEN (((NULL) IS FALSE)) AND (CASE WHEN x'cd70' THEN 0.7890266910311926 ELSE NULL END));
+DELETE FROM sqlite_stat1 WHERE ((LIKELIHOOD(x'', 0.35656088629418536))GLOB(LIKELIHOOD(x'', 0.8387046472678147)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=2019305730 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '0 unordered');
+DELETE FROM sqlite_stat1 WHERE ((x'' COLLATE RTRIM) IS FALSE);
+DELETE FROM sqlite_stat1 WHERE ((NULL COLLATE BINARY) BETWEEN (((0.1257450455595034) NOT NULL)) AND (((((((((0.20304392888309408)OR(-1060857924)))OR(0X173c695b)))AND(0.4035949989319554)))AND(NULL))));
+DELETE FROM sqlite_stat1 WHERE (- (((x'6590')&(x''))));
+DELETE FROM sqlite_stat1 WHERE CAST(CASE WHEN x'0d3f' THEN x'' END AS TEXT);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '2 sz=-145925574 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1646440545');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 0 sz=-253224302 unordered');
+DELETE FROM sqlite_stat1 WHERE ((((((NULL) ISNULL))AND(((((NULL)OR(x'cdcd')))OR(x'62bb')))))OR((0xe21c81d IN ())));
+DELETE FROM sqlite_stat1 WHERE (((('-145925574') NOT BETWEEN (0.1952556263438726) AND (NULL))) NOT BETWEEN ('1692702059' COLLATE RTRIM) AND (CAST(1.690054024E9 AS NUMERIC)));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CAST('460419723' AS NUMERIC);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '-1925405324 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((CASE '.<fz2]xR'  WHEN '-1748529401' THEN NULL END) IS FALSE);
+DELETE FROM sqlite_stat1 WHERE ((UPPER(NULL)) NOT BETWEEN ((x'5f84' IN (-2064413811, '-301886241'))) AND ((0xfffffffffe90cf01 IN ())));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-641792648 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '2 sz=-1246168345 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '');
+DELETE FROM sqlite_stat1 WHERE UPPER(DISTINCT (((x''))<=(('1520124195'))));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=702987988 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=714004923 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '');
+DELETE FROM sqlite_stat1 WHERE ((((((((0.24605202269610438 COLLATE NOCASE)AND(((0.2204323788021405)AND(x'')))))OR('EA')))OR(((NULL)||(0.14578852977799417)))))AND((('''W螘Ep_') NOT BETWEEN ('IAgwHTH') AND (NULL))));
+DELETE FROM sqlite_stat1 WHERE (((('-2064413811')AND('')))AND('\r/i)i௲?.퇆')) COLLATE NOCASE;
+DELETE FROM sqlite_stat1 WHERE CASE WHEN CASE '0.9007711438281678'  WHEN 0.9442922417687123 THEN '/牲' WHEN NULL THEN 'JZc&4' WHEN '1616659673' THEN '-2096189397' ELSE '䁦u索阆BsZṼ0' END THEN (('') ISNULL) END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CASE ((x'') IS TRUE)  WHEN '_*FUf뿐' THEN 0.8131925982871367 COLLATE NOCASE ELSE CAST(NULL AS BLOB) END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '752943923 unordered');
+DELETE FROM sqlite_stat1 WHERE ((CHANGES()) NOT BETWEEN (0.9623951988875213 COLLATE BINARY) AND ((~ (0.6660796430750514))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-785292618 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1788989187 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1225334996 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered');
+DELETE FROM sqlite_stat1 WHERE (((('0.28061733110961595')%(x''))) NOT BETWEEN (((-404693499)-(0.20842715875057227))) AND ((((''))<(('%_e')))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '1214841670 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '1035394092 sz=-87391589 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=1005948928');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' noskipscan');
+DELETE FROM sqlite_stat1 WHERE CASE WHEN 0.6534025222896178 THEN (((NULL, x'6d1e6639', 0.9655782165902713)) BETWEEN (('0.6865134162966156', NULL, NULL)) AND ((0.8573566863490735, NULL, 0.5670240721950104))) WHEN (NOT (1449634021)) THEN '619157353' COLLATE NOCASE WHEN ((0xffffffffb5e160ec) IS TRUE) THEN ((x'd9a0') NOT BETWEEN (NULL) AND (NULL)) END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '-7148270 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=238689163 noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((((((((NULL)|(NULL)))OR((('')=(-8.05620043E8)))))AND((((0.607228725894148)) BETWEEN ((NULL)) AND ((-19586856))))))OR(CAST(NULL AS TEXT))))OR((('8 {') IS TRUE)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '0 -364704919 sz=-1650184202 noskipscan');
+DELETE FROM sqlite_stat1 WHERE CAST(((NULL) NOTNULL) AS NUMERIC);
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+DELETE FROM sqlite_stat1 WHERE UNLIKELY(((-1.077815468E9) NOT BETWEEN (NULL) AND (x'')));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-165507426 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((x'')+('W>')))|((NULL IN ('584100148'))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '-1843819070 1837660836 sz=-1234921325 unordered');
+DELETE FROM sqlite_stat1 WHERE ((((0.9736482337590424) ISNULL)) IS TRUE);
+DELETE FROM sqlite_stat1 WHERE (NOT ((0.7169993622534354 IN ())));
+DELETE FROM sqlite_stat1 WHERE CASE (((0.731617690150711, '0.16337584784942483', NULL)) BETWEEN ((0.5609440737189716, x'f107', x'')) AND (('-455071350', NULL, NULL)))  WHEN 0.7620772472491018 THEN LTRIM(x'', x'81f9') WHEN LIKE(NULL, NULL) THEN CAST(0Xffffffff93e241cf AS INTEGER) WHEN ((0.49860281240808546)%(x'')) THEN ((852323454) BETWEEN (0xffffffffcffb36b5) AND (NULL)) END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=814740243 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-1833285070 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=639673666 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((~ (NULL)))/(x''));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '692816397 sz=-300906414 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((UPPER(NULL)) BETWEEN (0.4126521983722322) AND (((x'') IS TRUE)));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE NULL;
+DELETE FROM sqlite_stat1 WHERE x'';
+DELETE FROM sqlite_stat1 WHERE NULL;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((NOT (0.8624149788447814)))<((+ (''))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((0.36585668138039973) NOT NULL))LIKE(((0.08024640918474002)LIKE(0.6194948849661878))));
+DELETE FROM sqlite_stat1 WHERE COALESCE((('')|(x'4edb')), ((((((((0.8800036830819541)AND('(p')))AND('-7148270')))AND(0x360277c4)))AND('-984506700')));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-1921819570 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CAST(NULLIF('hzjy~', 0.5882168369633746) AS INTEGER);
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CAST(((NULL)<('')) AS NUMERIC);
+DELETE FROM sqlite_stat1 WHERE CAST(load_extension(NULL, 0Xffffffff8b01a0e7) AS TEXT);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (NOT (((0.5111358624723855)AND(0xffffffffdcad02ff))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CASE (((NULL)) NOT BETWEEN ((0.7547474071934104)) AND ((x'5c8f')))  WHEN (NOT ('')) THEN '*뫽-_\n' WHEN CAST('F_' AS BLOB) THEN ((0.08950925629567485) IS TRUE) WHEN NULL THEN (('풪')<(NULL)) END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=1120924740 unordered');
+DELETE FROM sqlite_stat1 WHERE (((x'' IN ())) BETWEEN ('0.5882168369633746' COLLATE RTRIM) AND (((0.1606534221256224)IS NOT('#'))));
+DELETE FROM sqlite_stat1 WHERE ((((2012243429) NOTNULL)) BETWEEN ((- (NULL))) AND (('' IN ())));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((((NULL IN ()))AND(0.8054040092901379)))AND(NULL COLLATE RTRIM));
+DELETE FROM sqlite_stat1 WHERE CAST(1391713231 COLLATE BINARY AS INTEGER);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '2 0 unordered');
+DELETE FROM sqlite_stat1 WHERE ((CASE 0xffffffffe056676c  WHEN '-1e500' THEN -1.45925574E8 ELSE 0X3f5fb254 END)OR(LIKELY(0.11450864144237416)));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((((NULL)) NOT BETWEEN ((NULL)) AND ((x''))))+(((x'')<=('eAC铟'))));
+DELETE FROM sqlite_stat1 WHERE ((-1776887137 COLLATE RTRIM)<=('Y('));
+DELETE FROM sqlite_stat1 WHERE CASE WHEN CAST(NULL AS INTEGER) THEN ((x'f1a6')|(x'')) WHEN ((-279565750)>('')) THEN 0.8384662558212406 WHEN CAST(0.6847461920273119 AS BLOB) THEN (~ (NULL)) ELSE (((('#Aᨑ8c掃p')AND(0.1638912721149699)))AND(NULL)) END;
+DELETE FROM sqlite_stat1 WHERE '664828533';
+DELETE FROM sqlite_stat1 WHERE ((((((((((((-300906414)OR('')))OR('-1578855234')))OR(x'8184')))AND('')))OR(((x'16ee')!=(0.15984812956382166)))))OR((('')>>('-1'))));
+DELETE FROM sqlite_stat1 WHERE ((((((NULL)AND('1289319272')))OR('-301886241'))) NOT BETWEEN ((((0.8303443154436575, 'l綂', NULL))<((x'', 0x6fecf8f9, '#0u\f')))) AND (((0.9874208741720489)/(0x2900b16))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '-625495449 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=-659459746 unordered');
+DELETE FROM sqlite_stat1 WHERE (((~ (0.7730480834184893)))<=(rtreenode('', '1212580367')));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '2 sz=-1374166992 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '2');
+DELETE FROM sqlite_stat1 WHERE (- (0.6266856010268572)) COLLATE BINARY;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((x'' IN ())) NOTNULL);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '');
+DELETE FROM sqlite_stat1 WHERE ((((NULL)/('h	')))>>((('7)')=(0.365202585312289))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '1730488471 0 sz=723964607');
+DELETE FROM sqlite_stat1 WHERE (((((0.018850943650421947)) BETWEEN ((x'')) AND ((0xfffffffff66a0905))))>(((0.174388035169586) BETWEEN (NULL) AND (0.6144639658310204))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-763950094 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE CASE WHEN CASE '9K#'  WHEN '-730357627' THEN x'6ca2' ELSE 'dx掃6g' END THEN ((((0.9751978127461275)AND('~vA4%Nz2C')))OR(0x55566f0a)) END;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((('0.6448883212020848')AND('F')))OR(1.520124195E9)) COLLATE RTRIM;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-2112270190');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-1464510354 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((65041860) BETWEEN (x'eeddfa63') AND ('1025231071')) IN ());
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (MAX(0.5769217797564904, x'2d79', 0.15095382897148513, 0x76c8213e) IN ());
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-38416326 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((((0xa4812f9)LIKE(x'')))OR(LIKELIHOOD(DISTINCT -4.15328389E8, 0.39384888590924416))))OR((((('-1730382948')OR(0.5210161644166251)))OR('1690054024'))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ('1095267978' IN ()) COLLATE BINARY;
+DELETE FROM sqlite_stat1 WHERE ((((x'e30d')>=('FP]')))<=((((('x')AND(NULL)))AND(NULL))));
+DELETE FROM sqlite_stat1 WHERE (((CASE NULL  WHEN NULL THEN 0.9826246306923287 ELSE '-1709500556' END, (+ (x'')), (NOT (x''))))=(((-1158175278 IN (0.909529215850753)), ((0x4148768a) NOT BETWEEN (NULL) AND ('')), NULL COLLATE RTRIM)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1820368466');
+DELETE FROM sqlite_stat1 WHERE ((((x'0eda')AND(0xffffffffc9f69f96)))OR('-2064413811'));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 sz=-1738444996');
+DELETE FROM sqlite_stat1 WHERE (((('')/(''))) BETWEEN (((NULL)AND(NULL))) AND (((((-1660388545)AND(x'')))AND('-429271710'))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1335706620 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=1389907804');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((((((((x'') BETWEEN (0.5117757826491233) AND (x'')))OR(((-256004660) BETWEEN ('-1525191389') AND ('')))))OR(0Xffffffffa06e48b2)))AND(NULL COLLATE NOCASE)))AND((('') NOTNULL)));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=692500254 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((-113756274))>((-384538529))) COLLATE NOCASE COLLATE RTRIM;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '-1650786850 sz=1341412882 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-160823035 -429271710 -1950035675 0 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((('zy') IS TRUE) IN ());
+DELETE FROM sqlite_stat1 WHERE ((CAST(0.9616288133228633 AS NUMERIC))OR(((1.658246314E9) NOT BETWEEN ('701466383') AND (NULL))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CAST((- ('-887020739')) AS INTEGER);
+DELETE FROM sqlite_stat1 WHERE ((HEX('-160823035'))>(((6.42812296E8)/(0Xffffffffef8c53d6))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-429271710 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=-28802965 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE '[舏쳚*8ov渚3';
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=653549805 noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((NULL) IS FALSE))IS NOT((-8.7391589E7 IN ())));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '764992541 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CASE ABS(DISTINCT NULL)  WHEN (x'' IN ('!i', 0.29023018407915113)) THEN (0.8534146578312621 IN ()) END;
+DELETE FROM sqlite_stat1 WHERE (((((((0.7467671820358156, 3.90356846E8, 1293339249))>=((0.4563276984558966, 0.5433679357994251, NULL))))AND((0.28061733110961595 IN ()))))OR((- ('-1703720151'))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '814740243 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '-853574270 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((('-425011643', -12252590, 0.7779395262607608))!=(('', '-858714809', '998165008'))) IN ());
+DELETE FROM sqlite_stat1 WHERE ((((CASE WHEN x'' THEN -1592953633 ELSE NULL END)AND(CAST(0.76173439613025 AS INTEGER))))AND(0xffffffffb8abc28f));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE NULL;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '301564549');
+DELETE FROM sqlite_stat1 WHERE 0.733147888083944;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE -1074063115 COLLATE RTRIM;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=1754720238');
+DELETE FROM sqlite_stat1 WHERE ((((0X5521f5f0) ISNULL))LIKE(((((NULL)AND(NULL)))OR('-862193179'))));
+DELETE FROM sqlite_stat1 WHERE (((((((((('-29699062')OR(1.451730274E9)))OR(NULL)))AND(x'')))AND('i^'))) IS TRUE);
+DELETE FROM sqlite_stat1 WHERE UNLIKELY(((0.5063736493740061)OR(NULL)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((x'')) BETWEEN ((CASE ''  WHEN x'9619' THEN x'' END)) AND ((((0.6029030727153417) BETWEEN (0x6e629c21) AND (NULL)))));
+DELETE FROM sqlite_stat1 WHERE LOWER((- (NULL)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=592213935 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '');
+DELETE FROM sqlite_stat1 WHERE (CAST(x'' AS INTEGER) IN ());
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-970724759 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 unordered');
+DELETE FROM sqlite_stat1 WHERE (((('oP2줏')&('s?␤9'))) BETWEEN (((x'')AND(0.6328452805326874))) AND (x'9c33'));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=1813412922 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '867037944 2 sz=-1638558444 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((0X2a631f24) IS TRUE))/(-1705383067 COLLATE BINARY));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '1570108745 0 sz=1899139983');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((-783690611)<=('-1745931366'))) IS TRUE);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1421296156');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((((((('')AND(0xffffffffdcbd2297)))AND('tTxAzO')))AND((((('-30000424')AND('0.3543874001573485')))OR('')))))AND((- (-1525191389))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '1436863996 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-530537819 sz=8366171 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((((0x69fe32eb, 'F䄣\nTs{H%', '130217573')) NOT BETWEEN (('', '-1528445827', NULL)) AND (('RM', 0.5018321578838787, x''))))<((NOT (1290776526))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '2048276659 sz=-381569040');
+DELETE FROM sqlite_stat1 WHERE (~ ((((NULL)) NOT BETWEEN (('')) AND ((x'')))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=780351568 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '0 sz=1542522442 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '2 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CAST('1063236180' COLLATE RTRIM AS BLOB);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=213768668 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1665275436');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '');
+DELETE FROM sqlite_stat1 WHERE ((('-160823035')) BETWEEN (((NULL IN ()))) AND ((CAST(0X2f6242f4 AS BLOB))));
+DELETE FROM sqlite_stat1 WHERE ((4.76012846E8) ISNULL) COLLATE NOCASE;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '0 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((NOT (NULL))) NOTNULL);
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((((NULL)OR(x'')))OR('-1241164744')) IN ('iF0S<' COLLATE NOCASE, CAST(x'' AS NUMERIC)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=198386238 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=-1036460451');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((((((CASE '-76292838'  WHEN NULL THEN x'' ELSE -617666789 END)OR(HEX('-1703720151'))))AND(HEX(DISTINCT ''))))AND(((x'9c23')=('iU')))))AND(CASE WHEN x'' THEN '-1091572936' ELSE x'' END));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((x'') NOT BETWEEN ('N뼈ZTBL') AND ('P\'))) IS TRUE);
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '113341105 sz=-1077815468 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=794422958 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (~ (-1.243520788E9 COLLATE RTRIM));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=637757299 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '2038123876 sz=-726327778 noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((0.36932908556486976) ISNULL) COLLATE NOCASE;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '1882202395 540615827 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '237094941 -1375909820 sz=673838694 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered');
+DELETE FROM sqlite_stat1 WHERE (- (((0.705928195843438) NOT BETWEEN (0.9200516143556763) AND (NULL))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (~ (CASE x''  WHEN '1061507943' THEN 0.15538451510052997 ELSE '545301869' END));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((((((CASE WHEN 0.7576958296192823 THEN NULL ELSE 9.11383267E8 END)OR((('-2010158784') ISNULL))))OR((('2131260399')GLOB('<3	\r١')))))AND(LIKELY(NULL))))OR(0.411716588322279 COLLATE RTRIM));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((((((((0.6469410493969405)AND('0.5142986569962151')))AND(NULL)))AND(0X7cbd9a1f)))OR(NULL)))IS NOT(((((((((((((0.12389429500748961)OR('Vru+')))OR(x'')))OR(0Xffffffffb261c819)))AND('u[]Ef	')))OR(1.520124195E9)))OR(0.8676541837064842))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((NULL)%(0x312370a0)) COLLATE RTRIM;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=807604537 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE CASE ((0.7488137419688407) NOT BETWEEN (0Xffffffffc1b533e7) AND (1264050777))  WHEN (((-513024790))<>(('wynJN^䡍h'))) THEN ((NULL)GLOB('711139108')) WHEN 0.5789907347510562 COLLATE NOCASE THEN x'' COLLATE RTRIM WHEN ((NULL) IS FALSE) THEN ((0.7267799942672597)>('0.1638912721149699')) ELSE CAST('0V(>5礘5' AS TEXT) END;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '440717427 sz=1947837054');
+DELETE FROM sqlite_stat1 WHERE 'ꑖ[聸t/\n0Jৰ';
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((('g&<') NOT BETWEEN ('C/ h') AND (NULL)))<<((('-763950094') ISNULL)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-1002131306 noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=682917758 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '1040557114 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-1110753943');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-415328389 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-1491697959 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=93118495');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1892983918 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=1813412922');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=1981047683');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '-872240798 sz=-1045089305 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1369269580 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-471866129 noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (- (((1358166533) ISNULL)));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 sz=385103254 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=2129880404');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '711139108 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=723964607 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ('-1900122380' IN ());
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-87391589 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' noskipscan');
+DELETE FROM sqlite_stat1 WHERE CAST((NULL IN ()) AS TEXT);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-529643859');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1661634610 noskipscan');
+DELETE FROM sqlite_stat1 WHERE (- ((((NULL))<>(('f')))));
+DELETE FROM sqlite_stat1 WHERE NULL COLLATE BINARY;
+DELETE FROM sqlite_stat1 WHERE (x'' COLLATE BINARY IN ());
+DELETE FROM sqlite_stat1 WHERE CASE WHEN ((NULL)>(0.04924203277863337)) THEN 0.2132004777013563 WHEN ((0.4077088563431259)<=(NULL)) THEN CASE WHEN '-1125308529' THEN x'a4ae' WHEN '%颲Z|uy' THEN 0.6440782890573203 WHEN x'' THEN x'' WHEN '687748598' THEN x'' WHEN 0.7066510708761733 THEN NULL ELSE x'' END WHEN CASE WHEN 0.4076788133187752 THEN '1520124195' WHEN NULL THEN '1806936520' WHEN x'2f84' THEN NULL ELSE -1.243520788E9 END THEN NULLIF(DISTINCT 1829178504, NULL) WHEN ((0.45041752191354734) ISNULL) THEN ((('-1703720151'))<((NULL))) WHEN 0X77b5ef74 COLLATE RTRIM THEN x'455d' END;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((CASE x''  WHEN NULL THEN 1011583506 WHEN NULL THEN '\rS0' WHEN NULL THEN 0.4089261972256756 ELSE NULL END)OR(UNLIKELY(0.4639270483280902))))OR((- ('5{'))));
+DELETE FROM sqlite_stat1 WHERE ((((ROUND(NULL, x'61a9'))OR((('-I') NOT BETWEEN ('1905051016') AND (NULL)))))OR((('-401150515') NOT NULL)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '0 sz=911383267 noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((IFNULL(DISTINCT x'', x''))OR(((NULL)/('b')))))OR(((x'') ISNULL)));
+DELETE FROM sqlite_stat1 WHERE (('\nD&') NOT BETWEEN (((0.8877927328368582) NOT BETWEEN ('') AND ('1603486724'))) AND (NULLIF(DISTINCT 0X26508988, 0.4867136503299192)));
+DELETE FROM sqlite_stat1 WHERE CASE WHEN 0.06625503780523168 COLLATE BINARY THEN NULL COLLATE RTRIM WHEN LIKELY('oJ.gjT5') THEN (0.07884434395763329 IN ('')) WHEN 0.3250664831385274 COLLATE NOCASE THEN (((-2.7164468E7))>=((0.36631425404142126))) WHEN CASE NULL  WHEN x'5ce60ad2' THEN 0.2850146389103073 END THEN CASE '>v'  WHEN NULL THEN NULL END WHEN CASE WHEN NULL THEN 'p&-TK<Hrp' WHEN '-1271834080' THEN 2.37094941E8 WHEN x'87bd345b8e5a' THEN x'5226' END THEN (0.4824988902717432 IN ()) ELSE '' COLLATE NOCASE END;
+DELETE FROM sqlite_stat1 WHERE CAST(CASE WHEN '-471784240' THEN '687748598' END AS NUMERIC);
+DELETE FROM sqlite_stat1 WHERE (('0.9268187418505371') BETWEEN (('-279565750' IN ())) AND (1242566080));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '2 2 noskipscan');
+DELETE FROM sqlite_stat1 WHERE -301886241;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '0 sz=447990937 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE CAST((1.070184887E9 IN ()) AS INTEGER);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-837434110');
+DELETE FROM sqlite_stat1 WHERE ((((-8.5357427E8) NOT BETWEEN (1659515073) AND (-1.592953633E9)))|(CASE NULL  WHEN 0.37945371870494615 THEN x'' WHEN 'rf' THEN '1570317573' WHEN x'3ee8' THEN -1302214631 ELSE NULL END));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 sz=1724501777');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '273861570 335674387 sz=374228895 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=974263506 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CAST('H^(bg5' AS INTEGER);
+DELETE FROM sqlite_stat1 WHERE (- (('' IN ())));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 sz=-1840147932 unordered');
+DELETE FROM sqlite_stat1 WHERE ((x'60c9') NOTNULL);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '-887020739 2 sz=-343593710 noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((NULL) BETWEEN (x'') AND (0.13187082373917647))) NOT BETWEEN (((-417722602) NOT NULL)) AND (((((x'')AND('-402697462')))OR(0X713d4d43))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1426215405 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-1432483232 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-763950094');
+DELETE FROM sqlite_stat1 WHERE CAST(NULL AS REAL) COLLATE BINARY;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '2 0 sz=1979435336 noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CAST(CASE WHEN x'fb81' THEN '-675739256' WHEN x'' THEN 1474336545 WHEN '' THEN '\r' ELSE 0.22199957044491836 END AS INTEGER);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=1655758909');
+DELETE FROM sqlite_stat1 WHERE ABS(((-1.907668149E9) BETWEEN (0.7260744155660818) AND (0.43501963269776955)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-729320034 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=814740243 noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((2.129880404E9) BETWEEN (-6.24010724E8) AND (0.25564347949740385)) COLLATE BINARY;
+DELETE FROM sqlite_stat1 WHERE ((((x''))=(('-1907668149'))) IN ());
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '1040648394 sz=-851929019 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1314935247 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=1557919400 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE RTRIM(0.12415422761882611 COLLATE NOCASE);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=687748598 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '-1470035223 2 sz=516860268 noskipscan');
+DELETE FROM sqlite_stat1 WHERE (+ ((('-810372054') NOT NULL)));
+DELETE FROM sqlite_stat1 WHERE ((((((((CAST(NULL AS NUMERIC))OR(((((((((((((x'2d9c')AND(NULL)))OR(0.17345438576063987)))OR('0.9994607769536152')))OR('-622382987')))OR(0.33491031025955553)))OR('-1449111905')))))OR(x'' COLLATE RTRIM)))OR(((x'')IS NOT(x'')))))OR(((x'') NOTNULL)));
+DELETE FROM sqlite_stat1 WHERE ((((0.8706141950028158) NOT NULL)) IS TRUE);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '-179201393 2 sz=362826181');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=906647632');
+DELETE FROM sqlite_stat1 WHERE (((((0.29107914442635274)>('')), (('Fad^Z[N') BETWEEN (0.7892037644632811) AND (-4.02697462E8)), (((NULL)) BETWEEN ((0X7fffffffffffffff)) AND ((0x3fc9b9b7)))))>(((0.909447314428847 IN ()), x'736c', NULLIF('1813412922', '-1055764838'))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '0 1212580367');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '434058104 -1355659354 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((NULL))<=((((x'')AND(0.7963707211832735)))));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (~ (('692816397' IN ())));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((((0.4287305954478273)AND(0.8030423054798227)))OR(x'')))%(((0.26052257720409167) NOT BETWEEN (x'fe1a') AND ('-425011643'))));
+DELETE FROM sqlite_stat1 WHERE CAST(((NULL)*(x'')) AS BLOB);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-2096189397 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0');
+DELETE FROM sqlite_stat1 WHERE ((NULL COLLATE NOCASE)!=((('#he1.ᩜ') NOT BETWEEN (0.12822597274195413) AND (x'baf8'))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' sz=-1606812731 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=-261000667 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '2 sz=-142693592');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '2 sz=516860268 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (CASE WHEN NULL THEN '466260248' WHEN x'' THEN 0Xffffffffa81109f0 WHEN 0.6305350844331516 THEN x'' END IN ());
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '0 0 sz=519541472 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '');
+DELETE FROM sqlite_stat1 WHERE ((((x'') NOT BETWEEN (NULL) AND (0.9606200838855887)))GLOB(CAST(x'eee2' AS TEXT)));
+DELETE FROM sqlite_stat1 WHERE ((('xsP')) NOT BETWEEN (('~\r?1' COLLATE NOCASE)) AND ((NULL COLLATE RTRIM)));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((((((x'95f5')) BETWEEN ((x'13fe')) AND ((NULL))))OR(NULL COLLATE BINARY)))AND(((x'')>>(x'e648'))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '-347964616 sz=-1028806497 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-1200072648 noskipscan');
+DELETE FROM sqlite_stat1 WHERE (((((((((((NULL)) BETWEEN ((x'')) AND ((0.4266147100027301))))AND(CASE WHEN x'' THEN 0.7019701289127644 END)))OR((('1752975407')>>(x'')))))AND(('' IN ()))))OR(((-291899905)OR('>['))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-1837046303');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=1777770248 unordered');
+DELETE FROM sqlite_stat1 WHERE ((x'ad7a')>(0.8573566863490735));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1479026157');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' noskipscan');
+DELETE FROM sqlite_stat1 WHERE UPPER((~ (x'')));
+DELETE FROM sqlite_stat1 WHERE (((((((0.8754702089838664)AND(x'b0da')))AND('-1993277582'))))==((((((-837434110)OR('minutes')))OR(0.959650331514982)))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered');
+DELETE FROM sqlite_stat1 WHERE CAST(NULL AS BLOB);
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '748303053 1294764488 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((CAST(0.1573344497060163 AS INTEGER)))<((CASE 'jF'  WHEN x'' THEN NULL WHEN NULL THEN NULL WHEN x'' THEN x'' WHEN 'QP' THEN x'd613' WHEN 'Jn[逕' THEN x'' ELSE NULL END)));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-233768828 unordered');
+DELETE FROM sqlite_stat1 WHERE CASE CAST('' AS BLOB)  WHEN (('-1070883749')OR(0.9161626118234643)) THEN (0.5548123418243268 IN ()) ELSE ((NULL)&(NULL)) END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-818309989');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=-311538075 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-346568094 noskipscan');
+DELETE FROM sqlite_stat1 WHERE NULLIF((NOT (0.024941831140039783)), ((NULL)&(1391606210)));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((0.7975360915541009))<((((x'') BETWEEN (NULL) AND ('')))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '-1921826224');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-1910761135');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=2071711480 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '0 sz=-1460117045');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=481348826 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-788430881');
+DELETE FROM sqlite_stat1 WHERE ((((((NULL))>((0.19322882109686523)))))<=(((- ('-1729977341')))));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1063236180 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1746691745 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-1411184755 noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-2056042443 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-992735813 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=-763950094 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((((NULL IN (x'', '900591077')))AND(TRIM(DISTINCT 0.0529582161120522, 0.48901134258041634))))OR(((('kLhOJ >')) BETWEEN ((0.47604438026318363)) AND ((NULL)))));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE IFNULL(DISTINCT (((0.5874324522006494)) NOT BETWEEN ((NULL)) AND ((1813412922))), ('0.9722286372164356' IN (x'', '|J*VR')));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-1553716051 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE '1956561867';
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0');
+DELETE FROM sqlite_stat1 WHERE NULL;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered');
+DELETE FROM sqlite_stat1 WHERE TRIM(CAST('748303053' AS TEXT));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1977637445');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (NULL COLLATE BINARY IN ());
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-2064413811 unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE (x'' COLLATE NOCASE IN (x'4a1b', ((((NULL)OR(0.8316813589002195)))OR(x''))));
+DELETE FROM sqlite_stat1 WHERE HEX(CASE 632939108  WHEN x'' THEN x'bb6f' ELSE x'3757' END);
+DELETE FROM sqlite_stat1 WHERE x'';
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=517441608 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1070184887 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=1903972685 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=-24585346 unordered');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CASE WHEN (('') BETWEEN (x'') AND (0.870867375763794)) THEN MIN(x'', NULL) END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered noskipscan');
+DELETE FROM sqlite_stat1 WHERE CASE WHEN ((NULL) IS FALSE) THEN (((((((('1797349244')AND(x'')))OR(x'89a7')))OR(x'')))AND(x'')) WHEN ((0.6455518720401118) NOT BETWEEN (0xfffffffffa387371) AND (0.9695897908463078)) THEN 0.9861968440131701 COLLATE RTRIM WHEN (((('+齛,?쯝4,Xo')AND('')))OR(x'2782f95d')) THEN (((NULL)) NOT BETWEEN ((0Xffffffffcffb36b5)) AND ((NULL))) WHEN CAST(0.568935121580176 AS NUMERIC) THEN ((NULL) BETWEEN (x'') AND (NULL)) WHEN x'c219' COLLATE RTRIM THEN NULL COLLATE RTRIM END;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=723964607 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '1094782654 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=234845855 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '1054570160 noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((('-507697554')) NOT BETWEEN ((CASE WHEN x'' THEN NULL END)) AND (((~ ('*')))));
+DELETE FROM sqlite_stat1 WHERE 0Xffffffff8de729a5 COLLATE BINARY;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((~ (-652401051))) BETWEEN ((('1796385336') NOT BETWEEN ('-157968105') AND (x''))) AND (STRFTIME(NULL, '', 0.1887434417731969, 1213287429, 'hzjy~')));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '0 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '2 -27164468 0 sz=643823748');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-1649387508');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '1905051016 1436337143 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-1734793829');
+DELETE FROM sqlite_stat1 WHERE CASE WHEN 0.8030896030343421 THEN (('Q#3!') NOT NULL) ELSE ('391255794' IN ('0.43501963269776955')) END;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (- (SUBSTR(NULL, NULL)));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE COALESCE(DISTINCT (- (0Xffffffff96dbeeca)), '-1077815468');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((((('1129867800')AND(-1.518962188E9)))AND(0.2816310971160987))) IS TRUE);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '2 sz=-2094308 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '0 sz=-998018524');
+DELETE FROM sqlite_stat1 WHERE (('1224540373' COLLATE RTRIM)>=((((x'cd54'))>((NULL)))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE CAST((NOT ('V.k\r')) AS BLOB);
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE 'R';
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1160758245');
+DELETE FROM sqlite_stat1 WHERE (('') NOT NULL) COLLATE RTRIM;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=476012846 unordered');
+DELETE FROM sqlite_stat1 WHERE ((highlight(338700694, NULL, 0.40600549823179266, 0x1ecea96c))>>((- (0x4e0b7359))));
+DELETE FROM sqlite_stat1 WHERE ((CAST(x'b574' AS REAL))OR(((x'')*(0X76146383))));
+DELETE FROM sqlite_stat1 WHERE (('' COLLATE BINARY) NOTNULL);
+DELETE FROM sqlite_stat1 WHERE ((('-977T656--4480342015512323743T\rQGI' IN ())) NOTNULL);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', '2 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '1397369266');
+DELETE FROM sqlite_stat1 WHERE (((NOT (x'e33a')))<=(UNLIKELY('|F')));
+DELETE FROM sqlite_stat1 WHERE ((((NULL) IS TRUE))>(((('~5od')) BETWEEN ((NULL)) AND ((-1.45925574E8)))));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', '-1471689763 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '176953553 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 't0', ' noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '');
+DELETE FROM sqlite_stat1 WHERE ((((x'')>('2113110648'))) ISNULL);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' sz=563144382 unordered');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', '');
+DELETE FROM sqlite_stat1 WHERE ((((((((((1.655758909E9) ISNULL))OR(((NULL) BETWEEN ('}sMVQz*') AND ('')))))AND(((x'9780') IS FALSE))))AND(LIKELIHOOD(DISTINCT -1.444611964E9, 0.6159595576380005))))AND((x'' IN ())));
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=229943778');
+DELETE FROM sqlite_stat1 WHERE ABS(((x'')>=(NULL)));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 sz=-1067552724 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=324543633 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '0 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' noskipscan');
+DELETE FROM sqlite_stat1 WHERE ((((((((0.45027888419709405)OR('-1496308699' COLLATE NOCASE)))AND(CAST(0xffffffffe64a39e7 AS TEXT))))AND((((x'')) BETWEEN ((x'')) AND (('-1471689763'))))))OR(((0.1603201075155547) NOT BETWEEN (',J') AND (-337853513))));
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-1806620747 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' sz=-1853504484 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=-566873431');
+DELETE FROM sqlite_stat1 WHERE (~ ((NULL IN ('-1604858384'))));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (((+ (0.803060963750058))) NOTNULL);
+DELETE FROM sqlite_stat1 WHERE (((x'')<=(x'')) IN (SQLITE_COMPILEOPTION_GET('6.N7s7䯿BB'), CASE 0.4719853378219818  WHEN x'' THEN x'a0ca' END));
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((((0.7567288841909275) NOTNULL)) NOTNULL);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=-265417745');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE ((0.9932905487326988)OR(NULL)) COLLATE NOCASE;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE (('~') NOT BETWEEN ('2053388508') AND ('')) COLLATE NOCASE;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '0 107632113');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' sz=1155187262 noskipscan');
+DELETE FROM sqlite_stat1 WHERE CASE WHEN (((NULL))<>(('ꪦ-re'))) THEN (('') NOT BETWEEN (0X2a631f24) AND ('2129880404')) ELSE ('-1341470555' IN ()) END;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=-425011643 noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' noskipscan');
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1;
+DELETE FROM sqlite_stat1 WHERE NULL;
+DELETE FROM sqlite_stat1 WHERE LIKELIHOOD(DISTINCT (- (NULL)), 0.8802228731094429);
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '911383267 sz=-94893789');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', '4 unordered noskipscan');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '1237112300');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'rt1', ' sz=-790890060 unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-1118700226 noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', '296277680 sz=759329699 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 't0', '154475195 sz=1992827198 unordered');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'rt1', ' unordered noskipscan');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=1785643930');
+DELETE FROM sqlite_stat1;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('rt1', 'null', ' unordered');
+DELETE FROM sqlite_stat1 WHERE (((('Qfe[b{hp') NOT BETWEEN (0.733147888083944) AND (x''))) BETWEEN (CAST(NULL AS REAL)) AND (UPPER('-336145581')));
+PRAGMA main.application_id;
+BEGIN DEFERRED TRANSACTION;
+PRAGMA application_id;
+UPDATE OR IGNORE t0 SET c0=0.5087666408212319;
+PRAGMA temp.reverse_unordered_selects = true;
+ANALYZE;
+REINDEX;
+UPDATE OR ABORT t0 SET c0=x'';
+INSERT OR IGNORE INTO t0(c0) VALUES (0.4266147100027301);
+PRAGMA temp.threads;
+VACUUM;
+VACUUM;
+VACUUM main;
+VACUUM temp;
+INSERT OR ABORT INTO t0 VALUES (NULL);
+INSERT OR IGNORE INTO t0 VALUES (x''), (x''), (0.48507063829452035);
+INSERT OR ROLLBACK INTO t0(c0) VALUES (NULL);
+INSERT OR IGNORE INTO rt1(c0, c1, c2) VALUES (39649039, x'', x'62ac');
+ANALYZE sqlite_master;
+BEGIN EXCLUSIVE TRANSACTION;
+CREATE UNIQUE INDEX i89 ON t0((json_object(c0, c0) IN ()) COLLATE NOCASE) WHERE (NOT (LIKELY(c0)));
+CREATE INDEX i89 ON t0(((c0)-(('洣S#' IN ()))));
+BEGIN  TRANSACTION;
+PRAGMA locking_mode;
+REINDEX;
+ROLLBACK TRANSACTION;
+PRAGMA main.journal_size_limit = -1493480076293522893;
+UPDATE rt1 SET c0='0.9722286372164356';
+UPDATE rt1 SET c2=0.513514450841606;
+INSERT OR ABORT INTO t0(c0) VALUES ('nzJJ\Jꕢ');
+END TRANSACTION;
+INSERT OR IGNORE INTO t0(c0) VALUES (0x294b8a0d);
+ANALYZE;
+REINDEX  rt1;
+INSERT OR FAIL INTO t0(c0) VALUES (NULL);
+INSERT OR ROLLBACK INTO t0 VALUES (NULL);
+INSERT OR FAIL INTO t0(c0) VALUES (x''), (0.9469650580807698), (0.6948993245843027);
+INSERT OR IGNORE INTO t0 VALUES (NULL), ('116180694'), (-887020739), (0.8573566863490735), (NULL);
+INSERT OR ROLLBACK INTO rt1(c1) VALUES (x''), ('<'), ('-273579465');
+INSERT OR ROLLBACK INTO t0 VALUES ('2129880404');
+PRAGMA main.cache_spill;
+COMMIT TRANSACTION;
+SELECT rtreecheck('rt1');
+PRAGMA main.checkpoint_fullfsync;
+VACUUM;
+REINDEX RTRIM;
+CREATE TEMPORARY VIEW v0(c0, c1, c2) AS SELECT ALL CAST(CASE rt1.c2  WHEN rt1.c1 THEN t0.c0 ELSE t0.c0 END AS NUMERIC), ((((((rt1.c1)OR(rt1.c2)))AND(rt1.c1)))==(t0.c0)), MIN(((((x'ddb85a42')AND(t0.c0)))OR(rt1.c0))) FROM t0, rt1 WHERE ('0.17601706113216342');
+INSERT OR FAIL INTO t0 VALUES (-329311824);
+UPDATE t0 SET c0=x'5f6d';
+INSERT OR FAIL INTO t0 VALUES (x'3480'), ('-928979363'), (0.8756456454399706) ON CONFLICT(c0) DO NOTHING;
+INSERT OR IGNORE INTO rt1(c0, c2) VALUES (0.46020379782622023, '0.7062447616707577');
+BEGIN  TRANSACTION;
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' unordered noskipscan');
+END TRANSACTION;
+PRAGMA default_cache_size = 374945690;
+REINDEX;
+BEGIN  TRANSACTION;
+ROLLBACK TRANSACTION;
+INSERT OR IGNORE INTO rt1(c0, c1) VALUES (x'', NULL);
+PRAGMA temp.ignore_check_constraints = true;
+UPDATE OR IGNORE t0 SET c0=x'6cb1' WHERE ((CASE t0.c0  WHEN t0.c0 THEN t0.c0 END)<>(1507432540));
+REINDEX  rt1;
+UPDATE OR ABORT rt1 SET (c0)=(0.9801675273281444);
+UPDATE OR IGNORE rt1 SET (c1)=('hzjy~') WHERE CASE ((rt1.c2)IS NOT(rt1.c1))  WHEN UNLIKELY(rt1.c2) THEN ((rt1.c2) BETWEEN (rt1.c2) AND (rt1.c0)) ELSE rt1.c1 END;
+INSERT OR IGNORE INTO rt1(c2, c0, c1) VALUES ('2014067592', 1094782654, x'');
+PRAGMA recursive_triggers = false;
+ANALYZE;
+PRAGMA cache_size = 0;
+COMMIT TRANSACTION;
+BEGIN  TRANSACTION;
+REINDEX  rt1;
+PRAGMA defer_foreign_keys = true;
+SELECT rtreecheck('rt1');
+INSERT OR IGNORE INTO sqlite_stat1 VALUES('t0', 'null', ' sz=-953266179');
+PRAGMA recursive_triggers = false;
+INSERT OR ROLLBACK INTO rt1 VALUES ('/K刓PRUDrn', NULL, 1.095267978E9);
+INSERT OR IGNORE INTO t0(c0) VALUES (0.6287207500828187), (-24963790), (0.5630629423971055);
+INSERT OR IGNORE INTO t0 VALUES (x''), (0.8731992728971917), ('1094782654');
+INSERT OR ROLLBACK INTO rt1(c2, c0, c1) VALUES ('-1592953633', '-624010724', 0.43507617794587117);
+INSERT OR IGNORE INTO t0 VALUES (''), ('-152458394'), ('1905051016');
+INSERT OR REPLACE INTO t0(c0) VALUES (0.8142437714465803);
+INSERT OR IGNORE INTO t0 VALUES (6.82917758E8);
+COMMIT TRANSACTION;
+ROLLBACK TRANSACTION;
+-- SELECT ALL * FROM rt1 INNER JOIN v0 ON ((rt1.c1 COLLATE NOCASE)GLOB(rt1.c1)) WHERE (v0.c0);\n-- count: 7\n-- SELECT SUM(count) FROM (SELECT ((v0.c0) IS TRUE)  as count FROM rt1 INNER JOIN v0 ON ((rt1.c1 COLLATE NOCASE)GLOB(rt1.c1)));\n-- count: 0;
+-- On the database set up by the statements above, the row counts of the following queries mismatch:;
+-- optimized: SELECT ALL * FROM rt1 INNER JOIN v0 ON ((rt1.c1 COLLATE NOCASE)GLOB(rt1.c1)) WHERE (v0.c0);
+-- unoptimized: SELECT SUM(count) FROM (SELECT ((v0.c0) IS TRUE)  as count FROM rt1 INNER JOIN v0 ON ((rt1.c1 COLLATE NOCASE)GLOB(rt1.c1)));
+
+java.lang.AssertionError: CREATE TABLE t0 (c0 BLOB CHECK ( (((CASE WHEN c0 THEN c0 WHEN 0x272e7ced THEN c0 WHEN c0 THEN c0 ELSE c0 END, (~ (c0)), load_extension(c0)))<((((((((((c0)OR(c0)))AND(c0)))OR(c0)))AND(c0)), CASE WHEN c0 THEN c0 ELSE c0 END, 0x272e7ced)))) PRIMARY KEY ON CONFLICT REPLACE );
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 14 more
+--java.lang.AssertionError: CREATE TABLE t0 (c0 BLOB CHECK ( (((CASE WHEN c0 THEN c0 WHEN 0x272e7ced THEN c0 WHEN c0 THEN c0 ELSE c0 END, (~ (c0)), load_extension(c0)))<((((((((((c0)OR(c0)))AND(c0)))OR(c0)))AND(c0)), CASE WHEN c0 THEN c0 ELSE c0 END, 0x272e7ced)))) PRIMARY KEY ON CONFLICT REPLACE );
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+--	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+--	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+--	at org.sqlite.core.DB.throwex(DB.java:1153)
+--	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+--	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+--	at org.sqlite.core.DB.prepare(DB.java:265)
+--	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+--	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+--	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 14 more
+--
+-- Time: 2026/10/06 00:02:57
+-- Database: database5
+-- Database version: 3.54.0
+-- seed value: 3006
+PRAGMA cache_size = 50000;
+PRAGMA temp_store=MEMORY;
+PRAGMA synchronous=off;
+PRAGMA encoding = 'UTF-16';
+
+java.lang.AssertionError: CREATE TABLE IF NOT EXISTS t1 (c0 REAL , c1 TEXT , c2 INTEGER  CHECK ( load_extension(((c2) NOT BETWEEN (c1) AND (c2)), ((((c1)OR(c0)))OR(c2)))));
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 14 more
+--java.lang.AssertionError: CREATE TABLE IF NOT EXISTS t1 (c0 REAL , c1 TEXT , c2 INTEGER  CHECK ( load_extension(((c2) NOT BETWEEN (c1) AND (c2)), ((((c1)OR(c0)))OR(c2)))));
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:199)
+--	at sqlancer.sqlite3.SQLite3Provider.generateDatabase(SQLite3Provider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (unsafe use of load_extension())
+--	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+--	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+--	at org.sqlite.core.DB.throwex(DB.java:1153)
+--	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+--	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+--	at org.sqlite.core.DB.prepare(DB.java:265)
+--	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:55)
+--	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+--	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:44)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 14 more
+--
+-- Time: 2026/10/06 00:05:41
+-- Database: database6
+-- Database version: 3.54.0
+-- seed value: 3007
+PRAGMA cache_size = 50000;
+PRAGMA temp_store=MEMORY;
+PRAGMA synchronous=off;
+CREATE TABLE t0 (c0 INTEGER , c1 INTEGER , c2 INTEGER );
+
+exit code 255, 3600 s

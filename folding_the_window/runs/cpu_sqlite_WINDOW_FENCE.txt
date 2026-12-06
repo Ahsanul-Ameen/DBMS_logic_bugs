@@ -1,0 +1,21 @@
+
+==== window oracle summary (59 s) ====
+       4  sqlite3 FENCE | MISMATCH | SQLancer table / value-distinguishing filter on the partition column
+    2555  sqlite3 FENCE | MISMATCH | designed table / value-distinguishing filter on the partition column
+   77400  sqlite3 FENCE | attempted
+    4043  sqlite3 FENCE | checked: SQLancer table / filter on the window value
+    9935  sqlite3 FENCE | checked: SQLancer table / random predicate on the table's columns
+    5829  sqlite3 FENCE | checked: SQLancer table / value-distinguishing filter on the partition column
+    5154  sqlite3 FENCE | checked: designed table / filter on the window value
+   20730  sqlite3 FENCE | checked: designed table / value-distinguishing filter on the partition column
+   45691  sqlite3 FENCE | compared
+     120  sqlite3 FENCE | ignored (both sides fail)
+     168  sqlite3 FENCE | ignored (error in setup query)
+       2  sqlite3 FENCE | ignored (expected error on one side)
+   20218  sqlite3 FENCE | truth rows 0
+    3173  sqlite3 FENCE | truth rows 1
+    6158  sqlite3 FENCE | truth rows 10+
+   16142  sqlite3 FENCE | truth rows 2-9
+      37  sqlite3 FENCE | FIRST SEEN | SQLancer table / value-distinguishing filter on the partition column
+       0  sqlite3 FENCE | FIRST SEEN | designed table / value-distinguishing filter on the partition column
+exit code 0, 61 s

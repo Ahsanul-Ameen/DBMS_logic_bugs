@@ -1,0 +1,319 @@
+java.lang.AssertionError: ALTER TABLE  ONLY t3 REPLICA IDENTITY NOTHING, SET WITHOUT CLUSTER, ENABLE ROW LEVEL SECURITY, ALTER c0 SET NOT NULL, ALTER c0  TYPE BIT VARYING(153), VALIDATE CONSTRAINT asdf, ALTER c0 DROP EXPRESSION IF EXISTS, ADD CONSTRAINT 㚆 FOREIGN KEY (c0) REFERENCES t4(c0) ON UPDATE SET NULL DEFERRABLE INITIALLY DEFERRED, SET WITHOUT OIDS, OWNER TO CURRENT_USER, ALTER c0  RESET(n_distinct_inherited, n_distinct), ALTER c0 SET STATISTICS 5481, DISABLE ROW LEVEL SECURITY, ALTER c0  SET(n_distinct=-0.1), ALTER c0 DROP DEFAULT, NO FORCE ROW LEVEL SECURITY, FORCE ROW LEVEL SECURITY;
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.StatementExecutor.executeStatements(StatementExecutor.java:70)
+	at sqlancer.postgres.PostgresProvider.prepareTables(PostgresProvider.java:362)
+	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:219)
+	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: ERROR: ALTER action SET WITHOUT CLUSTER cannot be performed on relation "t3"
+  Detail: This operation is not supported for partitioned tables.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2676)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2366)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:356)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:496)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:413)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:333)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:319)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:295)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:290)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 16 more
+--java.lang.AssertionError: ALTER TABLE  ONLY t3 REPLICA IDENTITY NOTHING, SET WITHOUT CLUSTER, ENABLE ROW LEVEL SECURITY, ALTER c0 SET NOT NULL, ALTER c0  TYPE BIT VARYING(153), VALIDATE CONSTRAINT asdf, ALTER c0 DROP EXPRESSION IF EXISTS, ADD CONSTRAINT 㚆 FOREIGN KEY (c0) REFERENCES t4(c0) ON UPDATE SET NULL DEFERRABLE INITIALLY DEFERRED, SET WITHOUT OIDS, OWNER TO CURRENT_USER, ALTER c0  RESET(n_distinct_inherited, n_distinct), ALTER c0 SET STATISTICS 5481, DISABLE ROW LEVEL SECURITY, ALTER c0  SET(n_distinct=-0.1), ALTER c0 DROP DEFAULT, NO FORCE ROW LEVEL SECURITY, FORCE ROW LEVEL SECURITY;
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.StatementExecutor.executeStatements(StatementExecutor.java:70)
+--	at sqlancer.postgres.PostgresProvider.prepareTables(PostgresProvider.java:362)
+--	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:219)
+--	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.postgresql.util.PSQLException: ERROR: ALTER action SET WITHOUT CLUSTER cannot be performed on relation "t3"
+--  Detail: This operation is not supported for partitioned tables.
+--	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2676)
+--	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2366)
+--	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:356)
+--	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:496)
+--	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:413)
+--	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:333)
+--	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:319)
+--	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:295)
+--	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:290)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 16 more
+--
+-- Time: 2026/10/05 22:51:06
+-- Database: w2705442029x0
+-- Database version: 20devel
+-- seed value: 2001
+\c test;
+DROP DATABASE IF EXISTS w2705442029x0;
+CREATE DATABASE w2705442029x0 ;
+\c w2705442029x0;
+CREATE TEMPORARY TABLE IF NOT EXISTS t0(c0 REAL , CHECK((((((((('[208241994,719578408)'::int4range)+('[-1547488379,1581489796]'::int4range)))*((('(1371351874,1752067616]'::int4range)+('[-674224265,-596287039]'::int4range)))))>>((((('(-812779217,131011433]'::int4range)+('[-1917888747,2049422912)'::int4range)))-((('(-1478191696,-122726685]'::int4range)*('(-1532723141,1313647166]'::int4range)))))))AND(FALSE))), UNIQUE(c0), EXCLUDE (c0 float8_bloom_ops DESC NULLS LAST WITH ||) WHERE (FALSE), PRIMARY KEY(c0)) PARTITION BY HASH((inet_same_family('193.234.68.255', '92.221.112.96')), ('104.239.120.118')time_minmax_multi_ops, ((((((((('[-1845845944,-516019131]'::int4range)-('[-2054071796,962171165)'::int4range)))+(range_merge('[-2017425731,-588249356]'::int4range, '[-1023571856,2020184355)'::int4range))))*('(-123582550,-10367608]'::int4range)))+((((((('[-64088557,994954150)'::int4range)+('[-1061768991,34019250)'::int4range)))-((('(-1436171814,71951586]'::int4range)-('[-200210585,362964897)'::int4range)))))*((((('[107643675,1015313791]'::int4range)*('[-1114092417,1489657404)'::int4range)))+((('[-814238049,1587697481)'::int4range)-('[-1033463878,2076911315]'::int4range)))))))))xid8_ops);
+CREATE UNLOGGED TABLE t0(c0 int4range , UNIQUE(c0)) USING heap;
+CREATE UNLOGGED TABLE IF NOT EXISTS t1(LIKE t0);
+CREATE UNLOGGED TABLE t2(LIKE t0);
+CREATE UNLOGGED TABLE IF NOT EXISTS t3(c0 FLOAT  PRIMARY KEY NOT NULL UNIQUE DEFAULT (1.5864842E9), c1 BIT VARYING(332) ) INHERITS(t2) PARTITION BY RANGE(((((((((('[-1977491631,1748048056)'::int4range)*('(-1517822742,1479800220]'::int4range)))*((('[768163335,2035943399)'::int4range)*('(-1321933469,1276717855]'::int4range)))))-(((CAST(t3.c1 AS int4range))*((('(-414948734,1276717855]'::int4range)-('[-36374066,1211939307)'::int4range)))))))+((((((('[-1751996230,2024352564)'::int4range)*('(-849163495,-405800415]'::int4range)))*((('(-1884469736,131011433)'::int4range)+('[-78785451,1754482156)'::int4range)))))+((('(-872021266,1911892638]'::int4range)-((('(219325165,2076738521)'::int4range)*('(-1611914133,1891259291)'::int4range))))))))), ((((((((('(-2004352533,950288312)'::int4range)-('[-303752074,1303743125]'::int4range)))-((('(-1198948628,1815438870)'::int4range)+('[-835808285,-356483739)'::int4range)))))*((((('(-227916442,1837442728)'::int4range)*('[-384573656,894524256]'::int4range)))+((('[-1810666559,1150860181]'::int4range)*('[-910593112,1992902388]'::int4range)))))))*((((((('(1182493734,2037564896]'::int4range)*('[-1092533459,546779645]'::int4range)))*((('(-1578700281,1180177392)'::int4range)*('(-1390304121,-611047945)'::int4range)))))+((((('[-1,957219945]'::int4range)*('[1124552725,1600792236]'::int4range)))+((('(-918577800,800071948]'::int4range)-('[-1535703150,1986973107]'::int4range))))))))), ((((((((('(-679547392,-273197068)'::int4range)+('(-1977491631,765943665)'::int4range)))-((('[934377662,1031633680)'::int4range)+('(725442902,1315947179)'::int4range)))))*((((('[927081298,1963939607)'::int4range)+('[-597198469,1067692159]'::int4range)))*((('[11132574,1441590777]'::int4range)*('[784819136,1182493734)'::int4range)))))))-((((((('[-1089151608,-10367608]'::int4range)-('(-1493537900,950288312]'::int4range)))+((('[-634245785,1247587770)'::int4range)-('(-9223372036854775808,1236142154]'::int4range)))))+((((('[-463066358,1346338584]'::int4range)-('[1090109376,2078109174]'::int4range)))*(range_merge('[1371351874,1851238770]'::int4range, '(-1073117925,-1023571856)'::int4range)))))))));
+CREATE UNLOGGED TABLE IF NOT EXISTS t3(c0 money  UNIQUE, CHECK((CAST(-1.0891516E9 AS MONEY)) BETWEEN SYMMETRIC ((0.56510675)::MONEY) AND ((((((1667241041)/(431025847)))-(((-41716038)-(73570271)))))::MONEY))) PARTITION BY HASH((0.9582405633278929));
+CREATE TEMPORARY TABLE t3(c0 inet ) PARTITION BY HASH((+ (((('3.182.64.16')!=(t3.c0)))::INT))) ON COMMIT DELETE ROWS ;
+CREATE TEMPORARY TABLE t4(LIKE t0);
+CREATE TEMP TABLE IF NOT EXISTS t5(c0 DECIMAL  UNIQUE NOT NULL PRIMARY KEY) INHERITS(t0, t4) PARTITION BY HASH((((((((((B'1111111111111111111111111111111110100110010101111010000111010000')<<(B'1111111111111111111111111111111111110011111101001111001111111111')))&(((B'1010100111100010110110111101101')<<(B'1101111101110001001101110110001')))))#(((((B'111110010011010111110111010010')<<(B'111100110010100011110000101001')))#(((B'110000100100000010111000010011')||(B'1110001001000100101101010101111')))))))#(((((((B'1111111111111111111111111111111111010110101101111101101100001010')<<(B'1111111111111111111111111111111111111111011000011100110110001000')))#(((B'111010111011011101000111100100')#(B'1111000110101111100110000110')))))>>(((((B'1111111111111111111111111111111111111001000101000011110110001000')<<(B'1111111111111111111111111111111110010011000110000111111000111001')))<<(((B'1111111111111111111111111111111110101110110110011010011101000011')#(B'101001101000100111001111001110')))))))))varchar_ops, (((((((((((lower_inf((((('[-2061847876,-1125290389)'::int4range)+('(-893635663,-17770748]'::int4range)))+((('(-1068437326,865366977]'::int4range)-('[-1845845944,-1508405955)'::int4range))))))AND(((((('')||(1771190610)))||(0.33720347)))::BOOLEAN)))AND(NOT ((upper('꒹aZ,+k0얅_') SIMILAR TO upper(''))))))AND(((CAST((('(-1951221223,-1300568101)'::int4range)-('(-1855992057,381205288]'::int4range)) AS VARCHAR))LIKE(CAST(family('242.118.193.2') AS VARCHAR(702)))))))OR(((abbrev('20.134.53.74'))LIKE(CAST(t5.c0 AS VARCHAR))))))AND((((lower(''))||(((B'1001100000110010010101100011111')||(B'1111111111111111111111111111111110001100110100000111000110010100')))) SIMILAR TO (((B'1010000111111000010001111101010')||(B'1111111111111111111111111111111111001111001010100000010100001111')))::VARCHAR(966))))), ('6.174.52.232')xid8_ops) ON COMMIT DELETE ROWS ;
+CREATE TABLE t5(c0 money  PRIMARY KEY CHECK ((((0.7650194)::MONEY)=(t5.c0))) UNIQUE) INHERITS(t3, t0, t4) USING heap WITH (autovacuum_freeze_min_age=474857431, autovacuum_enabled=0, autovacuum_analyze_threshold=1970546845, autovacuum_vacuum_scale_factor=0, autovacuum_freeze_table_age=1094793861);
+CREATE TABLE t5(c0 int4range  NULL DEFAULT ('[-1131899749,317449810)'::int4range) PRIMARY KEY UNIQUE, FOREIGN KEY (c0) REFERENCES t4(c0) ON UPDATE RESTRICT DEFERRABLE INITIALLY IMMEDIATE) INHERITS(t0, t3, t1) USING heap WITH (fillfactor=42);
+CREATE TEMP TABLE IF NOT EXISTS t5(LIKE t2);
+CLUSTER t1;
+CLUSTER t5;
+CLUSTER ;
+DELETE FROM ONLY t3;
+CREATE INDEX i0 ON t2((0.9875039919143188), ('72.21.13.245') ASC) INCLUDE(c0) WHERE TRUE;
+CREATE INDEX i0 ON t0((((TRUE)AND(lower('')!~*(split_part('ilq', -1977491631) COLLATE "ti_ER.utf8")))), (t0.c0), (((((CAST((0.053957224)::MONEY AS VARCHAR(70)))LIKE((CAST('1616036240' AS INT))::VARCHAR(639))))AND(((((((t0.c0)-(t0.c0)))+(((t0.c0)-(t0.c0)))))<(((t0.c0)*(((t0.c0)*(t0.c0))))))))));
+CREATE UNIQUE INDEX i0 ON t3 USING HASH(c0);
+CREATE INDEX i0 ON ONLY t4((- (((+ (family('134.255.3.173')))%(((- (-812779217))-(- (-2008499760))))))) DESC) INCLUDE(c0) WHERE NOT ((((''~*'P9g}')AND(((FALSE)AND(FALSE))))) IS UNKNOWN);
+CREATE INDEX i0 ON t2 USING GIST(('179.32.134.101')) WHERE ((left(1120392651, '-2070610154'))||(((t2.c0)*(((t2.c0)+(t2.c0))))))~'YA';
+CREATE INDEX i0 ON t4(c0 DESC, c0 ASC, c0);
+CREATE UNIQUE INDEX i0 ON t5(c0 box_ops) INCLUDE(c0) WHERE (''~*upper('\^o')) IS NOT UNKNOWN;
+CREATE INDEX i0 ON t5 USING HASH(c0);
+CREATE UNIQUE INDEX i0 ON t5 USING GIST((((CAST(((('1284100021' COLLATE "doi_IN.utf8"))||(abs(949734474))) AS VARCHAR))||(t5.c0))) ASC, c0 DESC);
+CREATE INDEX i0 ON ONLY t1(c0 cid_ops ASC) INCLUDE(c0);
+CREATE INDEX i0 ON t4(c0 DESC, (0.06568314506866335));
+CREATE UNIQUE INDEX i0 ON ONLY t2(('132.42.126.185') ASC NULLS LAST);
+CREATE UNIQUE INDEX i0 ON t5(c0) WHERE ((((t5.c0)-(t5.c0)))<@(t5.c0));
+LISTEN test;
+SET CONSTRAINTS ALL IMMEDIATE;
+ANALYZE;
+INSERT INTO t5(c0) VALUES('(-1911303161,-1640146331]'::int4range);
+INSERT INTO t1(c0) VALUES('(-448644526,9223372036854775807]'::int4range);
+INSERT INTO t0(c0) VALUES('[-1776878863,1985640256)'::int4range);
+UPDATE t4 SET c0=DEFAULT WHERE (((((((t4.c0) BETWEEN SYMMETRIC (t4.c0) AND (t4.c0))AND(TRUE)))AND((0.9404326425359026)::BOOLEAN)))OR(CAST(CAST(0.7147935 AS MONEY) AS BOOLEAN)));
+UPDATE t5 SET c0=DEFAULT WHERE (lower((('X%/겸겸iAOM')||(B'1111111111111111111111111111111110001101101011110101011100010101'))) SIMILAR TO rpad(1347461059, 'o3'));
+UPDATE t3 SET c0='119.242.78.107' WHERE ((((((('[-844111889,1289002580)'::int4range)-('(-576816632,1759445881)'::int4range)))+((('(-358271482,1182493734]'::int4range)*('(-612528400,1997201994]'::int4range)))))-((('[-786634964,1479800220)'::int4range)*((('(-1310326331,743149151]'::int4range)+('(670024501,1775462528)'::int4range)))))))::BOOLEAN;
+UPDATE t3 SET c0=(t3.c0) WHERE TRUE;
+INSERT INTO t5(c0) VALUES((((((((('[-123926374,880183581]'::int4range)*('(1583214283,1992902388]'::int4range)))-((('[-2135440673,-297787362)'::int4range)-('[-870411347,73570271)'::int4range)))))+((((('(-78785451,1447663161]'::int4range)-('[-949931479,-844111889]'::int4range)))+(range_merge('[-1004746584,1291603139)'::int4range, '[-1972654920,-377289368]'::int4range))))))-(((((((NULL)-('(-413613858,-63819692]'::int4range)))-((('[-582721823,1060646574]'::int4range)*('(-812779217,970548914)'::int4range)))))+('[-1346575812,957219945)'::int4range)))));
+INSERT INTO t4(c0) VALUES('(-910184773,-144009795)'::int4range);
+INSERT INTO t4(c0) VALUES((((((((('(20131890,881834768)'::int4range)*('[-1003167279,344835461)'::int4range)))-((('[272776063,1271391977)'::int4range)-('(294453488,1462430625]'::int4range)))))-((((('(-1699663874,331378557]'::int4range)-('[-844111889,71951586)'::int4range)))+((('(-2063162822,108149439]'::int4range)*('[-1990866595,-870411347]'::int4range)))))))+('[-305813385,1877496460)'::int4range))), ((((((((('[-119954107,1)'::int4range)*('(-36374066,1979325786)'::int4range)))-((('[-181792197,1873588531)'::int4range)*('[878980890,1090109376]'::int4range)))))+((((('(-199589268,564853702]'::int4range)-('(-1023571856,2076738521]'::int4range)))-((('[-1782499091,-406351230]'::int4range)+('[-1679287770,1616036240)'::int4range)))))))-('(-2024408160,2051848947]'::int4range))), ('(-1857291477,564853702)'::int4range);
+INSERT INTO t4(c0) VALUES('(-1259721780,1747272928]'::int4range), ((((((((('[-571994172,1947612401]'::int4range)*('(-844111889,1104440458)'::int4range)))+((('[881938255,1049684402)'::int4range)-('(1120751403,1323408799]'::int4range)))))+((((('(-1119002763,1151358899]'::int4range)*('[-1430637083,-812779217]'::int4range)))+((('[-1785406725,-1599128685)'::int4range)*('[-1193079415,-844111889)'::int4range)))))))+((((((('(-812779217,564853702)'::int4range)+('(-847262152,2051848947)'::int4range)))*((('[0,1996652693)'::int4range)+('[-230951567,1595581216]'::int4range)))))-((((('[58176406,647115161)'::int4range)*('[-2028954411,2127432022)'::int4range)))*((('(-1597024783,-346156825)'::int4range)*('(1183799192,1283603569]'::int4range))))))))), ('(-523486342,1910758537)'::int4range);
+INSERT INTO t2(c0) VALUES((((((((('(508966534,1200200804)'::int4range)-('(-1045130568,845767481)'::int4range)))+((('(-369567399,-200496245)'::int4range)*('[-1078957803,-870411347)'::int4range)))))-((((('(-1213833196,563489601]'::int4range)-('(-941531816,1]'::int4range)))*((('[-861614270,1855461527]'::int4range)*('[-1981309854,20131890)'::int4range)))))))+(range_merge((('[-673366653,953046902)'::int4range)+((('(-1530367378,2089336901)'::int4range)+('[1464920678,1533676691)'::int4range)))), (((('[-1735020345,-10367608)'::int4range)*('(233240557,889180322)'::int4range)))*((('[604208117,755568059]'::int4range)*('(1158636935,1639953655)'::int4range)))))))), ('[-214035456,625475825]'::int4range), ((('(-1389226999,-1089151608)'::int4range)*((((((('(-1890235777,-649848307]'::int4range)+('[-1697135692,184064717]'::int4range)))+((('(-2122434059,-1323048258)'::int4range)+('(-812779217,403933076]'::int4range)))))+((((('[-134310998,1151358899)'::int4range)+('[-543098492,-360839810]'::int4range)))*((('(-729154261,424913161)'::int4range)*('[-2006630312,1645103176]'::int4range)))))))));
+INSERT INTO t4(c0) VALUES('[20131890,1059149096]'::int4range);
+REINDEX DATABASE w2705442029x0;
+ANALYZE t2;
+INSERT INTO t2(c0) VALUES((((((((('[-2007501942,1264278289)'::int4range)*('[-2056750867,-1580263569]'::int4range)))+(range_merge(NULL, '[1868534000,2049422912)'::int4range))))*((((('(-1500866692,0)'::int4range)-('[602738083,1182493734]'::int4range)))*((('(-870411347,701292098)'::int4range)+('(679367264,950288312)'::int4range)))))))*((((((('(-492894401,604900901]'::int4range)-('[-554839129,192504588]'::int4range)))*('[-733391083,833347962)'::int4range)))*(CAST(0.463317645684417 AS int4range))))));
+INSERT INTO t3(c0) VALUES('46.225.12.201'), ('5.118.238.126'), ('120.64.214.233');
+INSERT INTO t0(c0) VALUES('(682853924,1271391977)'::int4range);
+DISCARD SEQUENCES;
+RESET ROLE;
+INSERT INTO t1(c0) VALUES('[-1917888747,-952380028)'::int4range);
+UPDATE t2 SET c0='(1050746838,1907057304)'::int4range WHERE (((t2.c0)@>(t2.c0)))::BOOLEAN;
+UPDATE t3 SET c0=(t3.c0) WHERE (0.105551235)::VARCHAR(883)!~*((((('[813839675,957958527]'::int4range)*('(-542472924,344835461]'::int4range)))*('[-870411347,2128137967)'::int4range)))::VARCHAR(987);
+DROP INDEX IF EXISTS i0, i0 RESTRICT;
+ALTER TABLE  t4 ENABLE ROW LEVEL SECURITY, ALTER c0  SET(n_distinct_inherited=-1), DISABLE ROW LEVEL SECURITY, ADD CONSTRAINT O UNIQUE(c0) NOT VALID, OWNER TO SESSION_USER, ALTER c0 SET STORAGE MAIN, FORCE ROW LEVEL SECURITY, SET WITHOUT OIDS, SET UNLOGGED, NO FORCE ROW LEVEL SECURITY, ALTER c0 SET STATISTICS 5181, VALIDATE CONSTRAINT asdf, SET WITHOUT CLUSTER;
+ALTER TABLE  t1 ALTER c0 SET STATISTICS 6556, ALTER c0 DROP NOT NULL, OWNER TO CURRENT_USER, ALTER c0  RESET(n_distinct_inherited, n_distinct), ALTER c0 SET STORAGE EXTENDED, REPLICA IDENTITY FULL;
+INSERT INTO t4(c0) VALUES((((((((('(-220555436,592139033]'::int4range)-('(-1680166782,958990139)'::int4range)))*((('[827454328,1255558333)'::int4range)*('[1119878445,1916935694)'::int4range)))))-((((('(-47162513,1616529008)'::int4range)-('[-1542018561,2033256539]'::int4range)))-((('(-1963246080,-1281475870)'::int4range)+('(814518777,2133432077]'::int4range)))))))*((((((('[800071948,1615125002]'::int4range)+('[1200655695,1229875077)'::int4range)))-((('[1009626309,2085179584]'::int4range)-('[-1653902631,562802026]'::int4range)))))+('[-1973011622,672137307)'::int4range)))));
+INSERT INTO t1(c0) VALUES('(446970238,1775036931)'::int4range);
+INSERT INTO t2(c0) VALUES(range_merge((((((('(695588207,1284100021]'::int4range)-('(566472409,1655138992]'::int4range)))*((('(-2101386866,-841465903]'::int4range)*('(-573718478,867172416)'::int4range)))))+((((('[1185232036,1214037356]'::int4range)-('[-2117368520,-636550152)'::int4range)))*(range_merge('(-71129864,71951586)'::int4range, '(-1271494313,1348730196]'::int4range))))), (((((('[771487869,1647322499)'::int4range)+('(-441945481,1988070570)'::int4range)))+((('[-2103844492,957958527)'::int4range)*('(-513582064,-477080032]'::int4range)))))-((((('(-634245785,-467600004]'::int4range)-('[-1204600888,-79086129)'::int4range)))+((('(-1168265815,-8194164]'::int4range)-('(-10367608,2116303238)'::int4range)))))))), (CAST(((((((B'1111111111111111111111111111111111110011111101001111001111111111')#(B'1111111111111111111111111111111110010011100001001000110101110111')))|(((B'1101100001101010110011000010110')|(B'1010010110110101101100001000101')))))||(((((B'111000100111011000100011111110')&(B'101110000011101100110000000100')))|(((B'1111111111111111111111111111111110111010010011010101001111001010')&(B'1111111111111111111111111111111111011001011110000001110101000010')))))) AS int4range)), ((((((((('(-508100888,1656643342]'::int4range)*('[814107088,1815438870)'::int4range)))-((('(-1946095944,1355939278)'::int4range)+('[-1919792579,-467600004]'::int4range)))))-((((('(770201142,800071948)'::int4range)*('[121842850,1533676691)'::int4range)))+((('[-596287039,508966534)'::int4range)*('[-1390304121,1150860181]'::int4range)))))))-((((((('[-870411347,146271084)'::int4range)-('(1188944886,1552291830)'::int4range)))-((('[-965548528,604208117]'::int4range)+('(-576599633,-508100888)'::int4range)))))-((((('[-1460367268,-812779217]'::int4range)+('[-1045180096,-591714061]'::int4range)))+((('[392388346,1747272928]'::int4range)-('(-1428060214,1464920678)'::int4range))))))))), ('[-842265622,-565801148]'::int4range), ((((((((('[546217437,943406774)'::int4range)*('(-952801498,1380925384)'::int4range)))+('(-1694535516,1721695270)'::int4range)))*((((('[1932919719,1969395775)'::int4range)*('(458885295,1897204778]'::int4range)))+((('(-1845845944,1712754941]'::int4range)*('[-1023571856,91969728]'::int4range)))))))+((((((('[-1339909920,623732988]'::int4range)-('(-626858774,-586718388]'::int4range)))-((('(-1526437909,637362514]'::int4range)*('(-516233524,1081870409]'::int4range)))))+((((('[821819189,1831036453)'::int4range)+('(931961779,1754439973]'::int4range)))+((('[-1640146331,238934139]'::int4range)+('(-2069376382,-1409380847)'::int4range)))))))));
+INSERT INTO t3(c0) VALUES('138.235.213.77'), ('207.127.78.171'), ('53.77.4.108');
+INSERT INTO t0(c0) OVERRIDING USER VALUE VALUES('(-1739895345,-619885839]'::int4range);
+DROP INDEX IF EXISTS i0, i2, i2;
+DELETE FROM t5 WHERE NOT (CAST('211.48.145.217' AS BOOLEAN));
+DELETE FROM ONLY t1 RETURNING (((((('s(w3jx' COLLATE "en_IL.utf8") COLLATE "es_ES.utf8"))||('169.206.193.103')))LIKE(CAST(0.7173287733698551 AS VARCHAR(224))));
+CLUSTER t3;
+CLUSTER ;
+UPDATE t4 SET c0=(t4.c0) WHERE (((((((t4.c0)+(t4.c0)))-(t4.c0)))+(((t4.c0)+(((t4.c0)*(t4.c0))))))) BETWEEN SYMMETRIC (t4.c0) AND (t4.c0);
+INSERT INTO t4(c0) OVERRIDING SYSTEM VALUE VALUES((((((((('(-1613166841,744194345)'::int4range)*('[-692593910,1317310119)'::int4range)))-((('(439730638,1586484227)'::int4range)+('[-2054071796,-509350394)'::int4range)))))-((((('(175874057,783898655]'::int4range)-('(988379913,1959241892]'::int4range)))*((('[-202050561,1587697481]'::int4range)-(NULL)))))))*((((((('(-1972654920,1734160240)'::int4range)-('[1587697481,1961231997)'::int4range)))*((('(1259302517,1801971955]'::int4range)*('[175766046,1644521451)'::int4range)))))-((((('(-2108963576,9223372036854775807]'::int4range)*('[-1917888747,-1601706230]'::int4range)))+((('[-1578700281,1675089172)'::int4range)*('(131011433,1771190610]'::int4range)))))))));
+INSERT INTO t3(c0) VALUES('108.211.255.193');
+INSERT INTO t1(c0) VALUES((((((((('(-79965903,599622049]'::int4range)*('(-497718377,1246890159]'::int4range)))+((('[1316895787,1752067616]'::int4range)-('[-1640065768,344835461]'::int4range)))))+((((('[1149274030,1587697481]'::int4range)+('(-481624801,73570271)'::int4range)))*((('[-1460367268,2076738521]'::int4range)*('(-78785451,1586286815]'::int4range)))))))*((((((('[-78785451,1094010498)'::int4range)-('(-40626450,-10367608]'::int4range)))+((('(1479800220,1605537553]'::int4range)*('[1765130403,1864170400)'::int4range)))))*((((('[-2028954411,-83278771)'::int4range)-('[-1023571856,1771190610)'::int4range)))-((('(-12594087,762050499)'::int4range)*('(-206475836,1243063300)'::int4range))))))))), ('(-426139059,1045265874]'::int4range), ('(-1528584473,2109151748)'::int4range);
+INSERT INTO t4(c0) VALUES((((((((('[165601781,2133432077)'::int4range)+('[1107804130,1880496655)'::int4range)))-((('(-1019902523,-568402097]'::int4range)-('[-933117261,957958527)'::int4range)))))-((((('(1716767910,2049422912]'::int4range)+('(-2048616030,-360839810]'::int4range)))-((('(642780670,715275490)'::int4range)+('(-463066358,541314736]'::int4range)))))))-(range_merge((((('(-2064824061,1752067616)'::int4range)*('[-637020727,89925711)'::int4range)))+((('[-870411347,1111454690]'::int4range)-('[-1977491631,1806419391)'::int4range)))), (((('(-1894967715,-616785871)'::int4range)+('(-1629944549,501899006]'::int4range)))-((('(988379913,1090109376]'::int4range)+('[-1805139363,800071948)'::int4range)))))))), ((((((('(-971803860,1003133091]'::int4range)+((('[-1062740599,-827200143]'::int4range)-('(-10367608,1271391977]'::int4range)))))-((((('(1101357295,1364169270)'::int4range)-('[-1819279929,1296054178]'::int4range)))+((('[-36374066,988379913]'::int4range)-('[-1574518513,1924141703)'::int4range)))))))*((((((('(-2064824061,-400806156]'::int4range)*(NULL)))+((('(-1557402904,2076738521)'::int4range)-('[-959495092,-458956405]'::int4range)))))-((((('(-77171771,1613228753)'::int4range)*('[-2054071796,1871570693]'::int4range)))*((('[604208117,950288312)'::int4range)+('[802755529,814862353)'::int4range))))))))), ('[-1396254106,701292098]'::int4range);
+INSERT INTO t4(c0) OVERRIDING USER VALUE VALUES('[755199412,1216094726)'::int4range);
+CREATE VIEW v0(c0, c1, c2) AS (SELECT DISTINCT ((B'1111111111111111111111111111111111010100010001100110010011111010')>>(((((((B'1111111111111111111111111111111111010000000010111001001011101000')<<(B'10100100011011100010110000101')))>>(((B'11000100110110001111010101100')||(B'1111111111111111111111111111111110111111000101001101110110001000')))))#(((((B'1111111111111111111111111111111111101010011111100000010101111110')>>(B'1100000100011101011100100101011')))>>(((B'1101010110000001011010100')#(B'1111111111111111111111111111111110010011110000001010100000010101')))))))), CAST(1.6160362E9 AS MONEY), 6.04208117E8 FROM t4 WHERE ((t4.c0)&<(((((t4.c0)-(t4.c0)))-(((t4.c0)+(((t4.c0)*(t4.c0)))))))) LIMIT 6415061452025054585);
+CREATE RECURSIVE VIEW v0(c0) AS (SELECT -2.064824E9 FROM t3, ONLY t4, ONLY t5, t0*, ONLY t2 LIMIT 7553799717607540500);
+DROP INDEX IF EXISTS i0;
+
+java.lang.OutOfMemoryError: Java heap space
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2336)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:356)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:496)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:413)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:333)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:319)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:295)
+	at org.postgresql.jdbc.PgStatement.executeQuery(PgStatement.java:244)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecuteAndGet(SQLQueryAdapter.java:196)
+	at sqlancer.common.query.SQLQueryAdapter.executeAndGet(SQLQueryAdapter.java:177)
+	at sqlancer.common.query.SQLQueryAdapter.executeAndGet(SQLQueryAdapter.java:172)
+	at sqlancer.common.oracle.NoRECOracle.countRows(NoRECOracle.java:182)
+	at sqlancer.common.oracle.NoRECOracle.lambda$1(NoRECOracle.java:134)
+	at sqlancer.common.oracle.NoRECOracle$$Lambda/0x00007fd3d81afd08.apply(Unknown Source)
+	at sqlancer.common.oracle.NoRECOracle.check(NoRECOracle.java:140)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:61)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.runWith(Thread.java:1596)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+--java.lang.OutOfMemoryError: Java heap space
+--	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2336)
+--	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:356)
+--	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:496)
+--	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:413)
+--	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:333)
+--	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:319)
+--	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:295)
+--	at org.postgresql.jdbc.PgStatement.executeQuery(PgStatement.java:244)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecuteAndGet(SQLQueryAdapter.java:196)
+--	at sqlancer.common.query.SQLQueryAdapter.executeAndGet(SQLQueryAdapter.java:177)
+--	at sqlancer.common.query.SQLQueryAdapter.executeAndGet(SQLQueryAdapter.java:172)
+--	at sqlancer.common.oracle.NoRECOracle.countRows(NoRECOracle.java:182)
+--	at sqlancer.common.oracle.NoRECOracle.lambda$1(NoRECOracle.java:134)
+--	at sqlancer.common.oracle.NoRECOracle$$Lambda/0x00007fd3d81afd08.apply(Unknown Source)
+--	at sqlancer.common.oracle.NoRECOracle.check(NoRECOracle.java:140)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:61)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.runWith(Thread.java:1596)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--
+-- Time: 2026/10/05 23:04:32
+-- Database: w2705442029x1
+-- Database version: 20devel
+-- seed value: 2002
+\c test;
+DROP DATABASE FORCE IF EXISTS w2705442029x1;
+DROP DATABASE IF EXISTS w2705442029x1;
+CREATE DATABASE w2705442029x1 WITH ENCODING 'utf8'  TEMPLATE template0;
+\c w2705442029x1;
+CREATE TEMP TABLE t0(c0 FLOAT , EXCLUDE ((pg_current_logfile()) WITH <<|), CHECK(((((('[165787242,673997539)'::int4range)+('[270969268,894573363]'::int4range)))*('[-1671032667,-1101569409]'::int4range))) IN ((((('[339112528,942779426]'::int4range)+('[-2133804155,-1724180607]'::int4range)))*((('(968537819,1070411859]'::int4range)-('(-1628988553,682422015]'::int4range)))), (((('[-1800081658,-1499413035)'::int4range)+('[-2000375239,2035586571)'::int4range)))*(((NULL)*('(-145246129,1907666990]'::int4range)))))), PRIMARY KEY(c0), UNIQUE(c0) WITH (autovacuum_vacuum_threshold=272350599, fillfactor=83, autovacuum_freeze_max_age=452026058, autovacuum_analyze_scale_factor=0, autovacuum_freeze_min_age=764108239, autovacuum_vacuum_cost_limit=9530, autovacuum_analyze_threshold=1099940870)) PARTITION BY RANGE((+ (CAST(0.19946730013919756 AS INT))));
+CREATE TEMP TABLE t0(c0 inet ) PARTITION BY LIST(((0.97911614)::MONEY)timestamp_minmax_ops);
+CREATE UNLOGGED TABLE IF NOT EXISTS t0(c0 REAL  PRIMARY KEY, c1 inet ) USING heap WITH (autovacuum_enabled=0, autovacuum_analyze_scale_factor=0.2, autovacuum_analyze_threshold=642333713, autovacuum_freeze_min_age=286838091, autovacuum_vacuum_cost_delay=34, autovacuum_vacuum_threshold=152262374, autovacuum_vacuum_scale_factor=0.2, fillfactor=41, autovacuum_freeze_table_age=811596318, autovacuum_vacuum_cost_limit=7046);
+CREATE TABLE IF NOT EXISTS t1(LIKE t0);
+CREATE TEMPORARY TABLE IF NOT EXISTS t2(LIKE t1);
+CREATE UNLOGGED TABLE t3(c0 serial  PRIMARY KEY UNIQUE, c1 FLOAT  CHECK ((((((((('[196293589,1601598677)'::int4range)-('[1259918676,1296648196)'::int4range)))*((('[-1545841266,33031125)'::int4range)-('[-9223372036854775808,-948941636)'::int4range)))))-((((('(-1645852832,-1297478180)'::int4range)*('(-2011524877,1852674082)'::int4range)))+((('(1758729998,2001887314]'::int4range)*('[-30129439,2130056309]'::int4range)))))))>>((((((('(-883155614,1132010826]'::int4range)+('(414890717,1207866741)'::int4range)))*((('(-1915800049,-360356029]'::int4range)-('(-1912989800,1980785463)'::int4range)))))+((((('(-2139726714,-1277534626)'::int4range)*('(-1850749323,-683219679)'::int4range)))*((('[-544840715,838562436]'::int4range)-('(351275963,1515385087]'::int4range))))))))) NO INHERIT UNIQUE DEFAULT (0.05862466883462869) NULL, UNIQUE(c1, c0)) INHERITS(t0);
+CREATE TEMP TABLE IF NOT EXISTS t3(LIKE t1 EXCLUDING INDEXES INCLUDING STORAGE);
+CREATE TEMPORARY TABLE t4(c0 DECIMAL , CHECK(TRUE), FOREIGN KEY (c0) REFERENCES t3(c0) MATCH SIMPLE DEFERRABLE, UNIQUE(c0) WITH (autovacuum_freeze_max_age=1634693476), EXCLUDE (c0 tid_ops NULLS LAST WITH &>, c0 WITH ?#, (0.64116466) tid_bloom_ops ASC WITH ##)) INHERITS(t0) WITH (parallel_workers=728, fillfactor=88, autovacuum_freeze_max_age=538756719, autovacuum_analyze_threshold=441358515, autovacuum_analyze_scale_factor=0, autovacuum_vacuum_threshold=1685352222, autovacuum_vacuum_cost_delay=84, autovacuum_freeze_min_age=563891352, autovacuum_enabled=1) ON COMMIT PRESERVE ROWS ;
+CREATE TEMP TABLE IF NOT EXISTS t4(LIKE t2);
+INSERT INTO t0(c1, c0) VALUES('249.106.50.48', 0.58922005) ON CONFLICT  DO NOTHING;
+INSERT INTO t4(c0, c1) OVERRIDING SYSTEM VALUE VALUES(-2.000375239E9, '129.156.144.49');
+UPDATE t3 SET c0=0.799921599695645 WHERE (((((version())||(((1965335342)-(1519429728)))) COLLATE "en_AU.utf8"))LIKE((((('.N\' COLLATE "ar_TN.utf8"))||(((B'1110111111111110000010001001010')<<(B'110011010100101110000101001111')))) COLLATE "shs_CA.utf8")));
+TRUNCATE t4, t1, t3, t2 RESTRICT;
+INSERT INTO t2(c0, c1) VALUES(0.18196900514724623, '55.64.6.45');
+CREATE INDEX i0 ON t0 USING GIN(c0 DESC);
+CREATE INDEX i0 ON ONLY t0((TRUE) NULLS FIRST, (((((((((1507330021)*(-1425761450)))*(inet_client_port())))^((t0.c0)::INT)))*(CAST('40.255.127.102' AS INT)))), c1 interval_ops DESC) INCLUDE(c1, c0);
+CREATE INDEX i0 ON ONLY t0(c0 ASC) INCLUDE(c1) WHERE CAST(0.7426813349685091 AS VARCHAR)~*(((('0.8907802461437055')||(B'1111111111111111111111111111111111110111101100010010111101011101')))||(0.6529745));
+CREATE UNIQUE INDEX i0 ON t1 USING GIN(c1, ((((((((('[-1910097799,-149394560]'::int4range)+('(-1476916649,212309290]'::int4range)))*((('[604870194,1416980737)'::int4range)-('(807112376,1815798956)'::int4range)))))-((((('[-731206620,1078202825]'::int4range)+('(-1616655480,-1305221178]'::int4range)))*('[243817211,532516286)'::int4range)))))*((((((('(1011300129,1201136024]'::int4range)*('(664339219,964560549]'::int4range)))-((('(-2020910935,-399793672)'::int4range)-('(-2070784083,1774318425)'::int4range)))))-((((('(-752573067,473896319]'::int4range)-('[-1160305076,-744417442)'::int4range)))+((('[-1783903823,58540897)'::int4range)*('[-1160305076,40014941)'::int4range))))))))) ASC) WHERE ((((((pg_is_other_temp_schema())AND(CAST(((B'1111111111111111111111111111111111101100011100010010110110001001')#(B'1001101110000000000000011001')) AS VARCHAR)!~'Xt-^')))AND(((CAST(1 AS VARCHAR(685)) COLLATE "el_GR.utf8"))::BOOLEAN)))AND(('242.252.127.174')::VARCHAR(232)!~*rpad(200481930, '0.5928918144229337')));
+CREATE INDEX i0 ON t0 USING BTREE((t0.c0)) WHERE CAST(((((((B'100100001000111101000111011111')|(B'11100001111111100111011')))|(((B'1111111111111111111111111111111111100010110111111011101111111001')>>(B'1111111111111111111111111111111111010011101001111001000111110110')))))#(CAST('34.113.74.237' AS BIT(511)))) AS BOOLEAN);
+CREATE UNIQUE INDEX i0 ON t0(c1, (((- (+ (('(1168616656,1453100510)'::int4range)::INT)))+(pg_backend_pid()))) DESC);
+CREATE INDEX i0 ON t0(c0);
+RESET ROLE;
+INSERT INTO t0(c0) VALUES(0.4773260116229766);
+INSERT INTO t1(c1) VALUES('157.77.103.82'), ('250.118.200.195'), ('1.93.33.34');
+INSERT INTO t2(c0, c1) VALUES(0.2303947298293323, '3.6.112.144');
+INSERT INTO t1(c0) VALUES(0.4616734102975435), (0.6962614563263025), (0.2780843732626044);
+INSERT INTO t2(c1) VALUES('238.191.123.252'), ('48.122.207.200'), ('113.197.158.166') ON CONFLICT  DO NOTHING;
+INSERT INTO t0(c0, c1) VALUES(0.13596281935846954, '213.46.47.76');
+DROP INDEX IF EXISTS i0, i0, i0 RESTRICT;
+RESET ROLE;
+INSERT INTO t3(c0, c1) VALUES(num_nonnulls(strpos('0.5828430223186384', '')), '107.133.23.134'), (0.7795065570406631, '161.136.41.28'), (((+ (CAST(0.4960912716609662 AS INT)))+(- (+ (-1540157219)))), '11.253.186.188');
+CREATE TEMPORARY VIEW v0(c0, c1, c2) AS (SELECT FALSE, '252.102.218.165', (t1.c1)::INT FROM ONLY t0, ONLY t4, t1*, t3* WHERE ((('[-709810918,1549502888]'::int4range)-((((('[-1769983496,1864070299)'::int4range)+('[-857631917,1751826805)'::int4range)))*((('[-1727385993,682422015]'::int4range)*('[-1507320527,1837340124)'::int4range)))))))::BOOLEAN) WITH LOCAL CHECK OPTION;
+CREATE MATERIALIZED VIEW v0(c0) AS (SELECT DISTINCT (0.74019104)::MONEY FROM ONLY t4);
+CREATE OR REPLACE TEMP RECURSIVE VIEW v0(c0) AS (SELECT '141.217.115.178' FROM ONLY t2, t4* WHERE CAST(CAST(NULL AS MONEY) AS BOOLEAN));
+CREATE MATERIALIZED VIEW v0(c0, c1, c2) AS (SELECT DISTINCT ON (((((((('B#4 Ჱ\n')||(0.46966767)))||(0.3854006679838681)))||(CAST(((430449204)%(1549502888)) AS REAL))))::INT) t0.c0, 0.5102368375478074, - (CAST('77.61.61.118' AS INT)) FROM ONLY t0 WHERE (lower(('N*dZ	w' COLLATE "de_IT.utf8")) SIMILAR TO (((('uG' COLLATE "bg_BG.utf8"))||(CAST(0.7679056485507394 AS INT))) COLLATE "an_ES.utf8")));
+CREATE TEMPORARY RECURSIVE VIEW v0(c0) AS (SELECT CAST(((((B'1100111110110001100101010000111')>>(B'1111111111111111111111111111111111000100111000100110010000010000')))::VARCHAR(339) SIMILAR TO ((('' COLLATE "gu_IN.utf8"))||(upper('8ZqA}')))) AS INT) FROM ONLY t0, ONLY t4, t2 GROUP BY ((((((((B'1100000000101100001010100111101')<<(B'1010110111100101110011111000001')))>>(((B'101110101000011110000110001')|(B'1111111111111111111111111111111110110000110011010000011011010000')))))&(((B'1111111111111111111111111111111110011000010110011100011101101111')<<(((B'1111111111111111111111111111111110111011011101011100001001011101')&(B'110100101000101001111101110')))))))&(((((((B'1001001100110010000111101000011')#(B'11100001111111100111011')))<<(((B'1111111111111111111111111111111111000000001001001010110011001110')<<(B'1110101100101000111100011101111')))))||(((((B'1111111111111111111111111111111111010000000001101111000111101111')|(B'1101110100110101110111001110000')))|(((B'1001001000111011010101111011011')#(B'1101111110100001110111000100010')))))))));
+CREATE OR REPLACE VIEW v0(c0) AS (SELECT 0.8275709 FROM t2 WHERE upper_inc((((((('(-1833155151,-761791024)'::int4range)-('[-1809051022,-1495708287]'::int4range)))*((('[682422015,1225320165)'::int4range)+('(-619632196,1817908160]'::int4range)))))+((((('(-9223372036854775808,1072513187)'::int4range)+('[-1053050569,1416980737]'::int4range)))*((('[-878016735,673541937)'::int4range)-('[-384908742,-300583245)'::int4range))))))) LIMIT 3335065560835954010 OFFSET 8715835114451245290);
+RESET ALL;
+CREATE STATISTICS  s0 (mcv, dependencies) ON c0, c1 FROM t0;
+INSERT INTO t0(c1, c0) VALUES('14.64.79.34', 0.23531821067842273);
+ALTER TABLE  t1 ALTER c1  SET DATA TYPE REAL, ALTER c0 SET NOT NULL, ENABLE ROW LEVEL SECURITY, ALTER c0  SET(n_distinct_inherited=-1), NOT OF, DROP c0 RESTRICT, REPLICA IDENTITY NOTHING, ALTER c1  RESET(n_distinct_inherited, n_distinct);
+INSERT INTO t2(c1) VALUES('109.225.1.0'), ('131.105.117.95'), ('30.54.234.246');
+INSERT INTO t1(c1) VALUES('8.91.178.121');
+INSERT INTO t3(c0, c1) VALUES(abs(to_hex('')), '34.57.129.90');
+INSERT INTO t0(c1) VALUES('169.120.106.70');
+INSERT INTO t4(c0, c1) VALUES(0.5928918144229337, '163.184.15.205'), (0.894527623117274, '207.65.30.117'), (0.6971734458089128, '242.65.78.38');
+INSERT INTO t1(c1, c0) VALUES('248.98.11.26', 0.5550931810252819);
+ANALYZE( VERBOSE);
+UPDATE t3 SET c0=DEFAULT WHERE (((('') IN (''))OR('XD'~'')))::VARCHAR!~(((-1500486364)::VARCHAR COLLATE "gez_ET.utf8") COLLATE "mk_MK.utf8");
+UPDATE t3 SET c1='255.58.71.147' WHERE (((('娸_' COLLATE "fi_FI.utf8"))||(get_bit('0.8907802461437055', 1804216296))) SIMILAR TO (0.871664279586989)::VARCHAR(589));
+UPDATE t2 SET c1=DEFAULT WHERE (t2.c1) NOT IN ('56.154.208.173');
+UNLISTEN *;
+INSERT INTO t2(c0, c1) OVERRIDING SYSTEM VALUE VALUES(0.5730273525141891, '188.131.158.117');
+INSERT INTO t2(c0, c1) OVERRIDING SYSTEM VALUE VALUES(0.8844643019209789, '85.94.177.204'), (CAST('88.203.52.33' AS INT), set_masklen('37.164.185.91', num_nulls((('[-1285650312,1879256630)'::int4range)-('[-1996312468,-544840715]'::int4range))))), (0.568081060848065, '207.33.223.132'), (0.64139754, '202.239.174.251'), (0.4434317476794798, '143.247.55.205');
+INSERT INTO t0(c1) VALUES('127.255.142.115');
+INSERT INTO t4(c0, c1) OVERRIDING SYSTEM VALUE VALUES(0.7185773991449524, '249.154.187.231');
+INSERT INTO t3(c0, c1) VALUES(0.9754178343815608, '235.130.170.11');
+INSERT INTO t0(c0, c1) VALUES(0.2151699590411844, '63.47.210.150'), (1.5495028E9, '95.189.90.177'), (- (((+ (- (30312419)))+(CAST((('[-966772838,480968083)'::int4range)+('(-1395866746,1900482376]'::int4range)) AS INT)))), '19.167.71.52') ON CONFLICT (c1) DO NOTHING;
+INSERT INTO t3(c0, c1) VALUES(0.8869218273216977, '146.71.167.112');
+INSERT INTO t4(c1, c0) VALUES('199.253.130.66', ((+ (((inet_client_port())/(pg_backend_pid()))))^(get_bit('0.2146841222599164', CAST('166.163.242.44' AS INT)))));
+INSERT INTO t3(c0, c1) VALUES(0.8089706, '174.255.188.168');
+UPDATE t3 SET c1=DEFAULT, c0=0.4267646633126393 WHERE (CAST(CAST(t3.c0 AS INT) AS VARCHAR(537)) SIMILAR TO CAST(t3.c1 AS VARCHAR(438)));
+CREATE TEMPORARY SEQUENCE IF NOT EXISTS seq AS integer NO MINVALUE START 642210691 OWNED BY NONE;
+INSERT INTO t0(c0) VALUES(0.9658279781315091), (0.02610337774877136), (0.13031049);
+INSERT INTO t0(c0, c1) VALUES(0.986649708810528, '177.206.13.44'), (0.841936756553646, CAST((- (+ (2049809516)))::VARCHAR(334) AS INET)), (0.19019931479720265, (((((((B'1111111111111111111111111111111111000011001010010100000011001110')||(B'110001111110110111001010000100')))#(CAST(0.40627765693309237 AS BIT(668)))))>>(((((B'1111111111111111111111111111111111010000111011011010000011000010')||(B'1011010010100101111000011111111')))>>(B'1111111111111111111111111111111111101100001101101110010100101101')))))::INET) ON CONFLICT  DO NOTHING;
+INSERT INTO t4(c0) VALUES(0.8275709060631801), (0.5472986113967468), (0.3447957038651509);
+INSERT INTO t0(c1) VALUES('5.14.136.244');
+INSERT INTO t2(c1) VALUES('24.197.5.148');
+INSERT INTO t3(c0) VALUES(0.12628422046615162), (0.9266936833804197), (0.07864721661739915);
+NOTIFY asdf;
+REINDEX TABLE t4;
+INSERT INTO t1(c0, c1) VALUES((((((+ (673541937))+(length('r!'))))-(lower('[921832622,1811424670)'::int4range))))::FLOAT, '219.218.64.129');
+UPDATE t1 SET c0=6.40752897E8 WHERE CAST(('(-1910097799,-324418781)'::int4range) IN ('[-1006965904,-589188889]'::int4range) AS VARCHAR(762))~*CAST(TRUE AS VARCHAR);
+COMMENT ON COLUMN t1.c1 IS '1265077248';
+INSERT INTO t3(c1) VALUES('251.245.76.132');
+INSERT INTO t2(c0) VALUES(+ (- (1404956858)));
+INSERT INTO t1(c1) VALUES('193.136.22.22');
+INSERT INTO t3(c1) VALUES('59.255.253.166');
+INSERT INTO t4(c0) VALUES(abs(('22.152.227.246')::INT));
+INSERT INTO t1(c0, c1) VALUES(0.7683214220067162, '53.202.15.184');
+INSERT INTO t3(c1, c0) VALUES('117.150.71.120', -1.724180607E9);
+INSERT INTO t4(c1) VALUES('135.62.80.18');
+INSERT INTO t4(c0) VALUES(0.7431815822364249);
+UPDATE t2 SET c1=(t2.c1) WHERE (((((((-1681489480)/(-904170969)))^(- (245678483)))) BETWEEN (0.0676725) AND (t2.c0))OR((((((('(-216057458,587677622]'::int4range)*('(-1911296332,1717519769]'::int4range)))-((('[-1069257790,-150830499)'::int4range)-('(-102298855,10180960]'::int4range)))))>&((((('(-459216417,704702947]'::int4range)+('[668411714,1792357870]'::int4range)))+((('[531603458,1206468183]'::int4range)-('(-446057544,1564260779)'::int4range))))))));
+UPDATE t3 SET c1='235.23.204.202', c0=-1.724180607E9 WHERE NOT ((((CAST(B'1111111111111111111111111111111110001111111011010111110010001011' AS VARCHAR(890)))||(CAST(FALSE AS INT))) SIMILAR TO lower('')));
+INSERT INTO t2(c0, c1) VALUES(strpos(right(((NULL)||('129.15.53.90')), get_bit('a(郘㡹', -74413692)), lower('-1910097799')), '208.129.218.40');
+INSERT INTO t3(c1) VALUES('192.119.182.238');
+INSERT INTO t1(c0, c1) VALUES(0.6460848533609472, '241.117.215.216');
+INSERT INTO t4(c0) VALUES(0.3860476436178928), (((num_nonnulls(0.2583843, ((((((FALSE)OR(TRUE)))OR(TRUE)))OR(FALSE)), ((1516007261)+(1271694865))))+(+ (CAST(('Oi' COLLATE "crh_UA.utf8") AS INT))))), (0.14202764231751885) ON CONFLICT  DO NOTHING;
+INSERT INTO t0(c0) VALUES(0.5273164525897767);
+INSERT INTO t3(c1) VALUES('117.120.121.49');
+INSERT INTO t1(c0) VALUES(0.9285776311066448), (1.207668978E9), (0.45128378854136186);
+VACUUM FREEZE;
+ANALYZE;
+INSERT INTO t4(c0, c1) VALUES(1253498686, '193.11.191.121');
+CLUSTER ;
+INSERT INTO t1(c1) VALUES('212.100.189.163');
+INSERT INTO t4(c1) VALUES('255.10.233.144');
+INSERT INTO t1(c1, c0) VALUES('184.185.93.62', -1.727385993E9);
+DISCARD PLANS;
+RESET ROLE;
+UPDATE t3 SET c0=0.11914138252347983, c1='11.192.255.210' WHERE (CAST(1.4006939E9 AS INT)) BETWEEN (((817093939)+(lower('[387197470,2144543933]'::int4range)))) AND (CAST((1.9678762E9)::MONEY AS INT));
+UPDATE t1 SET c0=0.9236299495245935, c1='135.203.169.93' WHERE CAST(abs(pg_trigger_depth()) AS BOOLEAN);
+RESET ALL;
+COMMIT;
+SET SESSION statement_timeout = 5000;\n;
+
+exit code 255, 3601 s

@@ -1,0 +1,36 @@
+==== postgres FOLD | PARTITION / GROUP BY helper / filter | +7411s
+window: COUNT(t1.c0) OVER (PARTITION BY t1.c0)
+Q  -> 3 rows: [69298712, tid:(0,1)] [69298712, tid:(0,2)] [69298712, tid:(0,3)]
+Q' -> 2 rows: [69298712, tid:(0,1)] [69298712, tid:(0,2)]
+SELECT t1.c0, COUNT(t1.c0) FROM t1 WHERE 1=1 GROUP BY t1.c0;
+SELECT s.wk0, s.wk1 FROM (SELECT t1.tableoid AS wk0, t1.ctid AS wk1, COUNT(t1.c0) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1) AS s WHERE s.w IS NOT DISTINCT FROM '1'::int8;
+SELECT t1.tableoid, t1.ctid FROM t1 WHERE (1=1) AND ((CASE WHEN t1.c0 IS NOT DISTINCT FROM ' 1'::text THEN '1'::int8 WHEN t1.c0 IS NOT DISTINCT FROM 'X|'::text THEN '1'::int8 WHEN t1.c0 IS NOT DISTINCT FROM '233.100.96.2430.8689380097362681'::text THEN '1'::int8 END) IS NOT DISTINCT FROM '1'::int8);
+SELECT s.wk0, s.wk1 FROM (SELECT t1.tableoid AS wk0, t1.ctid AS wk1, COUNT(t1.c0) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1) AS s WHERE s.w IS NOT DISTINCT FROM '1'::int8;
+
+==== postgres FOLD | PARTITION / GROUP BY helper / projection | +7411s
+window: COUNT(*) OVER (PARTITION BY t1.c0)
+Q  -> 3 rows: [69298712, tid:(0,1), 1] [69298712, tid:(0,2), 1] [69298712, tid:(0,3), 1]
+Q' -> 3 rows: [69298712, tid:(0,1), 1] [69298712, tid:(0,2), 1] [69298712, tid:(0,3), NULL]
+SELECT t1.c0, COUNT(*) FROM t1 WHERE 1=1 GROUP BY t1.c0;
+SELECT s.wk0, s.wk1, s.w FROM (SELECT t1.tableoid AS wk0, t1.ctid AS wk1, COUNT(*) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1) AS s;
+SELECT t1.tableoid, t1.ctid, (CASE WHEN t1.c0 IS NOT DISTINCT FROM ' 1'::text THEN '1'::int8 WHEN t1.c0 IS NOT DISTINCT FROM 'X|'::text THEN '1'::int8 WHEN t1.c0 IS NOT DISTINCT FROM '233.100.96.2430.8689380097362681'::text THEN '1'::int8 END) FROM t1 WHERE 1=1;
+SELECT s.wk0, s.wk1, s.w FROM (SELECT t1.tableoid AS wk0, t1.ctid AS wk1, COUNT(*) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1) AS s;
+
+==== postgres FOLD | PARTITION / GROUP BY helper / projection | +7411s
+window: MIN((t1.c0 COLLATE "C")) OVER (PARTITION BY t1.c0)
+Q  -> 3 rows: [69298712, tid:(0,1), text:X|] [69298712, tid:(0,2), text:233.100.96.2430.8689380097362681] [69298712, tid:(0,3), text: 1]
+Q' -> 3 rows: [69298712, tid:(0,1), text:X|] [69298712, tid:(0,2), text:233.100.96.2430.8689380097362681] [69298712, tid:(0,3), NULL]
+SELECT t1.c0, MIN((t1.c0 COLLATE "C")) FROM t1 WHERE 1=1 GROUP BY t1.c0;
+SELECT s.wk0, s.wk1, s.w FROM (SELECT t1.tableoid AS wk0, t1.ctid AS wk1, MIN((t1.c0 COLLATE "C")) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1) AS s;
+SELECT t1.tableoid, t1.ctid, (CASE WHEN t1.c0 IS NOT DISTINCT FROM ' 1'::text THEN ' 1'::text WHEN t1.c0 IS NOT DISTINCT FROM 'X|'::text THEN 'X|'::text WHEN t1.c0 IS NOT DISTINCT FROM '233.100.96.2430.8689380097362681'::text THEN '233.100.96.2430.8689380097362681'::text END) FROM t1 WHERE 1=1;
+SELECT s.wk0, s.wk1, s.w FROM (SELECT t1.tableoid AS wk0, t1.ctid AS wk1, MIN((t1.c0 COLLATE "C")) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1) AS s;
+
+==== postgres FOLD | PARTITION / GROUP BY helper / filter | +7411s
+window: COUNT(*) OVER (PARTITION BY t1.c0)
+Q  -> 3 rows: [69298712, tid:(0,1)] [69298712, tid:(0,2)] [69298712, tid:(0,3)]
+Q' -> 2 rows: [69298712, tid:(0,1)] [69298712, tid:(0,2)]
+SELECT t1.c0, COUNT(*) FROM t1 WHERE ('71.160.177.221') NOT IN ('208.219.163.53') GROUP BY t1.c0;
+SELECT s.wk0, s.wk1 FROM (SELECT t1.tableoid AS wk0, t1.ctid AS wk1, COUNT(*) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE ('71.160.177.221') NOT IN ('208.219.163.53')) AS s WHERE s.w IS NOT DISTINCT FROM '1'::int8;
+SELECT t1.tableoid, t1.ctid FROM t1 WHERE (('71.160.177.221') NOT IN ('208.219.163.53')) AND ((CASE WHEN t1.c0 IS NOT DISTINCT FROM ' 1'::text THEN '1'::int8 WHEN t1.c0 IS NOT DISTINCT FROM 'X|'::text THEN '1'::int8 WHEN t1.c0 IS NOT DISTINCT FROM '233.100.96.2430.8689380097362681'::text THEN '1'::int8 END) IS NOT DISTINCT FROM '1'::int8);
+SELECT s.wk0, s.wk1 FROM (SELECT t1.tableoid AS wk0, t1.ctid AS wk1, COUNT(*) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE ('71.160.177.221') NOT IN ('208.219.163.53')) AS s WHERE s.w IS NOT DISTINCT FROM '1'::int8;
+

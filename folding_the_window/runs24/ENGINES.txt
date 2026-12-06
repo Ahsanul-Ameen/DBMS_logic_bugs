@@ -1,0 +1,4 @@
+SQLite 3.54.0 trunk 252c0b7bf5a727d2 (2026-10-04T21:54:17 UTC)
+PostgreSQL 20devel master 03985e1e52672c70297b38a3c658fefb6faa57cf (2026-10-05T13:42:13+13:00)
+DuckDB v1.5.5-13707-gfc2df0ff53 main fc2df0ff53e41a56a7327c130cd20fedc6e39f94 (2026-10-04T14:07:42Z)
+measured on csa-grads (48 hardware threads, at most 16 runs at a time, nice 10)

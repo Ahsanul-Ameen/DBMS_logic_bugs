@@ -1,0 +1,35 @@
+==== duckdb SELFJOIN | COUNT(*) over a ROWS frame | +1s
+window   : COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.rowid DESC, t0.rowid ROWS BETWEEN 3 FOLLOWING AND 1 FOLLOWING) -> 3 rows: [0, 0] [1, 0] [2, -1]
+self-join: 3 rows: [0, 0] [1, 0] [2, 0]
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.rowid DESC, t0.rowid ROWS BETWEEN 3 FOLLOWING AND 1 FOLLOWING) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT COUNT(*) FROM t0 AS wb WHERE (1=1) AND wb.c0 IS NOT DISTINCT FROM t0.c0 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid > wb.rowid OR (wc.rowid IS NOT NULL AND wb.rowid IS NULL)) OR (wc.rowid IS NOT DISTINCT FROM wb.rowid AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND wc.c0 IS NOT DISTINCT FROM t0.c0 AND ((wc.rowid > t0.rowid OR (wc.rowid IS NOT NULL AND t0.rowid IS NULL)) OR (wc.rowid IS NOT DISTINCT FROM t0.rowid AND ((wc.rowid < t0.rowid))))) BETWEEN 3 AND 1) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | COUNT(*) over a ROWS frame | +6s
+window   : COUNT(*) OVER (ORDER BY t0.rowid, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) -> 4 rows: [21, 0] [22, 0] [23, -1] [24, -1]
+self-join: 4 rows: [21, 0] [22, 0] [23, 0] [24, 0]
+SELECT COUNT(*) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.rowid, t0.rowid ROWS BETWEEN 1 PRECEDING AND 3 PRECEDING) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+SELECT t0.rowid, (SELECT COUNT(*) FROM t0 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.rowid < wb.rowid OR (wc.rowid IS NOT NULL AND wb.rowid IS NULL)) OR (wc.rowid IS NOT DISTINCT FROM wb.rowid AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) % 2 = 0) AND 1=1 AND ((wc.rowid < t0.rowid OR (wc.rowid IS NOT NULL AND t0.rowid IS NULL)) OR (wc.rowid IS NOT DISTINCT FROM t0.rowid AND ((wc.rowid < t0.rowid))))) BETWEEN -1 AND -3) FROM t0 WHERE (length(CAST(t0.c0 AS VARCHAR)) % 1000) % 2 = 0;
+
+==== duckdb SELFJOIN | COUNT(*) over a ROWS frame | +22s
+window   : COUNT(*) OVER (ORDER BY t1.c0, t1.rowid ROWS BETWEEN 3 FOLLOWING AND 1 FOLLOWING) -> 4 rows: [2, 0] [3, 0] [4, -1] [5, -1]
+self-join: 4 rows: [2, 0] [3, 0] [4, 0] [5, 0]
+SELECT COUNT(*) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, COUNT(*) OVER (ORDER BY t1.c0, t1.rowid ROWS BETWEEN 3 FOLLOWING AND 1 FOLLOWING) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+SELECT t1.rowid, (SELECT COUNT(*) FROM t1 AS wb WHERE ((length(CAST(wb.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 < wb.c0 OR (wc.c0 IS NOT NULL AND wb.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM wb.c0 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t1 AS wc WHERE ((length(CAST(wc.c0 AS VARCHAR)) % 1000) > 0) AND 1=1 AND ((wc.c0 < t1.c0 OR (wc.c0 IS NOT NULL AND t1.c0 IS NULL)) OR (wc.c0 IS NOT DISTINCT FROM t1.c0 AND ((wc.rowid < t1.rowid))))) BETWEEN 3 AND 1) FROM t1 WHERE (length(CAST(t1.c0 AS VARCHAR)) % 1000) > 0;
+
+==== duckdb SELFJOIN | COUNT(*) over a ROWS frame | +28s
+window   : COUNT(*) OVER (ORDER BY t0.c2, t0.rowid ROWS BETWEEN 3 FOLLOWING AND 1 FOLLOWING) -> 11 rows: [14, -1] [15, -1] [16, -1] [17, -1] [18, -1] [19, -1] [20, 0] [21, -1] [22, 0] [23, -1] [24, -1]
+self-join: 11 rows: [14, 0] [15, 0] [16, 0] [17, 0] [18, 0] [19, 0] [20, 0] [21, 0] [22, 0] [23, 0] [24, 0]
+SELECT COUNT(*) FROM t0 WHERE 1=1;
+SELECT t0.rowid, COUNT(*) OVER (ORDER BY t0.c2, t0.rowid ROWS BETWEEN 3 FOLLOWING AND 1 FOLLOWING) FROM t0 WHERE 1=1;
+SELECT t0.rowid, (SELECT COUNT(*) FROM t0 AS wb WHERE (1=1) AND 1=1 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c2 < wb.c2 OR (wc.c2 IS NOT NULL AND wb.c2 IS NULL)) OR (wc.c2 IS NOT DISTINCT FROM wb.c2 AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE (1=1) AND 1=1 AND ((wc.c2 < t0.c2 OR (wc.c2 IS NOT NULL AND t0.c2 IS NULL)) OR (wc.c2 IS NOT DISTINCT FROM t0.c2 AND ((wc.rowid < t0.rowid))))) BETWEEN 3 AND 1) FROM t0 WHERE 1=1;
+
+==== duckdb SELFJOIN | COUNT(*) over a ROWS frame | +28s
+window   : COUNT(*) OVER (PARTITION BY t0.c2 ORDER BY t0.rowid, t0.rowid ROWS BETWEEN 3 FOLLOWING AND 1 FOLLOWING) -> 4 rows: [0, -1] [1, -1] [2, 0] [3, 0]
+self-join: 4 rows: [0, 0] [1, 0] [2, 0] [3, 0]
+SELECT COUNT(*) FROM t0 WHERE t0.c2 IS NOT NULL;
+SELECT t0.rowid, COUNT(*) OVER (PARTITION BY t0.c2 ORDER BY t0.rowid, t0.rowid ROWS BETWEEN 3 FOLLOWING AND 1 FOLLOWING) FROM t0 WHERE t0.c2 IS NOT NULL;
+SELECT t0.rowid, (SELECT COUNT(*) FROM t0 AS wb WHERE (wb.c2 IS NOT NULL) AND wb.c2 IS NOT DISTINCT FROM t0.c2 AND (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c2 IS NOT NULL) AND wc.c2 IS NOT DISTINCT FROM wb.c2 AND ((wc.rowid < wb.rowid OR (wc.rowid IS NOT NULL AND wb.rowid IS NULL)) OR (wc.rowid IS NOT DISTINCT FROM wb.rowid AND ((wc.rowid < wb.rowid))))) - (SELECT COUNT(*) FROM t0 AS wc WHERE (wc.c2 IS NOT NULL) AND wc.c2 IS NOT DISTINCT FROM t0.c2 AND ((wc.rowid < t0.rowid OR (wc.rowid IS NOT NULL AND t0.rowid IS NULL)) OR (wc.rowid IS NOT DISTINCT FROM t0.rowid AND ((wc.rowid < t0.rowid))))) BETWEEN 3 AND 1) FROM t0 WHERE t0.c2 IS NOT NULL;
+

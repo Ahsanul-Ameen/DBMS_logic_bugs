@@ -1,0 +1,38 @@
+
+==== window oracle summary (86399 s) ====
+       4  duckdb EQUIV | MISMATCH | PARTITION BY a = PARTITION BY a, a beside PARTITION BY a, b
+      34  duckdb EQUIV | MISMATCH | partition SUM = running SUM + SUM of the following rows / two queries
+ 3622864  duckdb EQUIV | attempted
+   98747  duckdb EQUIV | checked: 3-row SUM = 2 preceding rows + current row
+   98362  duckdb EQUIV | checked: AVG = SUM / COUNT
+   98446  duckdb EQUIV | checked: COUNT(*) = SUM(1)
+   98751  duckdb EQUIV | checked: CUME_DIST = running COUNT / n
+   98488  duckdb EQUIV | checked: FILTER = CASE inside the aggregate
+   98919  duckdb EQUIV | checked: FIRST_VALUE = LAST_VALUE in reverse order
+   98554  duckdb EQUIV | checked: LAG = MAX over the previous row
+   98359  duckdb EQUIV | checked: LEAD(v, 2) = MIN over the row 2 ahead
+   99482  duckdb EQUIV | checked: MAX = -MIN(-v)
+   98626  duckdb EQUIV | checked: NTH_VALUE(v, 1) = FIRST_VALUE
+   98654  duckdb EQUIV | checked: PARTITION BY a = PARTITION BY a, a
+   98106  duckdb EQUIV | checked: PARTITION BY a = PARTITION BY a, a beside PARTITION BY a, b
+   98360  duckdb EQUIV | checked: PERCENT_RANK = (RANK - 1) / (n - 1)
+   98218  duckdb EQUIV | checked: RANK = running COUNT - peers + 1
+   98773  duckdb EQUIV | checked: ROW_NUMBER = running COUNT
+   98429  duckdb EQUIV | checked: ROW_NUMBER forward + backward = n + 1
+   98706  duckdb EQUIV | checked: default frame = GROUPS up to the current group
+   98421  duckdb EQUIV | checked: empty frame: COUNT = 0
+   98238  duckdb EQUIV | checked: inline window = named window
+   98809  duckdb EQUIV | checked: partition SUM = SUM over the full ROWS frame
+   98403  duckdb EQUIV | checked: partition SUM = running SUM + SUM of the following rows
+   98348  duckdb EQUIV | checked: running SUM: RANGE = ROWS when the order is unique
+   98731  duckdb EQUIV | checked: single-row frame = the row's own value
+ 2266968  duckdb EQUIV | compared
+  559966  duckdb EQUIV | ignored (both sides fail)
+       4  duckdb EQUIV | ignored (expected error on one side)
+  514325  duckdb EQUIV | ignored (query error)
+  103350  duckdb EQUIV | rows 0
+  247192  duckdb EQUIV | rows 1
+  929623  duckdb EQUIV | rows 10+
+  986765  duckdb EQUIV | rows 2-9
+   10759  duckdb EQUIV | FIRST SEEN | PARTITION BY a = PARTITION BY a, a beside PARTITION BY a, b
+    7130  duckdb EQUIV | FIRST SEEN | partition SUM = running SUM + SUM of the following rows / two queries

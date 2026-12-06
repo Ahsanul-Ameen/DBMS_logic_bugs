@@ -1,0 +1,16 @@
+
+==== window oracle summary (3599 s) ====
+ 4179700  sqlite3 FENCE | attempted
+  203723  sqlite3 FENCE | checked: SQLancer table / filter on the window value
+  517875  sqlite3 FENCE | checked: SQLancer table / random predicate on the table's columns
+  293229  sqlite3 FENCE | checked: SQLancer table / value-distinguishing filter on the partition column
+  279336  sqlite3 FENCE | checked: designed table / filter on the window value
+ 1113670  sqlite3 FENCE | checked: designed table / value-distinguishing filter on the partition column
+ 2407833  sqlite3 FENCE | compared
+    6067  sqlite3 FENCE | ignored (both sides fail)
+    8470  sqlite3 FENCE | ignored (error in setup query)
+     255  sqlite3 FENCE | ignored (expected error on one side)
+ 1041368  sqlite3 FENCE | truth rows 0
+  173021  sqlite3 FENCE | truth rows 1
+  327523  sqlite3 FENCE | truth rows 10+
+  865921  sqlite3 FENCE | truth rows 2-9

@@ -1,0 +1,218 @@
+﻿################ duckdb_16098_range_following.sql
+--- DuckDB 0.3.1
+Error: near line 9: Parser Error: syntax error at or near "ALL"
+LINE 2: FROM year_total_small GROUP BY ALL;
+                                       ^
+Error: near line 11: Catalog Error: Table with name yt does not exist!
+Did you mean "year_total_small"?
+LINE 5: FROM yt;
+             ^
+Error: near line 16: Catalog Error: Table with name without_where_small does not exist!
+Did you mean "year_total_small"?
+Error: near line 20: Catalog Error: Table with name without_where_small does not exist!
+Did you mean "year_total_small"?
+LINE 1: ...S rows_that_differ_from_self_join FROM without_where_small a
+                                                  ^
+(exit code 1)
+--- DuckDB 1.1.3
+rows_that_changed_on_recompute
+0
+rows_that_differ_from_self_join
+0
+(exit code 0)
+--- DuckDB 1.2.0
+rows_that_changed_on_recompute
+0
+rows_that_differ_from_self_join
+0
+(exit code 0)
+--- DuckDB 1.5.5
+rows_that_changed_on_recompute
+0
+rows_that_differ_from_self_join
+0
+(exit code 0)
+################ duckdb_2831_filter_ignored.sql
+--- DuckDB 0.3.1
+x,y,z,plain_window,x_filtered_window,z_filtered_window
+0,0.0,0.0,5.6,5.6,5.6
+1,0.0,0.0,5.6,5.6,5.6
+8,0.0,0.0,5.6,5.6,5.6
+9,0.0,0.0,5.6,5.6,5.6
+10,0.0,0.0,5.6,5.6,5.6
+2,1.0,1.0,3.0,3.0,3.0
+3,1.0,1.0,3.0,3.0,3.0
+4,1.0,1.0,3.0,3.0,3.0
+5,2.0,2.0,6.0,6.0,6.0
+6,2.0,2.0,6.0,6.0,6.0
+7,2.0,2.0,6.0,6.0,6.0
+(exit code 0)
+--- DuckDB 1.1.3
+x,y,z,plain_window,x_filtered_window,z_filtered_window
+0,0,0,5.6,0.0,5.6
+1,0,0,5.6,0.0,5.6
+8,0,0,5.6,0.0,5.6
+9,0,0,5.6,0.0,5.6
+10,0,0,5.6,0.0,5.6
+2,1,1,3.0,,
+3,1,1,3.0,,
+4,1,1,3.0,,
+5,2,2,6.0,,
+6,2,2,6.0,,
+7,2,2,6.0,,
+(exit code 0)
+--- DuckDB 1.2.0
+x,y,z,plain_window,x_filtered_window,z_filtered_window
+0,0,0,5.6,0.0,5.6
+1,0,0,5.6,0.0,5.6
+8,0,0,5.6,0.0,5.6
+9,0,0,5.6,0.0,5.6
+10,0,0,5.6,0.0,5.6
+2,1,1,3.0,NULL,NULL
+3,1,1,3.0,NULL,NULL
+4,1,1,3.0,NULL,NULL
+5,2,2,6.0,NULL,NULL
+6,2,2,6.0,NULL,NULL
+7,2,2,6.0,NULL,NULL
+(exit code 0)
+--- DuckDB 1.5.5
+x,y,z,plain_window,x_filtered_window,z_filtered_window
+0,0,0,5.6,0.0,5.6
+1,0,0,5.6,0.0,5.6
+8,0,0,5.6,0.0,5.6
+9,0,0,5.6,0.0,5.6
+10,0,0,5.6,0.0,5.6
+2,1,1,3.0,NULL,NULL
+3,1,1,3.0,NULL,NULL
+4,1,1,3.0,NULL,NULL
+5,2,2,6.0,NULL,NULL
+6,2,2,6.0,NULL,NULL
+7,2,2,6.0,NULL,NULL
+(exit code 0)
+################ duckdb_F10_1_ordered_arg_ntile_crash.sql
+--- DuckDB 0.3.1
+Error: near line 5: Parser Error: ORDER BY is not implemented for window functions!
+(exit code 1)
+--- DuckDB 1.1.3
+Parser Error: ORDER BY is not implemented for window functions!
+(exit code 1)
+--- DuckDB 1.2.0
+
+(exit code -1073741676)
+--- DuckDB 1.5.5
+INTERNAL Error: Information loss on integer cast: value 18446744073709551614 outside of target range [-9223372036854775808, 9223372036854775807]
+This error signals an assertion failure within DuckDB. This usually occurs due to unexpected conditions or errors in the program's logic.
+For more information, see https://duckdb.org/docs/stable/dev/internal_errors
+(exit code 1)
+################ duckdb_F10_2_ordered_arg_ntile_internal.sql
+--- DuckDB 0.3.1
+Error: near line 5: Parser Error: ORDER BY is not implemented for window functions!
+(exit code 1)
+--- DuckDB 1.1.3
+Parser Error: ORDER BY is not implemented for window functions!
+(exit code 1)
+--- DuckDB 1.2.0
+
+(exit code -1073741676)
+--- DuckDB 1.5.5
+
+(exit code -1073741676)
+################ duckdb_F10_3_inverted_frame_count.sql
+--- DuckDB 0.3.1
+c
+
+
+
+
+
+
+
+
+(exit code 0)
+--- DuckDB 1.1.3
+c
+0
+0
+-1
+-2
+-3
+-3
+-3
+-3
+(exit code 0)
+--- DuckDB 1.2.0
+c
+0
+0
+-1
+-2
+-3
+-3
+-3
+-3
+(exit code 0)
+--- DuckDB 1.5.5
+c
+0
+0
+-1
+-2
+-3
+-3
+-3
+-3
+(exit code 0)
+################ duckdb_F10_4_ordered_arg_row_number.sql
+--- DuckDB 0.3.1
+Error: near line 6: Parser Error: syntax error at or near "ORDER"
+LINE 1: SELECT row_number(ORDER BY v) OVER (PARTITION BY ch ORDER...
+                          ^
+(exit code 1)
+--- DuckDB 1.1.3
+Parser Error: syntax error at or near "ORDER"
+LINE 1: SELECT row_number(ORDER BY v) OVER (PARTITION BY ch ORDER...
+                          ^
+(exit code 1)
+--- DuckDB 1.2.0
+rn
+1
+1
+1
+1
+1
+1
+1
+1
+(exit code 0)
+--- DuckDB 1.5.5
+rn
+0
+0
+0
+0
+0
+0
+0
+0
+(exit code 0)
+################ duckdb_F2_dup_partition.sql
+--- DuckDB 0.3.1
+w_ab,w_aa
+10,30
+20,30
+(exit code 0)
+--- DuckDB 1.1.3
+w_ab,w_aa
+10,30
+20,30
+(exit code 0)
+--- DuckDB 1.2.0
+w_ab,w_aa
+10,30
+20,30
+(exit code 0)
+--- DuckDB 1.5.5
+w_ab,w_aa
+10,10
+20,20
+(exit code 0)

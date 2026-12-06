@@ -1,0 +1,141 @@
+java.lang.AssertionError: ALTER TABLE  t4 SET WITHOUT CLUSTER, ENABLE ROW LEVEL SECURITY, ALTER c0  TYPE money;
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.StatementExecutor.executeStatements(StatementExecutor.java:70)
+	at sqlancer.postgres.PostgresProvider.prepareTables(PostgresProvider.java:362)
+	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:219)
+	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: ERROR: ALTER action SET WITHOUT CLUSTER cannot be performed on relation "t4"
+  Detail: This operation is not supported for partitioned tables.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2676)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2366)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:356)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:496)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:413)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:333)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:319)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:295)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:290)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 16 more
+--java.lang.AssertionError: ALTER TABLE  t4 SET WITHOUT CLUSTER, ENABLE ROW LEVEL SECURITY, ALTER c0  TYPE money;
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.StatementExecutor.executeStatements(StatementExecutor.java:70)
+--	at sqlancer.postgres.PostgresProvider.prepareTables(PostgresProvider.java:362)
+--	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:219)
+--	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.postgresql.util.PSQLException: ERROR: ALTER action SET WITHOUT CLUSTER cannot be performed on relation "t4"
+--  Detail: This operation is not supported for partitioned tables.
+--	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2676)
+--	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2366)
+--	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:356)
+--	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:496)
+--	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:413)
+--	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:333)
+--	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:319)
+--	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:295)
+--	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:290)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 16 more
+--
+-- Time: 2026/10/12 19:11:04
+-- Database: offx0
+-- Database version: 20devel
+-- seed value: 2026
+\c test;
+DROP DATABASE IF EXISTS offx0;
+CREATE DATABASE offx0 ;
+\c offx0;
+CREATE TEMP TABLE IF NOT EXISTS t1(LIKE t0);
+CREATE TEMPORARY TABLE t2(LIKE t0);
+CREATE TEMP TABLE t3(LIKE t0);
+CREATE TABLE IF NOT EXISTS t4(c0 serial ) PARTITION BY RANGE((t4.c0));
+CREATE SEQUENCE IF NOT EXISTS seq AS bigint INCREMENT BY 550905774 NO MAXVALUE CACHE 1466598928 OWNED BY NONE;
+NOTIFY test;
+TRUNCATE t0, t2, t4, t1 RESTRICT;
+DISCARD PLANS;
+ALTER TABLE  ONLY t3 ALTER c0  SET DATA TYPE inet, ALTER c1 SET STATISTICS 3706;
+ALTER TABLE  ONLY t2 NOT OF, ALTER c1 DROP NOT NULL, ALTER c0  RESET(n_distinct, n_distinct_inherited), ENABLE ROW LEVEL SECURITY, FORCE ROW LEVEL SECURITY, OWNER TO SESSION_USER, ALTER c1 SET STORAGE MAIN;
+INSERT INTO t0(c1) VALUES(248692327);
+UPDATE t2 SET c1=DEFAULT WHERE (((((((((((('(-842840284,1106427807)'::int4range)+('[-873126374,1560266397]'::int4range)))+((('(-1747688568,170585534]'::int4range)+(NULL)))))<<((((('[-715143099,1019797551)'::int4range)+('(-811654002,170848963]'::int4range)))*((('(-2103618942,56159538]'::int4range)-('(-1361620707,19984829)'::int4range)))))))AND(t2.c0~lower(t2.c0))))AND(t2.c0!~t2.c0)))OR(upper_inc((('[-75984589,599324315)'::int4range)-('[-1258793944,-211692735]'::int4range)))));
+UPDATE t1 SET c1=(t1.c1), c0=(t1.c0) WHERE pg_is_other_temp_schema();
+UPDATE t2 SET c1='1868190595' WHERE (t2.c0 SIMILAR TO t2.c0);
+RESET ROLE;
+DISCARD ALL;
+INSERT INTO t4(c0) VALUES(300780001);
+INSERT INTO t0(c0, c1) VALUES((((0.5334365639082644)::VARCHAR)||(TRUE)), -813817893), (rpad(((num_nonnulls((0.43442667)::MONEY))*(length(''))), CAST(NOT (FALSE) AS VARCHAR)), 2044894660), ((('88.234.101.194')::VARCHAR(987) COLLATE "fur_IT.utf8"), + (pg_trigger_depth()));
+INSERT INTO t4(c0) VALUES((((-2.1026682E9)::INT)+(CAST(((('1045109075')||(0.4649139545112996)) COLLATE "cy_GB.utf8") AS INT))));
+INSERT INTO t0(c0) VALUES('');
+INSERT INTO t4(c0) VALUES(1004515022);
+INSERT INTO t4(c0) OVERRIDING SYSTEM VALUE VALUES(strpos(((B'1000000000001011000001000101000')::VARCHAR(697) COLLATE "kab_DZ.utf8"), (((0.3995314316539199)::VARCHAR(766))||(0.08364380483831058))));
+INSERT INTO t0(c1, c0) VALUES(masklen('242.87.107.20'), (CAST('186.48.60.249' AS VARCHAR) COLLATE "li_BE.utf8")), (-1548386480, 'i[[*]'), (658962600, 'pYBDp');
+UPDATE t0 SET c1=DEFAULT, c0='' WHERE ((t0.c0)LIKE(t0.c0));
+INSERT INTO t0(c0) VALUES(''), (CAST((((masklen('70.254.243.244'))/(+ (-990777469))))::INT AS VARCHAR(925))), ('0.16510446176023574');
+UPDATE t4 SET c0=-679995830 WHERE (((t4.c0)/(t4.c0))) NOT IN (0.08864366955233283);
+DELETE FROM ONLY t4 RETURNING 0.010242407291215172;
+DROP INDEX IF EXISTS i0, i0 CASCADE;
+UPDATE t4 SET c0=-826225151 WHERE (CAST(0.6314683800826008 AS INT)) BETWEEN (t4.c0) AND (t4.c0);
+UPDATE t0 SET c1=1460630722, c0=(t0.c0);
+UPDATE t0 SET c0=(CAST(t0.c1 AS VARCHAR)), c1=-608117006 WHERE NOT (pg_jit_available());
+CREATE STATISTICS  IF NOT EXISTS s0 (ndistinct) ON c1, c0 FROM t0;
+INSERT INTO t0(c1) VALUES(747334051) ON CONFLICT (c1) DO NOTHING;
+INSERT INTO t4(c0) VALUES(-842840284), (1297730107), (2123430691);
+INSERT INTO t0(c0, c1) VALUES('-1898694919', -1765233346), ('', -1300448872), (((((('')||(TRUE)) COLLATE "bhb_IN.utf8") COLLATE "cs_CZ.utf8") COLLATE "nan_TW.utf8"), ((((((('[-326108821,801885628)'::int4range)+('[-1139674002,679000155)'::int4range)))-((('(-18650882,1753374401]'::int4range)-('(-1428002540,247026404)'::int4range)))))+((('[1730723988,2096362034]'::int4range)*(CAST(FALSE AS int4range))))))::INT);
+INSERT INTO t4(c0) VALUES(552150449);
+INSERT INTO t0(c1) OVERRIDING SYSTEM VALUE VALUES(-2087182078) ON CONFLICT (c0) DO NOTHING;
+INSERT INTO t0(c0, c1) VALUES('', ((0.058976643)::MONEY)::INT);
+INSERT INTO t0(c0, c1) VALUES(upper(((('E*')::VARCHAR)||('105.149.242.74'))), 501061062);
+INSERT INTO t0(c1, c0) VALUES(CAST(0.5174108 AS INT), '|[');
+RESET ALL;
+ALTER TABLE  ONLY t4 ALTER c0 SET DEFAULT length(((CAST(B'11100101100110011111111111010' AS VARCHAR(30)))||(-3.95164844E8))), ALTER c0  RESET(n_distinct, n_distinct_inherited), ALTER c0 SET NOT NULL, VALIDATE CONSTRAINT asdf, SET WITHOUT OIDS, OWNER TO CURRENT_USER, ALTER c0 SET STORAGE MAIN;
+
+
+==== window oracle summary (327 s) ====
+       1  postgres FOLD | MISMATCH | GLOBAL / row-key helper / filter
+       1  postgres FOLD | MISMATCH | ORDERED / row-key helper / filter
+      15  postgres FOLD | MISMATCH | PARTITION / GROUP BY helper / filter
+      20  postgres FOLD | MISMATCH | PARTITION / GROUP BY helper / projection
+    4606  postgres FOLD | attempted
+     741  postgres FOLD | checked GROUP BY helper
+     387  postgres FOLD | checked aggregate helper
+    1872  postgres FOLD | checked row-key helper
+    3000  postgres FOLD | compared
+       2  postgres FOLD | float sum compared for NULL-ness only (no error bound)
+     131  postgres FOLD | float sum compared within its error bound
+     474  postgres FOLD | helper rows 0
+     939  postgres FOLD | helper rows 1
+     321  postgres FOLD | helper rows 10+
+    1277  postgres FOLD | helper rows 2-9
+     786  postgres FOLD | ignored (error in setup query)
+      11  postgres FOLD | ignored (expected error on one side)
+       2  postgres FOLD | ignored (too many rows)
+     237  postgres FOLD | FIRST SEEN | GLOBAL / row-key helper / filter
+     161  postgres FOLD | FIRST SEEN | ORDERED / row-key helper / filter
+      11  postgres FOLD | FIRST SEEN | PARTITION / GROUP BY helper / filter
+      31  postgres FOLD | FIRST SEEN | PARTITION / GROUP BY helper / projection
+exit code 0, 330 s

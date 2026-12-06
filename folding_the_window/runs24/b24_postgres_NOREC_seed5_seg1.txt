@@ -1,0 +1,1483 @@
+java.lang.OutOfMemoryError: Java heap space
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2336)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:356)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:496)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:413)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:333)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:319)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:295)
+	at org.postgresql.jdbc.PgStatement.executeQuery(PgStatement.java:244)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecuteAndGet(SQLQueryAdapter.java:196)
+	at sqlancer.common.query.SQLQueryAdapter.executeAndGet(SQLQueryAdapter.java:177)
+	at sqlancer.common.query.SQLQueryAdapter.executeAndGet(SQLQueryAdapter.java:172)
+	at sqlancer.common.oracle.NoRECOracle.countRows(NoRECOracle.java:182)
+	at sqlancer.common.oracle.NoRECOracle.lambda$1(NoRECOracle.java:134)
+	at sqlancer.common.oracle.NoRECOracle$$Lambda/0x00007fd4f41ba190.apply(Unknown Source)
+	at sqlancer.common.oracle.NoRECOracle.check(NoRECOracle.java:140)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:61)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.runWith(Thread.java:1596)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+--java.lang.OutOfMemoryError: Java heap space
+--	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2336)
+--	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:356)
+--	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:496)
+--	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:413)
+--	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:333)
+--	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:319)
+--	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:295)
+--	at org.postgresql.jdbc.PgStatement.executeQuery(PgStatement.java:244)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecuteAndGet(SQLQueryAdapter.java:196)
+--	at sqlancer.common.query.SQLQueryAdapter.executeAndGet(SQLQueryAdapter.java:177)
+--	at sqlancer.common.query.SQLQueryAdapter.executeAndGet(SQLQueryAdapter.java:172)
+--	at sqlancer.common.oracle.NoRECOracle.countRows(NoRECOracle.java:182)
+--	at sqlancer.common.oracle.NoRECOracle.lambda$1(NoRECOracle.java:134)
+--	at sqlancer.common.oracle.NoRECOracle$$Lambda/0x00007fd4f41ba190.apply(Unknown Source)
+--	at sqlancer.common.oracle.NoRECOracle.check(NoRECOracle.java:140)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:61)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.runWith(Thread.java:1596)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--
+-- Time: 2026/10/06 04:28:26
+-- Database: w2525936279x0
+-- Database version: 20devel
+-- seed value: 5001
+\c test;
+DROP DATABASE IF EXISTS w2525936279x0;
+CREATE DATABASE w2525936279x0 ;
+\c w2525936279x0;
+CREATE TABLE IF NOT EXISTS t0(c0 int4range  DEFAULT ((((((((('(21941758,617836356)'::int4range)-('[-1598874081,-779720225]'::int4range)))-((('(-1893318120,1636549864)'::int4range)-('[232081461,412935506)'::int4range)))))-((((('[-1269082894,-474132584)'::int4range)*('(-723803366,318326989]'::int4range)))+((('[-185628119,1521254321]'::int4range)*('[-1419516379,2112858557]'::int4range)))))))*((('(-70372571,1234680725)'::int4range)+((((('[-1307422949,20142672)'::int4range)*('(-1029537987,2026948224]'::int4range)))+((('[-1768975695,1604574714]'::int4range)-('[232081461,723143856)'::int4range))))))))) NULL UNIQUE PRIMARY KEY) PARTITION BY HASH((CAST(0.5148524 AS MONEY)));
+CREATE TABLE t0(c0 DECIMAL , PRIMARY KEY(c0), UNIQUE(c0), CHECK(((((CAST(0.20928046 AS VARCHAR))||(inet_client_port())))LIKE(('155.6.192.119')::VARCHAR(847)))), EXCLUDE (c0 jsonb_ops NULLS LAST WITH !~*)) PARTITION BY RANGE((0.9977778782751283), ('149.145.155.20')array_ops, (+ (CAST(0.45465441957494157 AS INT)))int2_ops);
+CREATE TEMPORARY TABLE t0(c0 REAL , UNIQUE(c0), PRIMARY KEY(c0)) PARTITION BY RANGE((CAST(((((((B'1111101110100011000011100001')||(B'10010111100011100010101000000')))>>(((B'1011011111011011001011100000110')>>(B'10111111100011101010111001110')))))#(((((B'1111111111111111111111111111111111010011011010001110001000100011')||(B'1010011111100010000111100011100')))|(((B'1110101111000111011101010011110')&(B'1111111111111111111111111111111110110110001011101000000010001101')))))) AS BOOLEAN))timetz_minmax_multi_ops);
+CREATE UNLOGGED TABLE IF NOT EXISTS t0(c0 int4range  PRIMARY KEY UNIQUE, EXCLUDE (c0 bpchar_minmax_ops NULLS FIRST WITH =)) PARTITION BY LIST((((((((((B'11101000111111001000010110101')<<(B'10001100000000110100010000110')))|(((B'1111111111111111111111111111111110000110001100100010111101011010')&(B'101100111111101111010001001101')))))>>(((((B'1111111111111111111111111111111111000111100010111000110111100111')>>(B'110010011000010101100011110001')))||(((B'1001101100010010010011011100100')<<(B'100111110011010001000101001110')))))))#(((((((B'10000100100011111111010010011')>>(B'1111111111111111111111111111111110101001011101000010101110011100')))<<(((B'1111111111111111111111111111111111010011111110000000110000000011')<<(B'1111110110010010001100101110100')))))>>(((((B'1111111111111111111111111111111110010001101111000011011001011001')|(B'1111111111111111111111111111111111110111011100001101010011011100')))>>(((B'1001000011110100110010010110')<<(B'100011011111001110111010001001')))))))))interval_bloom_ops);
+CREATE UNLOGGED TABLE t0(c0 inet  CHECK (lower_inc((((('(488607925,1503916155]'::int4range)-('[1251532786,1949745072)'::int4range)))*((('(-9223372036854775808,306793504]'::int4range)-('(1437831283,1714308545]'::int4range)))))) NO INHERIT UNIQUE PRIMARY KEY NULL, c1 boolean , c2 money  UNIQUE DEFAULT (CAST(-9.32127E8 AS MONEY)) NULL);
+CREATE TABLE t0(c0 TEXT COLLATE "ar_LB.utf8"  UNIQUE, PRIMARY KEY(c0)) PARTITION BY RANGE(((((((B'1110111110111011000011100110011')::VARCHAR(101))LIKE(btrim(t0.c0, t0.c0))))::INT)::VARCHAR));
+CREATE TEMPORARY TABLE t0(c0 int4range  NOT NULL UNIQUE, UNIQUE(c0), CHECK(((((((TRUE)::VARCHAR)||(((FALSE)AND(FALSE)))))||('230.51.18.79')) SIMILAR TO lower((0.5960358)::VARCHAR))), EXCLUDE (c0 cidr_ops DESC NULLS LAST WITH -, c0 timestamptz_ops NULLS LAST WITH ~), PRIMARY KEY(c0)) PARTITION BY LIST((((right((('宀~7kX\rG')||('210.202.149.154')), + (342110298)))||(((CAST('53.241.244.55' AS VARCHAR(600)))||(t0.c0)))))) ON COMMIT PRESERVE ROWS ;
+CREATE TABLE IF NOT EXISTS t0(c0 int4range , PRIMARY KEY(c0)) PARTITION BY LIST((0.7821639588274182));
+CREATE TEMPORARY TABLE IF NOT EXISTS t0(c0 BIT VARYING(415) , c1 money  PRIMARY KEY NULL CHECK (((t0.c1)<(CAST(0.62879723 AS MONEY)))) UNIQUE) USING heap ON COMMIT DROP ;
+CREATE TEMPORARY TABLE IF NOT EXISTS t0(c0 BIT VARYING(337)  PRIMARY KEY) PARTITION BY LIST((t0.c0)pg_lsn_ops) ON COMMIT PRESERVE ROWS ;
+CREATE TABLE IF NOT EXISTS t0(c0 bigint  NULL PRIMARY KEY GENERATED  ALWAYS AS (t0.c0) STORED) PARTITION BY LIST((t0.c0)array_ops);
+CREATE TEMP TABLE IF NOT EXISTS t0(c0 REAL , UNIQUE(c0), EXCLUDE (('192.94.0.194') WITH ~*) WHERE ((NOT (lower_inc('[791093690,1164070527)'::int4range)))::BOOLEAN)) PARTITION BY RANGE((- (CAST(masklen('155.222.46.198') AS INT))), (('94.158.115.166')::INT), (((((((((B'1110000100111011111011111111')<<(B'1011011100110100110100100101000')))&(((B'1110100100110111010001101011111')>>(B'1111111111111111111111111111111111100011010100100011111000011100')))))#(((((B'1010110100000110110100000100001')<<(B'1111111111111111111111111111111110110001111011110110010111111000')))<<(((B'1111111111111111111111111111111111110010101110011011001110101001')<<(NULL)))))))&(((((B'101000101010101010100101101')#(((B'111010010100100110011100100')|(B'1110011100110011010111011100101')))))<<(((((B'100100110100110110111101000100')&(B'1111111111111111111111111111111110101100111010010001001111110101')))>>(((B'1111110101111010100111001011011')||(B'1100000011100001110001101110011'))))))))));
+CREATE TEMP TABLE IF NOT EXISTS t0(c0 DECIMAL ) PARTITION BY HASH((num_nulls(abs(-231261660), '136.228.18.202', '147.246.125.105')));
+CREATE TEMPORARY TABLE IF NOT EXISTS t0(c0 boolean , c1 BIT VARYING(128) , c2 BIT VARYING(122) ) PARTITION BY HASH((replace((('' COLLATE "ar_QA.utf8") COLLATE "pl_PL.utf8"), ((0.6860131)::MONEY)::VARCHAR)));
+CREATE TEMPORARY TABLE IF NOT EXISTS t0(c0 FLOAT  UNIQUE, PRIMARY KEY(c0) WITH (autovacuum_analyze_scale_factor=0.5, autovacuum_enabled=1, autovacuum_vacuum_scale_factor=0.1, fillfactor=10, autovacuum_freeze_min_age=817829500, autovacuum_vacuum_cost_limit=5488), CHECK(NOT (((((((((((TRUE)AND(FALSE)))AND(TRUE)))AND((((('(-1698536171,-260114315)'::int4range)<<('(-1234627190,2142457815)'::int4range)))AND((t0.c0) BETWEEN (0.7907081) AND (t0.c0))))))OR(((('')LIKE('j5(胜OUQ.'))) IS NULL)))AND((((1221590553)%(-1130315722))) BETWEEN (0.38203242790195757) AND (0.44749856273347743))))), EXCLUDE (c0 WITH *) WHERE (((-0.0)>=(t0.c0))), UNIQUE(c0)) WITH (autovacuum_freeze_table_age=730698375, parallel_workers=743, fillfactor=84, autovacuum_freeze_max_age=1170911634, autovacuum_enabled=0, autovacuum_freeze_min_age=203509757, autovacuum_analyze_threshold=2008223879, autovacuum_vacuum_cost_delay=50, autovacuum_analyze_scale_factor=0);
+CREATE TABLE IF NOT EXISTS t0(c0 REAL , c1 inet  CHECK ((0.5904935332461091) IS NOT NULL) NULL PRIMARY KEY UNIQUE) WITH (fillfactor=19, autovacuum_freeze_table_age=1823409019, autovacuum_freeze_max_age=677254100, autovacuum_vacuum_cost_limit=6565, autovacuum_freeze_min_age=421096808, autovacuum_vacuum_scale_factor=0.8, autovacuum_analyze_scale_factor=0.1, autovacuum_vacuum_cost_delay=66, autovacuum_enabled=1, autovacuum_analyze_threshold=389254697, autovacuum_vacuum_threshold=953157109);
+CREATE UNLOGGED TABLE IF NOT EXISTS t0(c0 REAL , c1 BIT VARYING(252)  UNIQUE PRIMARY KEY DEFAULT (((((((((B'1111111111111111111111111111111110010101011111010101001011100011')|(B'1111111111111111111111111111111110110100111011100101110110001110')))||(((B'1111111111111111111111111111111111010011101110001001000000000111')<<(B'1111111111111111111111111111111111110010101110011011001110101001')))))&(((((B'1111111111111111111111111111111111000010101000100111111100111101')&(B'1111111111111111111111111111111111111011101010110100010001001110')))>>(((B'100011101110100111100011000111')>>(B'1101100000001101110101001000111')))))))&(((((((B'1111111111111111111111111111111111100110000010001101010010111010')|(B'1001010100110001101111111110010')))>>(((B'1111111111111111111111111111111110110000000010111000100010010110')&(B'1010101011010110000110011110000')))))<<(((((B'1111111111111111111111111111111111100110110011000101011111110101')||(B'1110111000101110100100101100001')))|(('[-382629808,151102987)'::int4range)::BIT))))))) CHECK ((((('cr	-' COLLATE "om_ET.utf8"))||(CAST(t0.c1 AS INT))) SIMILAR TO left(- (0), ('' COLLATE "ru_RU.utf8")))) NOT NULL) PARTITION BY RANGE((- ((((CAST(0.69364876 AS MONEY))::INT)*(((- (-1660632677))^(num_nulls('[342110298,453445891)'::int4range))))))));
+CREATE TABLE IF NOT EXISTS t0(c0 DECIMAL  UNIQUE, c1 FLOAT  NOT NULL PRIMARY KEY DEFAULT (- ((CAST('177.157.233.164' AS INT))::INT)), c2 boolean  NOT NULL, UNIQUE(c2, c1)) PARTITION BY HASH((((((((('(-738718717,1567698623)'::int4range)-('[-2102813919,-480509795]'::int4range)))::VARCHAR)||(t0.c2)))||(0.8690403)))time_minmax_multi_ops);
+CREATE TEMPORARY TABLE IF NOT EXISTS t0(c0 inet , CHECK((((((((('[188016275,617836356)'::int4range)+('(-1441310016,1251532786)'::int4range)))+((('(-1391354297,-1375278633]'::int4range)*('(-1808625959,-1014246327)'::int4range)))))*((((('[-1130315722,318174902]'::int4range)*('[-1981933720,-594048507)'::int4range)))-((('(958208849,1139754899)'::int4range)*('(487397903,757808222)'::int4range)))))))<<((((((('(-766307956,-749972593)'::int4range)+('[770459446,1511076234]'::int4range)))-((('(562148395,795593297]'::int4range)-('(-744039739,1113639102)'::int4range)))))-((((('(-2043531430,-1234627190]'::int4range)+('(-1028334721,-370362668]'::int4range)))-((('(-1164030056,254891509]'::int4range)-('[337892735,1908827479]'::int4range))))))))), PRIMARY KEY(c0), EXCLUDE (c0 array_ops NULLS LAST WITH *<=) WHERE ((((((upper(''))LIKE(CAST(754906189 AS VARCHAR(292))))) IS UNKNOWN)AND((((t0.c0)!=(t0.c0))) IS FALSE)))) USING heap WITH (autovacuum_vacuum_scale_factor=0.2);
+CREATE UNLOGGED TABLE t0(c0 smallint  UNIQUE DEFAULT (CAST(0.43398982 AS INT)) PRIMARY KEY) PARTITION BY RANGE((((lower_inf((((('(-211966356,1444017937]'::int4range)-('(1311339561,1697203153)'::int4range)))+((('(1363238246,2050651855]'::int4range)-('[-871776830,1807332510)'::int4range))))))AND(('78.217.242.144')::BOOLEAN)))timetz_minmax_multi_ops);
+CREATE TABLE t0(c0 DECIMAL );
+CREATE TEMPORARY TABLE t1(c0 BIT VARYING(24)  UNIQUE, CHECK(((t1.c0)=(((t1.c0)&(((((t1.c0)&(t1.c0)))>>(t1.c0))))))), PRIMARY KEY(c0), FOREIGN KEY (c0) REFERENCES t0(c0) ON UPDATE RESTRICT) INHERITS(t0);
+CREATE UNLOGGED TABLE t1(LIKE t0);
+CREATE UNLOGGED TABLE t2(c0 int4range , PRIMARY KEY(c0), EXCLUDE (c0 ASC WITH =, ('25.234.101.133') NULLS FIRST WITH ~~) WITH (autovacuum_enabled=1, autovacuum_analyze_scale_factor=1.0E-5, autovacuum_vacuum_cost_delay=90, parallel_workers=502, autovacuum_vacuum_scale_factor=0.01, autovacuum_freeze_table_age=1643128828, autovacuum_freeze_min_age=243341151, autovacuum_freeze_max_age=1916262993, autovacuum_vacuum_threshold=1886136873, fillfactor=82, autovacuum_analyze_threshold=1512170388, autovacuum_vacuum_cost_limit=9772) WHERE ((t2.c0) BETWEEN SYMMETRIC (t2.c0) AND (t2.c0)), UNIQUE(c0)) USING heap;
+CREATE UNLOGGED TABLE IF NOT EXISTS t2(LIKE t1);
+CREATE TEMPORARY TABLE IF NOT EXISTS t3(LIKE t2);
+CREATE TABLE t4(c0 bigint  NULL) INHERITS(t1, t2) USING heap;
+CREATE TEMP TABLE t4(c0 BIT VARYING(282)  DEFAULT (((B'1111111111111111111111111111111111100000101011100100000011000010')<<(((((B'1010101101011000011101101001100')<<(((B'111000011101011011010111101001')>>(B'1111111111111111111111111111111110000101000101101010111110110101')))))<<(((((B'1011010001010100001110010010101')&(B'1111111111111111111111111111111111000010101000100111111100111101')))<<(((B'110001100111010101000000000011')>>(B'1011110000100011010101010101000'))))))))) UNIQUE NULL PRIMARY KEY, c1 int4range , c2 FLOAT ) INHERITS(t0) PARTITION BY RANGE((t4.c1));
+CREATE TEMPORARY TABLE IF NOT EXISTS t4(LIKE t1);
+INSERT INTO t4(c0) OVERRIDING USER VALUE VALUES(0.20424267811829855), (0.6926186836874385), (0.631039463223293);
+DROP INDEX IF EXISTS i0 CASCADE;
+INSERT INTO t3(c0) VALUES(0.12185609624574423);
+INSERT INTO t0(c0) VALUES(0.9911251292031736);
+INSERT INTO t4(c0) VALUES(0.8167660051087391);
+INSERT INTO t0(c0) VALUES(0.9566668235244317);
+UNLISTEN *;
+DELETE FROM ONLY t2;
+INSERT INTO t2(c0) VALUES(0.3297513127064873);
+REINDEX TABLE CONCURRENTLY t3;
+UPDATE t3 SET c0=0.7744779446193996 WHERE CAST('248.226.7.49' AS BOOLEAN);
+UPDATE t2 SET c0=0.6926986066817503 WHERE (0.03459907822307162) BETWEEN SYMMETRIC (t2.c0) AND (t2.c0);
+UPDATE t0 SET c0=(0.8908983692749841) WHERE (((((('[-1501287692,1479030168]'::int4range)+('(-1234627190,-399194234]'::int4range)))-('[-1858680967,1887762312)'::int4range)))::VARCHAR(853) SIMILAR TO CAST(lower('[-1698039864,2107162588]'::int4range) AS VARCHAR(552)));
+DELETE FROM ONLY t2 RETURNING ('Infinity')::BOOLEAN;
+DELETE FROM ONLY t2 WHERE ((((range_merge(((NULL)*('[-1504013376,1905754297]'::int4range)), (('[-1951608794,1222247388]'::int4range)*('[-1517579416,1941194344)'::int4range))))-((((('[-1436700956,1521231420)'::int4range)*('[0,798958674)'::int4range)))*((('(-770698186,1203542984]'::int4range)+('(-738718717,1452339373)'::int4range)))))))-|-((((((('(1598639733,2024860503)'::int4range)*('(-509149463,89674776]'::int4range)))-((('(-1708080219,516602959]'::int4range)+('(-968349308,-860615781)'::int4range)))))-((((('(-1967973175,-1132554718)'::int4range)+('[-760411650,1698905081)'::int4range)))+((('[-934377950,1495660005]'::int4range)+('[-151441862,306793504)'::int4range))))))));
+DELETE FROM ONLY t0 WHERE CAST(0.4935193072519952 AS BOOLEAN);
+DELETE FROM t1;
+CREATE TABLESPACE tablespace292014038 LOCATION '/tmp/postgresql/tablespace292014038';
+CREATE TABLESPACE tablespace1656034731 LOCATION '/tmp/postgresql/tablespace1656034731';
+CREATE TABLESPACE tablespace182377112 LOCATION '/tmp/postgresql/tablespace182377112';
+CREATE TABLESPACE tablespace669793456 LOCATION '/tmp/postgresql/tablespace669793456';
+CREATE TABLESPACE tablespace1093630611 LOCATION '/tmp/postgresql/tablespace1093630611';
+CREATE TABLESPACE tablespace98078570 LOCATION '/tmp/postgresql/tablespace98078570';
+CREATE TABLESPACE tablespace78822407 LOCATION '/tmp/postgresql/tablespace78822407';
+CREATE TABLESPACE tablespace1511646395 LOCATION '/tmp/postgresql/tablespace1511646395';
+CREATE TABLESPACE tablespace928449632 LOCATION '/tmp/postgresql/tablespace928449632';
+CREATE TABLESPACE tablespace1841762730 LOCATION '/tmp/postgresql/tablespace1841762730';
+CREATE TABLESPACE tablespace1370678902 LOCATION '/tmp/postgresql/tablespace1370678902';
+CREATE TABLESPACE tablespace998475625 LOCATION '/tmp/postgresql/tablespace998475625';
+CREATE TABLESPACE tablespace1557028556 LOCATION '/tmp/postgresql/tablespace1557028556';
+CREATE TABLESPACE tablespace1076076120 LOCATION '/tmp/postgresql/tablespace1076076120';
+CREATE TABLESPACE tablespace1060393450 LOCATION '/tmp/postgresql/tablespace1060393450';
+CREATE TABLESPACE tablespace310984778 LOCATION '/tmp/postgresql/tablespace310984778';
+CREATE TABLESPACE tablespace534400750 LOCATION '/tmp/postgresql/tablespace534400750';
+CREATE TABLESPACE tablespace1527497652 LOCATION '/tmp/postgresql/tablespace1527497652';
+CREATE TABLESPACE tablespace1426765845 LOCATION '/tmp/postgresql/tablespace1426765845';
+CREATE TABLESPACE tablespace467200592 LOCATION '/tmp/postgresql/tablespace467200592';
+CREATE TABLESPACE tablespace1893569429 LOCATION '/tmp/postgresql/tablespace1893569429';
+CREATE TABLESPACE tablespace929698951 LOCATION '/tmp/postgresql/tablespace929698951';
+CREATE TABLESPACE tablespace2047764091 LOCATION '/tmp/postgresql/tablespace2047764091';
+CREATE TABLESPACE tablespace394779700 LOCATION '/tmp/postgresql/tablespace394779700';
+CREATE TABLESPACE tablespace994155417 LOCATION '/tmp/postgresql/tablespace994155417';
+CREATE TABLESPACE tablespace1871145074 LOCATION '/tmp/postgresql/tablespace1871145074';
+CREATE TABLESPACE tablespace1781668047 LOCATION '/tmp/postgresql/tablespace1781668047';
+CREATE TABLESPACE tablespace1787817103 LOCATION '/tmp/postgresql/tablespace1787817103';
+CREATE TABLESPACE tablespace468173847 LOCATION '/tmp/postgresql/tablespace468173847';
+CREATE TABLESPACE tablespace1475077165 LOCATION '/tmp/postgresql/tablespace1475077165';
+CREATE TABLESPACE tablespace1294064415 LOCATION '/tmp/postgresql/tablespace1294064415';
+CREATE TABLESPACE tablespace1926282825 LOCATION '/tmp/postgresql/tablespace1926282825';
+CREATE TABLESPACE tablespace2058100393 LOCATION '/tmp/postgresql/tablespace2058100393';
+CREATE TABLESPACE tablespace1774242235 LOCATION '/tmp/postgresql/tablespace1774242235';
+CREATE TABLESPACE tablespace1115943979 LOCATION '/tmp/postgresql/tablespace1115943979';
+CREATE TABLESPACE tablespace1859540115 LOCATION '/tmp/postgresql/tablespace1859540115';
+CREATE TABLESPACE tablespace1956822953 LOCATION '/tmp/postgresql/tablespace1956822953';
+CREATE TABLESPACE tablespace319033520 LOCATION '/tmp/postgresql/tablespace319033520';
+CREATE TABLESPACE tablespace1662310268 LOCATION '/tmp/postgresql/tablespace1662310268';
+CREATE TABLESPACE tablespace1640361842 LOCATION '/tmp/postgresql/tablespace1640361842';
+CREATE TABLESPACE tablespace819500145 LOCATION '/tmp/postgresql/tablespace819500145';
+CREATE TABLESPACE tablespace1509869181 LOCATION '/tmp/postgresql/tablespace1509869181';
+CREATE TABLESPACE tablespace66527184 LOCATION '/tmp/postgresql/tablespace66527184';
+CREATE TABLESPACE tablespace653406157 LOCATION '/tmp/postgresql/tablespace653406157';
+CREATE TABLESPACE tablespace1233174951 LOCATION '/tmp/postgresql/tablespace1233174951';
+CREATE TABLESPACE tablespace512702101 LOCATION '/tmp/postgresql/tablespace512702101';
+CREATE TABLESPACE tablespace2075169085 LOCATION '/tmp/postgresql/tablespace2075169085';
+CREATE TABLESPACE tablespace2008515515 LOCATION '/tmp/postgresql/tablespace2008515515';
+CREATE TABLESPACE tablespace1737984365 LOCATION '/tmp/postgresql/tablespace1737984365';
+CREATE TABLESPACE tablespace620223181 LOCATION '/tmp/postgresql/tablespace620223181';
+CREATE TABLESPACE tablespace1047339899 LOCATION '/tmp/postgresql/tablespace1047339899';
+CREATE TABLESPACE tablespace2036456134 LOCATION '/tmp/postgresql/tablespace2036456134';
+CREATE TABLESPACE tablespace119781807 LOCATION '/tmp/postgresql/tablespace119781807';
+CREATE TABLESPACE tablespace2063864700 LOCATION '/tmp/postgresql/tablespace2063864700';
+CREATE TABLESPACE tablespace1631654966 LOCATION '/tmp/postgresql/tablespace1631654966';
+CREATE TABLESPACE tablespace2147263043 LOCATION '/tmp/postgresql/tablespace2147263043';
+CREATE TABLESPACE tablespace375366211 LOCATION '/tmp/postgresql/tablespace375366211';
+CREATE TABLESPACE tablespace829663192 LOCATION '/tmp/postgresql/tablespace829663192';
+CREATE TABLESPACE tablespace1916993823 LOCATION '/tmp/postgresql/tablespace1916993823';
+CREATE TABLESPACE tablespace235800914 LOCATION '/tmp/postgresql/tablespace235800914';
+CREATE TABLESPACE tablespace1110610781 LOCATION '/tmp/postgresql/tablespace1110610781';
+CREATE TABLESPACE tablespace1354632736 LOCATION '/tmp/postgresql/tablespace1354632736';
+CREATE TABLESPACE tablespace360122974 LOCATION '/tmp/postgresql/tablespace360122974';
+CREATE TABLESPACE tablespace945720668 LOCATION '/tmp/postgresql/tablespace945720668';
+CREATE TABLESPACE tablespace1183048619 LOCATION '/tmp/postgresql/tablespace1183048619';
+CREATE TABLESPACE tablespace1633582068 LOCATION '/tmp/postgresql/tablespace1633582068';
+CREATE TABLESPACE tablespace2091121840 LOCATION '/tmp/postgresql/tablespace2091121840';
+CREATE TABLESPACE tablespace2014170679 LOCATION '/tmp/postgresql/tablespace2014170679';
+CREATE TABLESPACE tablespace17858184 LOCATION '/tmp/postgresql/tablespace17858184';
+CREATE TABLESPACE tablespace1425653351 LOCATION '/tmp/postgresql/tablespace1425653351';
+CREATE TABLESPACE tablespace441156551 LOCATION '/tmp/postgresql/tablespace441156551';
+CREATE TABLESPACE tablespace475376236 LOCATION '/tmp/postgresql/tablespace475376236';
+CREATE TABLESPACE tablespace1368128120 LOCATION '/tmp/postgresql/tablespace1368128120';
+CREATE TABLESPACE tablespace382655107 LOCATION '/tmp/postgresql/tablespace382655107';
+CREATE TABLESPACE tablespace1579050077 LOCATION '/tmp/postgresql/tablespace1579050077';
+CREATE TABLESPACE tablespace2021434219 LOCATION '/tmp/postgresql/tablespace2021434219';
+CREATE TABLESPACE tablespace32913186 LOCATION '/tmp/postgresql/tablespace32913186';
+CREATE TABLESPACE tablespace117667150 LOCATION '/tmp/postgresql/tablespace117667150';
+CREATE TABLESPACE tablespace1533394598 LOCATION '/tmp/postgresql/tablespace1533394598';
+CREATE TABLESPACE tablespace429427192 LOCATION '/tmp/postgresql/tablespace429427192';
+CREATE TABLESPACE tablespace103711671 LOCATION '/tmp/postgresql/tablespace103711671';
+CREATE TABLESPACE tablespace628950054 LOCATION '/tmp/postgresql/tablespace628950054';
+CREATE TABLESPACE tablespace1878677608 LOCATION '/tmp/postgresql/tablespace1878677608';
+CREATE TABLESPACE tablespace1122136596 LOCATION '/tmp/postgresql/tablespace1122136596';
+CREATE TABLESPACE tablespace1508724008 LOCATION '/tmp/postgresql/tablespace1508724008';
+CREATE TABLESPACE tablespace907527418 LOCATION '/tmp/postgresql/tablespace907527418';
+CREATE TABLESPACE tablespace1552084821 LOCATION '/tmp/postgresql/tablespace1552084821';
+CREATE TABLESPACE tablespace645722027 LOCATION '/tmp/postgresql/tablespace645722027';
+CREATE TABLESPACE tablespace544035959 LOCATION '/tmp/postgresql/tablespace544035959';
+CREATE TABLESPACE tablespace824999561 LOCATION '/tmp/postgresql/tablespace824999561';
+CREATE TABLESPACE tablespace1020433208 LOCATION '/tmp/postgresql/tablespace1020433208';
+CREATE TABLESPACE tablespace1269668455 LOCATION '/tmp/postgresql/tablespace1269668455';
+CREATE TABLESPACE tablespace1764584659 LOCATION '/tmp/postgresql/tablespace1764584659';
+CREATE TABLESPACE tablespace1618348196 LOCATION '/tmp/postgresql/tablespace1618348196';
+CREATE TABLESPACE tablespace1902118979 LOCATION '/tmp/postgresql/tablespace1902118979';
+CREATE TABLESPACE tablespace1386928712 LOCATION '/tmp/postgresql/tablespace1386928712';
+CREATE TABLESPACE tablespace559137271 LOCATION '/tmp/postgresql/tablespace559137271';
+CREATE TABLESPACE tablespace428317809 LOCATION '/tmp/postgresql/tablespace428317809';
+CREATE TABLESPACE tablespace1357853000 LOCATION '/tmp/postgresql/tablespace1357853000';
+CREATE TABLESPACE tablespace1228864438 LOCATION '/tmp/postgresql/tablespace1228864438';
+CREATE TABLESPACE tablespace1096525411 LOCATION '/tmp/postgresql/tablespace1096525411';
+CREATE TABLESPACE tablespace472181938 LOCATION '/tmp/postgresql/tablespace472181938';
+CREATE TABLESPACE tablespace1671791111 LOCATION '/tmp/postgresql/tablespace1671791111';
+CREATE TABLESPACE tablespace178359237 LOCATION '/tmp/postgresql/tablespace178359237';
+CREATE TABLESPACE tablespace852945305 LOCATION '/tmp/postgresql/tablespace852945305';
+CREATE TABLESPACE tablespace871171553 LOCATION '/tmp/postgresql/tablespace871171553';
+CREATE TABLESPACE tablespace1994553672 LOCATION '/tmp/postgresql/tablespace1994553672';
+CREATE TABLESPACE tablespace805829752 LOCATION '/tmp/postgresql/tablespace805829752';
+CREATE TABLESPACE tablespace975943250 LOCATION '/tmp/postgresql/tablespace975943250';
+CREATE TABLESPACE tablespace1508439705 LOCATION '/tmp/postgresql/tablespace1508439705';
+CREATE TABLESPACE tablespace190128978 LOCATION '/tmp/postgresql/tablespace190128978';
+CREATE TABLESPACE tablespace1720619292 LOCATION '/tmp/postgresql/tablespace1720619292';
+CREATE TABLESPACE tablespace1683486929 LOCATION '/tmp/postgresql/tablespace1683486929';
+CREATE TABLESPACE tablespace867123158 LOCATION '/tmp/postgresql/tablespace867123158';
+CREATE TABLESPACE tablespace1961337842 LOCATION '/tmp/postgresql/tablespace1961337842';
+CREATE TABLESPACE tablespace305828433 LOCATION '/tmp/postgresql/tablespace305828433';
+CREATE TABLESPACE tablespace283331873 LOCATION '/tmp/postgresql/tablespace283331873';
+CREATE TABLESPACE tablespace1928138003 LOCATION '/tmp/postgresql/tablespace1928138003';
+CREATE TABLESPACE tablespace2117716219 LOCATION '/tmp/postgresql/tablespace2117716219';
+CREATE TABLESPACE tablespace2096548475 LOCATION '/tmp/postgresql/tablespace2096548475';
+CREATE TABLESPACE tablespace742946124 LOCATION '/tmp/postgresql/tablespace742946124';
+CREATE TABLESPACE tablespace1095120024 LOCATION '/tmp/postgresql/tablespace1095120024';
+CREATE TABLESPACE tablespace2139333685 LOCATION '/tmp/postgresql/tablespace2139333685';
+CREATE TABLESPACE tablespace1804290542 LOCATION '/tmp/postgresql/tablespace1804290542';
+CREATE TABLESPACE tablespace255809416 LOCATION '/tmp/postgresql/tablespace255809416';
+CREATE TABLESPACE tablespace295501769 LOCATION '/tmp/postgresql/tablespace295501769';
+CREATE TABLESPACE tablespace450440699 LOCATION '/tmp/postgresql/tablespace450440699';
+CREATE TABLESPACE tablespace1370583852 LOCATION '/tmp/postgresql/tablespace1370583852';
+CREATE TABLESPACE tablespace997229743 LOCATION '/tmp/postgresql/tablespace997229743';
+CREATE TABLESPACE tablespace1626520419 LOCATION '/tmp/postgresql/tablespace1626520419';
+CREATE TABLESPACE tablespace904392468 LOCATION '/tmp/postgresql/tablespace904392468';
+CREATE TABLESPACE tablespace25513777 LOCATION '/tmp/postgresql/tablespace25513777';
+CREATE TABLESPACE tablespace1446725194 LOCATION '/tmp/postgresql/tablespace1446725194';
+CREATE TABLESPACE tablespace640815015 LOCATION '/tmp/postgresql/tablespace640815015';
+CREATE TABLESPACE tablespace1399305047 LOCATION '/tmp/postgresql/tablespace1399305047';
+CREATE TABLESPACE tablespace431303072 LOCATION '/tmp/postgresql/tablespace431303072';
+CREATE TABLESPACE tablespace1314338029 LOCATION '/tmp/postgresql/tablespace1314338029';
+CREATE TABLESPACE tablespace1767121067 LOCATION '/tmp/postgresql/tablespace1767121067';
+CREATE TABLESPACE tablespace479675307 LOCATION '/tmp/postgresql/tablespace479675307';
+CREATE TABLESPACE tablespace552629517 LOCATION '/tmp/postgresql/tablespace552629517';
+CREATE TABLESPACE tablespace154818142 LOCATION '/tmp/postgresql/tablespace154818142';
+CREATE TABLESPACE tablespace930182817 LOCATION '/tmp/postgresql/tablespace930182817';
+CREATE TABLESPACE tablespace1027483736 LOCATION '/tmp/postgresql/tablespace1027483736';
+CREATE TABLESPACE tablespace741799755 LOCATION '/tmp/postgresql/tablespace741799755';
+CREATE TABLESPACE tablespace1229767670 LOCATION '/tmp/postgresql/tablespace1229767670';
+CREATE TABLESPACE tablespace1785703944 LOCATION '/tmp/postgresql/tablespace1785703944';
+CREATE TABLESPACE tablespace718041926 LOCATION '/tmp/postgresql/tablespace718041926';
+CREATE TABLESPACE tablespace550059415 LOCATION '/tmp/postgresql/tablespace550059415';
+CREATE TABLESPACE tablespace907204807 LOCATION '/tmp/postgresql/tablespace907204807';
+CREATE TABLESPACE tablespace1896427 LOCATION '/tmp/postgresql/tablespace1896427';
+CREATE TABLESPACE tablespace156340803 LOCATION '/tmp/postgresql/tablespace156340803';
+CREATE TABLESPACE tablespace429611240 LOCATION '/tmp/postgresql/tablespace429611240';
+CREATE TABLESPACE tablespace194439139 LOCATION '/tmp/postgresql/tablespace194439139';
+CREATE TABLESPACE tablespace95040038 LOCATION '/tmp/postgresql/tablespace95040038';
+CREATE TABLESPACE tablespace522398021 LOCATION '/tmp/postgresql/tablespace522398021';
+CREATE TABLESPACE tablespace860545552 LOCATION '/tmp/postgresql/tablespace860545552';
+CREATE TABLESPACE tablespace1987803817 LOCATION '/tmp/postgresql/tablespace1987803817';
+CREATE TABLESPACE tablespace1771388854 LOCATION '/tmp/postgresql/tablespace1771388854';
+CREATE TABLESPACE tablespace707589264 LOCATION '/tmp/postgresql/tablespace707589264';
+CREATE TABLESPACE tablespace12142125 LOCATION '/tmp/postgresql/tablespace12142125';
+CREATE TABLESPACE tablespace104797946 LOCATION '/tmp/postgresql/tablespace104797946';
+CREATE TABLESPACE tablespace1462995164 LOCATION '/tmp/postgresql/tablespace1462995164';
+CREATE TABLESPACE tablespace1879225131 LOCATION '/tmp/postgresql/tablespace1879225131';
+CREATE TABLESPACE tablespace764107463 LOCATION '/tmp/postgresql/tablespace764107463';
+CREATE TABLESPACE tablespace1733987686 LOCATION '/tmp/postgresql/tablespace1733987686';
+CREATE TABLESPACE tablespace338606951 LOCATION '/tmp/postgresql/tablespace338606951';
+CREATE TABLESPACE tablespace200087777 LOCATION '/tmp/postgresql/tablespace200087777';
+CREATE TABLESPACE tablespace1525627415 LOCATION '/tmp/postgresql/tablespace1525627415';
+CREATE TABLESPACE tablespace1124257682 LOCATION '/tmp/postgresql/tablespace1124257682';
+CREATE TABLESPACE tablespace828646159 LOCATION '/tmp/postgresql/tablespace828646159';
+CREATE TABLESPACE tablespace1279969444 LOCATION '/tmp/postgresql/tablespace1279969444';
+CREATE TABLESPACE tablespace237594432 LOCATION '/tmp/postgresql/tablespace237594432';
+CREATE TABLESPACE tablespace846679650 LOCATION '/tmp/postgresql/tablespace846679650';
+CREATE TABLESPACE tablespace1035456897 LOCATION '/tmp/postgresql/tablespace1035456897';
+CREATE TABLESPACE tablespace1656641232 LOCATION '/tmp/postgresql/tablespace1656641232';
+CREATE TABLESPACE tablespace394934949 LOCATION '/tmp/postgresql/tablespace394934949';
+CREATE TABLESPACE tablespace669376558 LOCATION '/tmp/postgresql/tablespace669376558';
+CREATE TABLESPACE tablespace176983766 LOCATION '/tmp/postgresql/tablespace176983766';
+CREATE TABLESPACE tablespace1086477169 LOCATION '/tmp/postgresql/tablespace1086477169';
+CREATE TABLESPACE tablespace730633735 LOCATION '/tmp/postgresql/tablespace730633735';
+CREATE TABLESPACE tablespace118304546 LOCATION '/tmp/postgresql/tablespace118304546';
+CREATE TABLESPACE tablespace1991348639 LOCATION '/tmp/postgresql/tablespace1991348639';
+CREATE TABLESPACE tablespace878468174 LOCATION '/tmp/postgresql/tablespace878468174';
+CREATE TABLESPACE tablespace2130632954 LOCATION '/tmp/postgresql/tablespace2130632954';
+CREATE TABLESPACE tablespace1676062559 LOCATION '/tmp/postgresql/tablespace1676062559';
+CREATE TABLESPACE tablespace498532191 LOCATION '/tmp/postgresql/tablespace498532191';
+CREATE TABLESPACE tablespace919091060 LOCATION '/tmp/postgresql/tablespace919091060';
+CREATE TABLESPACE tablespace305614056 LOCATION '/tmp/postgresql/tablespace305614056';
+CREATE TABLESPACE tablespace2109807963 LOCATION '/tmp/postgresql/tablespace2109807963';
+CREATE TABLESPACE tablespace918172810 LOCATION '/tmp/postgresql/tablespace918172810';
+CREATE TABLESPACE tablespace1628697920 LOCATION '/tmp/postgresql/tablespace1628697920';
+CREATE TABLESPACE tablespace1987338601 LOCATION '/tmp/postgresql/tablespace1987338601';
+CREATE TABLESPACE tablespace290751475 LOCATION '/tmp/postgresql/tablespace290751475';
+CREATE TABLESPACE tablespace1591399677 LOCATION '/tmp/postgresql/tablespace1591399677';
+CREATE TABLESPACE tablespace549853878 LOCATION '/tmp/postgresql/tablespace549853878';
+CREATE TABLESPACE tablespace1001050274 LOCATION '/tmp/postgresql/tablespace1001050274';
+CREATE TABLESPACE tablespace75025108 LOCATION '/tmp/postgresql/tablespace75025108';
+CREATE TABLESPACE tablespace11117593 LOCATION '/tmp/postgresql/tablespace11117593';
+CREATE TABLESPACE tablespace281465788 LOCATION '/tmp/postgresql/tablespace281465788';
+CREATE TABLESPACE tablespace1545704277 LOCATION '/tmp/postgresql/tablespace1545704277';
+CREATE TABLESPACE tablespace977783988 LOCATION '/tmp/postgresql/tablespace977783988';
+CREATE TABLESPACE tablespace50472219 LOCATION '/tmp/postgresql/tablespace50472219';
+CREATE TABLESPACE tablespace1222978902 LOCATION '/tmp/postgresql/tablespace1222978902';
+CREATE TABLESPACE tablespace1717390654 LOCATION '/tmp/postgresql/tablespace1717390654';
+CREATE TABLESPACE tablespace244577665 LOCATION '/tmp/postgresql/tablespace244577665';
+CREATE TABLESPACE tablespace1725956950 LOCATION '/tmp/postgresql/tablespace1725956950';
+CREATE TABLESPACE tablespace141645813 LOCATION '/tmp/postgresql/tablespace141645813';
+CREATE TABLESPACE tablespace1425799493 LOCATION '/tmp/postgresql/tablespace1425799493';
+CREATE TABLESPACE tablespace196896938 LOCATION '/tmp/postgresql/tablespace196896938';
+CREATE TABLESPACE tablespace2095137364 LOCATION '/tmp/postgresql/tablespace2095137364';
+CREATE TABLESPACE tablespace1451553180 LOCATION '/tmp/postgresql/tablespace1451553180';
+CREATE TABLESPACE tablespace2000805322 LOCATION '/tmp/postgresql/tablespace2000805322';
+CREATE TABLESPACE tablespace1711779687 LOCATION '/tmp/postgresql/tablespace1711779687';
+CREATE TABLESPACE tablespace1615214171 LOCATION '/tmp/postgresql/tablespace1615214171';
+CREATE TABLESPACE tablespace213014587 LOCATION '/tmp/postgresql/tablespace213014587';
+CREATE TABLESPACE tablespace70830310 LOCATION '/tmp/postgresql/tablespace70830310';
+CREATE TABLESPACE tablespace600698604 LOCATION '/tmp/postgresql/tablespace600698604';
+CREATE TABLESPACE tablespace1851802706 LOCATION '/tmp/postgresql/tablespace1851802706';
+CREATE TABLESPACE tablespace1056179179 LOCATION '/tmp/postgresql/tablespace1056179179';
+CREATE TABLESPACE tablespace1835177100 LOCATION '/tmp/postgresql/tablespace1835177100';
+CREATE TABLESPACE tablespace433825459 LOCATION '/tmp/postgresql/tablespace433825459';
+CREATE TABLESPACE tablespace2122345058 LOCATION '/tmp/postgresql/tablespace2122345058';
+CREATE TABLESPACE tablespace366274835 LOCATION '/tmp/postgresql/tablespace366274835';
+CREATE TABLESPACE tablespace1159721717 LOCATION '/tmp/postgresql/tablespace1159721717';
+CREATE TABLESPACE tablespace127268538 LOCATION '/tmp/postgresql/tablespace127268538';
+CREATE TABLESPACE tablespace798396393 LOCATION '/tmp/postgresql/tablespace798396393';
+CREATE TABLESPACE tablespace1978327759 LOCATION '/tmp/postgresql/tablespace1978327759';
+CREATE TABLESPACE tablespace269255375 LOCATION '/tmp/postgresql/tablespace269255375';
+CREATE TABLESPACE tablespace646540723 LOCATION '/tmp/postgresql/tablespace646540723';
+CREATE TABLESPACE tablespace902995423 LOCATION '/tmp/postgresql/tablespace902995423';
+CREATE TABLESPACE tablespace970728707 LOCATION '/tmp/postgresql/tablespace970728707';
+CREATE TABLESPACE tablespace531704686 LOCATION '/tmp/postgresql/tablespace531704686';
+CREATE TABLESPACE tablespace1831624555 LOCATION '/tmp/postgresql/tablespace1831624555';
+CREATE TABLESPACE tablespace733503235 LOCATION '/tmp/postgresql/tablespace733503235';
+CREATE TABLESPACE tablespace1380497117 LOCATION '/tmp/postgresql/tablespace1380497117';
+CREATE TABLESPACE tablespace537772312 LOCATION '/tmp/postgresql/tablespace537772312';
+CREATE TABLESPACE tablespace347980510 LOCATION '/tmp/postgresql/tablespace347980510';
+CREATE TABLESPACE tablespace121055294 LOCATION '/tmp/postgresql/tablespace121055294';
+CREATE TABLESPACE tablespace1360065736 LOCATION '/tmp/postgresql/tablespace1360065736';
+CREATE TABLESPACE tablespace1352331595 LOCATION '/tmp/postgresql/tablespace1352331595';
+CREATE TABLESPACE tablespace642357381 LOCATION '/tmp/postgresql/tablespace642357381';
+CREATE TABLESPACE tablespace1953908920 LOCATION '/tmp/postgresql/tablespace1953908920';
+CREATE TABLESPACE tablespace999430888 LOCATION '/tmp/postgresql/tablespace999430888';
+CREATE TABLESPACE tablespace1954903800 LOCATION '/tmp/postgresql/tablespace1954903800';
+CREATE TABLESPACE tablespace1794889899 LOCATION '/tmp/postgresql/tablespace1794889899';
+CREATE TABLESPACE tablespace2099724843 LOCATION '/tmp/postgresql/tablespace2099724843';
+CREATE TABLESPACE tablespace2039600948 LOCATION '/tmp/postgresql/tablespace2039600948';
+CREATE TABLESPACE tablespace1560516283 LOCATION '/tmp/postgresql/tablespace1560516283';
+CREATE TABLESPACE tablespace403368345 LOCATION '/tmp/postgresql/tablespace403368345';
+CREATE TABLESPACE tablespace206489908 LOCATION '/tmp/postgresql/tablespace206489908';
+CREATE TABLESPACE tablespace1420944331 LOCATION '/tmp/postgresql/tablespace1420944331';
+CREATE TABLESPACE tablespace197518122 LOCATION '/tmp/postgresql/tablespace197518122';
+CREATE TABLESPACE tablespace1856150999 LOCATION '/tmp/postgresql/tablespace1856150999';
+CREATE TABLESPACE tablespace194350437 LOCATION '/tmp/postgresql/tablespace194350437';
+CREATE TABLESPACE tablespace1046784307 LOCATION '/tmp/postgresql/tablespace1046784307';
+CREATE TABLESPACE tablespace1252280578 LOCATION '/tmp/postgresql/tablespace1252280578';
+CREATE TABLESPACE tablespace1280883306 LOCATION '/tmp/postgresql/tablespace1280883306';
+CREATE TABLESPACE tablespace139577794 LOCATION '/tmp/postgresql/tablespace139577794';
+CREATE TABLESPACE tablespace2021386391 LOCATION '/tmp/postgresql/tablespace2021386391';
+CREATE TABLESPACE tablespace952656771 LOCATION '/tmp/postgresql/tablespace952656771';
+CREATE TABLESPACE tablespace1356072233 LOCATION '/tmp/postgresql/tablespace1356072233';
+CREATE TABLESPACE tablespace60464331 LOCATION '/tmp/postgresql/tablespace60464331';
+CREATE TABLESPACE tablespace1183477224 LOCATION '/tmp/postgresql/tablespace1183477224';
+CREATE TABLESPACE tablespace884349067 LOCATION '/tmp/postgresql/tablespace884349067';
+CREATE TABLESPACE tablespace1232001751 LOCATION '/tmp/postgresql/tablespace1232001751';
+CREATE TABLESPACE tablespace1238771931 LOCATION '/tmp/postgresql/tablespace1238771931';
+CREATE TABLESPACE tablespace2087832156 LOCATION '/tmp/postgresql/tablespace2087832156';
+CREATE TABLESPACE tablespace900955393 LOCATION '/tmp/postgresql/tablespace900955393';
+CREATE TABLESPACE tablespace62803342 LOCATION '/tmp/postgresql/tablespace62803342';
+CREATE TABLESPACE tablespace1800633440 LOCATION '/tmp/postgresql/tablespace1800633440';
+CREATE TABLESPACE tablespace278206080 LOCATION '/tmp/postgresql/tablespace278206080';
+CREATE TABLESPACE tablespace372310241 LOCATION '/tmp/postgresql/tablespace372310241';
+CREATE TABLESPACE tablespace2080819928 LOCATION '/tmp/postgresql/tablespace2080819928';
+CREATE TABLESPACE tablespace815874577 LOCATION '/tmp/postgresql/tablespace815874577';
+CREATE TABLESPACE tablespace1313455220 LOCATION '/tmp/postgresql/tablespace1313455220';
+CREATE TABLESPACE tablespace66249658 LOCATION '/tmp/postgresql/tablespace66249658';
+CREATE TABLESPACE tablespace348604947 LOCATION '/tmp/postgresql/tablespace348604947';
+CREATE TABLESPACE tablespace712128835 LOCATION '/tmp/postgresql/tablespace712128835';
+CREATE TABLESPACE tablespace1597983311 LOCATION '/tmp/postgresql/tablespace1597983311';
+CREATE TABLESPACE tablespace1104998570 LOCATION '/tmp/postgresql/tablespace1104998570';
+CREATE TABLESPACE tablespace547619469 LOCATION '/tmp/postgresql/tablespace547619469';
+CREATE TABLESPACE tablespace1174435341 LOCATION '/tmp/postgresql/tablespace1174435341';
+CREATE TABLESPACE tablespace548883514 LOCATION '/tmp/postgresql/tablespace548883514';
+CREATE TABLESPACE tablespace576815842 LOCATION '/tmp/postgresql/tablespace576815842';
+CREATE TABLESPACE tablespace135899620 LOCATION '/tmp/postgresql/tablespace135899620';
+CREATE TABLESPACE tablespace469789106 LOCATION '/tmp/postgresql/tablespace469789106';
+CREATE TABLESPACE tablespace461778628 LOCATION '/tmp/postgresql/tablespace461778628';
+CREATE TABLESPACE tablespace548721064 LOCATION '/tmp/postgresql/tablespace548721064';
+CREATE TABLESPACE tablespace948058672 LOCATION '/tmp/postgresql/tablespace948058672';
+CREATE TABLESPACE tablespace22327977 LOCATION '/tmp/postgresql/tablespace22327977';
+CREATE TABLESPACE tablespace2079729963 LOCATION '/tmp/postgresql/tablespace2079729963';
+CREATE TABLESPACE tablespace1107657939 LOCATION '/tmp/postgresql/tablespace1107657939';
+CREATE TABLESPACE tablespace1377058891 LOCATION '/tmp/postgresql/tablespace1377058891';
+CREATE TABLESPACE tablespace903066895 LOCATION '/tmp/postgresql/tablespace903066895';
+CREATE TABLESPACE tablespace281358210 LOCATION '/tmp/postgresql/tablespace281358210';
+CREATE TABLESPACE tablespace1864077521 LOCATION '/tmp/postgresql/tablespace1864077521';
+CREATE TABLESPACE tablespace916828698 LOCATION '/tmp/postgresql/tablespace916828698';
+CREATE TABLESPACE tablespace1720711884 LOCATION '/tmp/postgresql/tablespace1720711884';
+CREATE TABLESPACE tablespace647425279 LOCATION '/tmp/postgresql/tablespace647425279';
+CREATE TABLESPACE tablespace1105091334 LOCATION '/tmp/postgresql/tablespace1105091334';
+CREATE TABLESPACE tablespace723209407 LOCATION '/tmp/postgresql/tablespace723209407';
+CREATE TABLESPACE tablespace372530137 LOCATION '/tmp/postgresql/tablespace372530137';
+CREATE TABLESPACE tablespace122930738 LOCATION '/tmp/postgresql/tablespace122930738';
+CREATE TABLESPACE tablespace1365452318 LOCATION '/tmp/postgresql/tablespace1365452318';
+CREATE TABLESPACE tablespace831355603 LOCATION '/tmp/postgresql/tablespace831355603';
+CREATE TABLESPACE tablespace1596255880 LOCATION '/tmp/postgresql/tablespace1596255880';
+CREATE TABLESPACE tablespace2064507746 LOCATION '/tmp/postgresql/tablespace2064507746';
+CREATE TABLESPACE tablespace1514456602 LOCATION '/tmp/postgresql/tablespace1514456602';
+CREATE TABLESPACE tablespace441172670 LOCATION '/tmp/postgresql/tablespace441172670';
+CREATE TABLESPACE tablespace1748352949 LOCATION '/tmp/postgresql/tablespace1748352949';
+CREATE TABLESPACE tablespace1646609061 LOCATION '/tmp/postgresql/tablespace1646609061';
+CREATE TABLESPACE tablespace941989062 LOCATION '/tmp/postgresql/tablespace941989062';
+CREATE TABLESPACE tablespace101170408 LOCATION '/tmp/postgresql/tablespace101170408';
+CREATE TABLESPACE tablespace1307071250 LOCATION '/tmp/postgresql/tablespace1307071250';
+CREATE TABLESPACE tablespace1585697355 LOCATION '/tmp/postgresql/tablespace1585697355';
+CREATE TABLESPACE tablespace6086083 LOCATION '/tmp/postgresql/tablespace6086083';
+CREATE TABLESPACE tablespace865112571 LOCATION '/tmp/postgresql/tablespace865112571';
+CREATE TABLESPACE tablespace792783715 LOCATION '/tmp/postgresql/tablespace792783715';
+CREATE TABLESPACE tablespace65704676 LOCATION '/tmp/postgresql/tablespace65704676';
+CREATE TABLESPACE tablespace753933064 LOCATION '/tmp/postgresql/tablespace753933064';
+CREATE TABLESPACE tablespace2007499043 LOCATION '/tmp/postgresql/tablespace2007499043';
+CREATE TABLESPACE tablespace2120522421 LOCATION '/tmp/postgresql/tablespace2120522421';
+CREATE TABLESPACE tablespace761840053 LOCATION '/tmp/postgresql/tablespace761840053';
+CREATE TABLESPACE tablespace706353368 LOCATION '/tmp/postgresql/tablespace706353368';
+CREATE TABLESPACE tablespace630844998 LOCATION '/tmp/postgresql/tablespace630844998';
+CREATE TABLESPACE tablespace709958336 LOCATION '/tmp/postgresql/tablespace709958336';
+CREATE TABLESPACE tablespace1614154474 LOCATION '/tmp/postgresql/tablespace1614154474';
+CREATE TABLESPACE tablespace1069541963 LOCATION '/tmp/postgresql/tablespace1069541963';
+CREATE TABLESPACE tablespace2069854287 LOCATION '/tmp/postgresql/tablespace2069854287';
+CREATE TABLESPACE tablespace807365863 LOCATION '/tmp/postgresql/tablespace807365863';
+CREATE TABLESPACE tablespace306758608 LOCATION '/tmp/postgresql/tablespace306758608';
+CREATE TABLESPACE tablespace995448155 LOCATION '/tmp/postgresql/tablespace995448155';
+CREATE TABLESPACE tablespace1412863876 LOCATION '/tmp/postgresql/tablespace1412863876';
+CREATE TABLESPACE tablespace526533323 LOCATION '/tmp/postgresql/tablespace526533323';
+CREATE TABLESPACE tablespace1025584382 LOCATION '/tmp/postgresql/tablespace1025584382';
+CREATE TABLESPACE tablespace1842446113 LOCATION '/tmp/postgresql/tablespace1842446113';
+CREATE TABLESPACE tablespace2025276293 LOCATION '/tmp/postgresql/tablespace2025276293';
+CREATE TABLESPACE tablespace508636727 LOCATION '/tmp/postgresql/tablespace508636727';
+CREATE TABLESPACE tablespace1533197522 LOCATION '/tmp/postgresql/tablespace1533197522';
+CREATE TABLESPACE tablespace74768466 LOCATION '/tmp/postgresql/tablespace74768466';
+CREATE TABLESPACE tablespace1536106956 LOCATION '/tmp/postgresql/tablespace1536106956';
+CREATE TABLESPACE tablespace2140248488 LOCATION '/tmp/postgresql/tablespace2140248488';
+CREATE TABLESPACE tablespace1240756590 LOCATION '/tmp/postgresql/tablespace1240756590';
+CREATE TABLESPACE tablespace2051113261 LOCATION '/tmp/postgresql/tablespace2051113261';
+CREATE TABLESPACE tablespace1848425416 LOCATION '/tmp/postgresql/tablespace1848425416';
+CREATE TABLESPACE tablespace76449876 LOCATION '/tmp/postgresql/tablespace76449876';
+CREATE TABLESPACE tablespace58796841 LOCATION '/tmp/postgresql/tablespace58796841';
+CREATE TABLESPACE tablespace1529249278 LOCATION '/tmp/postgresql/tablespace1529249278';
+CREATE TABLESPACE tablespace2026061116 LOCATION '/tmp/postgresql/tablespace2026061116';
+CREATE TABLESPACE tablespace1953504920 LOCATION '/tmp/postgresql/tablespace1953504920';
+CREATE TABLESPACE tablespace1330712231 LOCATION '/tmp/postgresql/tablespace1330712231';
+CREATE TABLESPACE tablespace1358943033 LOCATION '/tmp/postgresql/tablespace1358943033';
+CREATE TABLESPACE tablespace87013984 LOCATION '/tmp/postgresql/tablespace87013984';
+CREATE TABLESPACE tablespace1088680465 LOCATION '/tmp/postgresql/tablespace1088680465';
+CREATE TABLESPACE tablespace1117056850 LOCATION '/tmp/postgresql/tablespace1117056850';
+CREATE TABLESPACE tablespace1974170048 LOCATION '/tmp/postgresql/tablespace1974170048';
+CREATE TABLESPACE tablespace1953037872 LOCATION '/tmp/postgresql/tablespace1953037872';
+CREATE TABLESPACE tablespace117907961 LOCATION '/tmp/postgresql/tablespace117907961';
+CREATE TABLESPACE tablespace1566359879 LOCATION '/tmp/postgresql/tablespace1566359879';
+CREATE TABLESPACE tablespace747936562 LOCATION '/tmp/postgresql/tablespace747936562';
+CREATE TABLESPACE tablespace1111679137 LOCATION '/tmp/postgresql/tablespace1111679137';
+CREATE TABLESPACE tablespace1407399772 LOCATION '/tmp/postgresql/tablespace1407399772';
+CREATE TABLESPACE tablespace445780984 LOCATION '/tmp/postgresql/tablespace445780984';
+CREATE TABLESPACE tablespace1362527755 LOCATION '/tmp/postgresql/tablespace1362527755';
+CREATE TABLESPACE tablespace1265509642 LOCATION '/tmp/postgresql/tablespace1265509642';
+CREATE TABLESPACE tablespace823053651 LOCATION '/tmp/postgresql/tablespace823053651';
+CREATE TABLESPACE tablespace2087687175 LOCATION '/tmp/postgresql/tablespace2087687175';
+CREATE TABLESPACE tablespace1463241238 LOCATION '/tmp/postgresql/tablespace1463241238';
+CREATE TABLESPACE tablespace498982935 LOCATION '/tmp/postgresql/tablespace498982935';
+CREATE TABLESPACE tablespace522387787 LOCATION '/tmp/postgresql/tablespace522387787';
+CREATE TABLESPACE tablespace1963890141 LOCATION '/tmp/postgresql/tablespace1963890141';
+CREATE TABLESPACE tablespace198972532 LOCATION '/tmp/postgresql/tablespace198972532';
+CREATE TABLESPACE tablespace1926981206 LOCATION '/tmp/postgresql/tablespace1926981206';
+CREATE TABLESPACE tablespace1222028088 LOCATION '/tmp/postgresql/tablespace1222028088';
+CREATE TABLESPACE tablespace79931315 LOCATION '/tmp/postgresql/tablespace79931315';
+CREATE TABLESPACE tablespace2142741520 LOCATION '/tmp/postgresql/tablespace2142741520';
+CREATE TABLESPACE tablespace1907475019 LOCATION '/tmp/postgresql/tablespace1907475019';
+CREATE TABLESPACE tablespace1655725568 LOCATION '/tmp/postgresql/tablespace1655725568';
+CREATE TABLESPACE tablespace102968295 LOCATION '/tmp/postgresql/tablespace102968295';
+CREATE TABLESPACE tablespace982781367 LOCATION '/tmp/postgresql/tablespace982781367';
+CREATE TABLESPACE tablespace855225032 LOCATION '/tmp/postgresql/tablespace855225032';
+CREATE TABLESPACE tablespace1482698617 LOCATION '/tmp/postgresql/tablespace1482698617';
+CREATE TABLESPACE tablespace1638333244 LOCATION '/tmp/postgresql/tablespace1638333244';
+CREATE TABLESPACE tablespace985188462 LOCATION '/tmp/postgresql/tablespace985188462';
+CREATE TABLESPACE tablespace1232023819 LOCATION '/tmp/postgresql/tablespace1232023819';
+CREATE TABLESPACE tablespace435308762 LOCATION '/tmp/postgresql/tablespace435308762';
+CREATE TABLESPACE tablespace1225658139 LOCATION '/tmp/postgresql/tablespace1225658139';
+CREATE TABLESPACE tablespace1674445226 LOCATION '/tmp/postgresql/tablespace1674445226';
+CREATE TABLESPACE tablespace911834917 LOCATION '/tmp/postgresql/tablespace911834917';
+CREATE TABLESPACE tablespace271269610 LOCATION '/tmp/postgresql/tablespace271269610';
+CREATE TABLESPACE tablespace615461820 LOCATION '/tmp/postgresql/tablespace615461820';
+CREATE TABLESPACE tablespace1757297041 LOCATION '/tmp/postgresql/tablespace1757297041';
+CREATE TABLESPACE tablespace1060027948 LOCATION '/tmp/postgresql/tablespace1060027948';
+CREATE TABLESPACE tablespace2021601858 LOCATION '/tmp/postgresql/tablespace2021601858';
+CREATE TABLESPACE tablespace186106524 LOCATION '/tmp/postgresql/tablespace186106524';
+CREATE TABLESPACE tablespace1729570627 LOCATION '/tmp/postgresql/tablespace1729570627';
+CREATE TABLESPACE tablespace154930277 LOCATION '/tmp/postgresql/tablespace154930277';
+CREATE TABLESPACE tablespace640989076 LOCATION '/tmp/postgresql/tablespace640989076';
+CREATE TABLESPACE tablespace1836016750 LOCATION '/tmp/postgresql/tablespace1836016750';
+CREATE TABLESPACE tablespace1502274822 LOCATION '/tmp/postgresql/tablespace1502274822';
+CREATE TABLESPACE tablespace878390180 LOCATION '/tmp/postgresql/tablespace878390180';
+CREATE TABLESPACE tablespace1734641613 LOCATION '/tmp/postgresql/tablespace1734641613';
+CREATE TABLESPACE tablespace423222181 LOCATION '/tmp/postgresql/tablespace423222181';
+CREATE TABLESPACE tablespace978478246 LOCATION '/tmp/postgresql/tablespace978478246';
+CREATE TABLESPACE tablespace1709092743 LOCATION '/tmp/postgresql/tablespace1709092743';
+CREATE TABLESPACE tablespace296155275 LOCATION '/tmp/postgresql/tablespace296155275';
+CREATE TABLESPACE tablespace1244649112 LOCATION '/tmp/postgresql/tablespace1244649112';
+CREATE TABLESPACE tablespace626142076 LOCATION '/tmp/postgresql/tablespace626142076';
+CREATE TABLESPACE tablespace1358803865 LOCATION '/tmp/postgresql/tablespace1358803865';
+CREATE TABLESPACE tablespace56638511 LOCATION '/tmp/postgresql/tablespace56638511';
+CREATE TABLESPACE tablespace1158138284 LOCATION '/tmp/postgresql/tablespace1158138284';
+CREATE TABLESPACE tablespace84039421 LOCATION '/tmp/postgresql/tablespace84039421';
+CREATE TABLESPACE tablespace1244142010 LOCATION '/tmp/postgresql/tablespace1244142010';
+CREATE TABLESPACE tablespace867985949 LOCATION '/tmp/postgresql/tablespace867985949';
+CREATE TABLESPACE tablespace1445450173 LOCATION '/tmp/postgresql/tablespace1445450173';
+CREATE TABLESPACE tablespace1413146800 LOCATION '/tmp/postgresql/tablespace1413146800';
+CREATE TABLESPACE tablespace1456230469 LOCATION '/tmp/postgresql/tablespace1456230469';
+CREATE TABLESPACE tablespace1015828266 LOCATION '/tmp/postgresql/tablespace1015828266';
+CREATE TABLESPACE tablespace358194733 LOCATION '/tmp/postgresql/tablespace358194733';
+CREATE TABLESPACE tablespace1109744301 LOCATION '/tmp/postgresql/tablespace1109744301';
+CREATE TABLESPACE tablespace1933025367 LOCATION '/tmp/postgresql/tablespace1933025367';
+CREATE TABLESPACE tablespace508822952 LOCATION '/tmp/postgresql/tablespace508822952';
+CREATE TABLESPACE tablespace2042192739 LOCATION '/tmp/postgresql/tablespace2042192739';
+CREATE TABLESPACE tablespace213154710 LOCATION '/tmp/postgresql/tablespace213154710';
+CREATE TABLESPACE tablespace1952056321 LOCATION '/tmp/postgresql/tablespace1952056321';
+CREATE TABLESPACE tablespace1476154808 LOCATION '/tmp/postgresql/tablespace1476154808';
+CREATE TABLESPACE tablespace389600469 LOCATION '/tmp/postgresql/tablespace389600469';
+CREATE TABLESPACE tablespace824415011 LOCATION '/tmp/postgresql/tablespace824415011';
+CREATE TABLESPACE tablespace2069267643 LOCATION '/tmp/postgresql/tablespace2069267643';
+CREATE TABLESPACE tablespace1220009383 LOCATION '/tmp/postgresql/tablespace1220009383';
+CREATE TABLESPACE tablespace1362044753 LOCATION '/tmp/postgresql/tablespace1362044753';
+CREATE TABLESPACE tablespace555601450 LOCATION '/tmp/postgresql/tablespace555601450';
+CREATE TABLESPACE tablespace1693000019 LOCATION '/tmp/postgresql/tablespace1693000019';
+CREATE TABLESPACE tablespace869073394 LOCATION '/tmp/postgresql/tablespace869073394';
+CREATE TABLESPACE tablespace1670323030 LOCATION '/tmp/postgresql/tablespace1670323030';
+CREATE TABLESPACE tablespace2119103226 LOCATION '/tmp/postgresql/tablespace2119103226';
+CREATE TABLESPACE tablespace1993030773 LOCATION '/tmp/postgresql/tablespace1993030773';
+CREATE TABLESPACE tablespace588621248 LOCATION '/tmp/postgresql/tablespace588621248';
+CREATE TABLESPACE tablespace1585188677 LOCATION '/tmp/postgresql/tablespace1585188677';
+CREATE TABLESPACE tablespace1967021467 LOCATION '/tmp/postgresql/tablespace1967021467';
+CREATE TABLESPACE tablespace1231000266 LOCATION '/tmp/postgresql/tablespace1231000266';
+CREATE TABLESPACE tablespace1311091453 LOCATION '/tmp/postgresql/tablespace1311091453';
+CREATE TABLESPACE tablespace236394916 LOCATION '/tmp/postgresql/tablespace236394916';
+CREATE TABLESPACE tablespace729105403 LOCATION '/tmp/postgresql/tablespace729105403';
+CREATE TABLESPACE tablespace202291511 LOCATION '/tmp/postgresql/tablespace202291511';
+CREATE TABLESPACE tablespace422132398 LOCATION '/tmp/postgresql/tablespace422132398';
+CREATE TABLESPACE tablespace1249717059 LOCATION '/tmp/postgresql/tablespace1249717059';
+CREATE TABLESPACE tablespace1410417209 LOCATION '/tmp/postgresql/tablespace1410417209';
+CREATE TABLESPACE tablespace1188897583 LOCATION '/tmp/postgresql/tablespace1188897583';
+CREATE TABLESPACE tablespace799790380 LOCATION '/tmp/postgresql/tablespace799790380';
+CREATE TABLESPACE tablespace1376729532 LOCATION '/tmp/postgresql/tablespace1376729532';
+CREATE TABLESPACE tablespace1627664104 LOCATION '/tmp/postgresql/tablespace1627664104';
+CREATE TABLESPACE tablespace602124499 LOCATION '/tmp/postgresql/tablespace602124499';
+CREATE TABLESPACE tablespace882453076 LOCATION '/tmp/postgresql/tablespace882453076';
+CREATE TABLESPACE tablespace440234339 LOCATION '/tmp/postgresql/tablespace440234339';
+CREATE TABLESPACE tablespace1851930457 LOCATION '/tmp/postgresql/tablespace1851930457';
+CREATE TABLESPACE tablespace393463129 LOCATION '/tmp/postgresql/tablespace393463129';
+CREATE TABLESPACE tablespace2045295075 LOCATION '/tmp/postgresql/tablespace2045295075';
+CREATE TABLESPACE tablespace1898868672 LOCATION '/tmp/postgresql/tablespace1898868672';
+CREATE TABLESPACE tablespace1883194312 LOCATION '/tmp/postgresql/tablespace1883194312';
+CREATE TABLESPACE tablespace1842341164 LOCATION '/tmp/postgresql/tablespace1842341164';
+CREATE TABLESPACE tablespace797260725 LOCATION '/tmp/postgresql/tablespace797260725';
+CREATE TABLESPACE tablespace1555793355 LOCATION '/tmp/postgresql/tablespace1555793355';
+CREATE TABLESPACE tablespace1522312083 LOCATION '/tmp/postgresql/tablespace1522312083';
+CREATE TABLESPACE tablespace1501682746 LOCATION '/tmp/postgresql/tablespace1501682746';
+CREATE TABLESPACE tablespace2048970706 LOCATION '/tmp/postgresql/tablespace2048970706';
+CREATE TABLESPACE tablespace1499136517 LOCATION '/tmp/postgresql/tablespace1499136517';
+CREATE TABLESPACE tablespace1862795685 LOCATION '/tmp/postgresql/tablespace1862795685';
+CREATE TABLESPACE tablespace360148039 LOCATION '/tmp/postgresql/tablespace360148039';
+CREATE TABLESPACE tablespace1741092583 LOCATION '/tmp/postgresql/tablespace1741092583';
+CREATE TABLESPACE tablespace1974567641 LOCATION '/tmp/postgresql/tablespace1974567641';
+CREATE TABLESPACE tablespace254582926 LOCATION '/tmp/postgresql/tablespace254582926';
+CREATE TABLESPACE tablespace170820361 LOCATION '/tmp/postgresql/tablespace170820361';
+CREATE TABLESPACE tablespace1092440719 LOCATION '/tmp/postgresql/tablespace1092440719';
+CREATE TABLESPACE tablespace1168330972 LOCATION '/tmp/postgresql/tablespace1168330972';
+CREATE TABLESPACE tablespace1974984392 LOCATION '/tmp/postgresql/tablespace1974984392';
+CREATE TABLESPACE tablespace626653282 LOCATION '/tmp/postgresql/tablespace626653282';
+CREATE TABLESPACE tablespace1130638657 LOCATION '/tmp/postgresql/tablespace1130638657';
+CREATE TABLESPACE tablespace1239335165 LOCATION '/tmp/postgresql/tablespace1239335165';
+CREATE TABLESPACE tablespace1834091278 LOCATION '/tmp/postgresql/tablespace1834091278';
+CREATE TABLESPACE tablespace931648745 LOCATION '/tmp/postgresql/tablespace931648745';
+CREATE TABLESPACE tablespace1617414891 LOCATION '/tmp/postgresql/tablespace1617414891';
+CREATE TABLESPACE tablespace788045527 LOCATION '/tmp/postgresql/tablespace788045527';
+CREATE TABLESPACE tablespace663507075 LOCATION '/tmp/postgresql/tablespace663507075';
+CREATE TABLESPACE tablespace863117250 LOCATION '/tmp/postgresql/tablespace863117250';
+CREATE TABLESPACE tablespace917733649 LOCATION '/tmp/postgresql/tablespace917733649';
+CREATE TABLESPACE tablespace827563731 LOCATION '/tmp/postgresql/tablespace827563731';
+CREATE TABLESPACE tablespace423977734 LOCATION '/tmp/postgresql/tablespace423977734';
+CREATE TABLESPACE tablespace381891905 LOCATION '/tmp/postgresql/tablespace381891905';
+CREATE TABLESPACE tablespace225941223 LOCATION '/tmp/postgresql/tablespace225941223';
+CREATE TABLESPACE tablespace19650707 LOCATION '/tmp/postgresql/tablespace19650707';
+CREATE TABLESPACE tablespace1311036241 LOCATION '/tmp/postgresql/tablespace1311036241';
+CREATE TABLESPACE tablespace339125460 LOCATION '/tmp/postgresql/tablespace339125460';
+CREATE TABLESPACE tablespace1018359252 LOCATION '/tmp/postgresql/tablespace1018359252';
+CREATE TABLESPACE tablespace876562693 LOCATION '/tmp/postgresql/tablespace876562693';
+CREATE TABLESPACE tablespace1942954859 LOCATION '/tmp/postgresql/tablespace1942954859';
+CREATE TABLESPACE tablespace1260361610 LOCATION '/tmp/postgresql/tablespace1260361610';
+CREATE TABLESPACE tablespace189886854 LOCATION '/tmp/postgresql/tablespace189886854';
+CREATE TABLESPACE tablespace682384595 LOCATION '/tmp/postgresql/tablespace682384595';
+CREATE TABLESPACE tablespace1888678594 LOCATION '/tmp/postgresql/tablespace1888678594';
+CREATE TABLESPACE tablespace1887288866 LOCATION '/tmp/postgresql/tablespace1887288866';
+CREATE TABLESPACE tablespace839929914 LOCATION '/tmp/postgresql/tablespace839929914';
+CREATE TABLESPACE tablespace918520427 LOCATION '/tmp/postgresql/tablespace918520427';
+CREATE TABLESPACE tablespace812677744 LOCATION '/tmp/postgresql/tablespace812677744';
+CREATE TABLESPACE tablespace1240057696 LOCATION '/tmp/postgresql/tablespace1240057696';
+CREATE TABLESPACE tablespace1528363776 LOCATION '/tmp/postgresql/tablespace1528363776';
+CREATE TABLESPACE tablespace763937915 LOCATION '/tmp/postgresql/tablespace763937915';
+CREATE TABLESPACE tablespace1853641106 LOCATION '/tmp/postgresql/tablespace1853641106';
+CREATE TABLESPACE tablespace985816663 LOCATION '/tmp/postgresql/tablespace985816663';
+CREATE TABLESPACE tablespace593751545 LOCATION '/tmp/postgresql/tablespace593751545';
+CREATE TABLESPACE tablespace1479699459 LOCATION '/tmp/postgresql/tablespace1479699459';
+CREATE TABLESPACE tablespace532576614 LOCATION '/tmp/postgresql/tablespace532576614';
+CREATE TABLESPACE tablespace1747103884 LOCATION '/tmp/postgresql/tablespace1747103884';
+CREATE TABLESPACE tablespace1410613407 LOCATION '/tmp/postgresql/tablespace1410613407';
+CREATE TABLESPACE tablespace808561313 LOCATION '/tmp/postgresql/tablespace808561313';
+CREATE TABLESPACE tablespace1204728223 LOCATION '/tmp/postgresql/tablespace1204728223';
+CREATE TABLESPACE tablespace541817924 LOCATION '/tmp/postgresql/tablespace541817924';
+CREATE TABLESPACE tablespace1058864629 LOCATION '/tmp/postgresql/tablespace1058864629';
+CREATE TABLESPACE tablespace1787448527 LOCATION '/tmp/postgresql/tablespace1787448527';
+CREATE TABLESPACE tablespace1720652968 LOCATION '/tmp/postgresql/tablespace1720652968';
+CREATE TABLESPACE tablespace1044883160 LOCATION '/tmp/postgresql/tablespace1044883160';
+CREATE TABLESPACE tablespace1671513307 LOCATION '/tmp/postgresql/tablespace1671513307';
+CREATE TABLESPACE tablespace1014920269 LOCATION '/tmp/postgresql/tablespace1014920269';
+CREATE TABLESPACE tablespace1501952991 LOCATION '/tmp/postgresql/tablespace1501952991';
+CREATE TABLESPACE tablespace850746069 LOCATION '/tmp/postgresql/tablespace850746069';
+CREATE TABLESPACE tablespace1000353847 LOCATION '/tmp/postgresql/tablespace1000353847';
+CREATE TABLESPACE tablespace102980120 LOCATION '/tmp/postgresql/tablespace102980120';
+CREATE TABLESPACE tablespace2054695877 LOCATION '/tmp/postgresql/tablespace2054695877';
+CREATE TABLESPACE tablespace784117324 LOCATION '/tmp/postgresql/tablespace784117324';
+CREATE TABLESPACE tablespace1436387127 LOCATION '/tmp/postgresql/tablespace1436387127';
+CREATE TABLESPACE tablespace125049058 LOCATION '/tmp/postgresql/tablespace125049058';
+CREATE TABLESPACE tablespace2013546599 LOCATION '/tmp/postgresql/tablespace2013546599';
+CREATE TABLESPACE tablespace643617045 LOCATION '/tmp/postgresql/tablespace643617045';
+CREATE TABLESPACE tablespace572011975 LOCATION '/tmp/postgresql/tablespace572011975';
+CREATE TABLESPACE tablespace1587248934 LOCATION '/tmp/postgresql/tablespace1587248934';
+CREATE TABLESPACE tablespace1545638248 LOCATION '/tmp/postgresql/tablespace1545638248';
+CREATE TABLESPACE tablespace2069414658 LOCATION '/tmp/postgresql/tablespace2069414658';
+CREATE TABLESPACE tablespace633310331 LOCATION '/tmp/postgresql/tablespace633310331';
+CREATE TABLESPACE tablespace1280174501 LOCATION '/tmp/postgresql/tablespace1280174501';
+CREATE TABLESPACE tablespace1870390894 LOCATION '/tmp/postgresql/tablespace1870390894';
+CREATE TABLESPACE tablespace573346360 LOCATION '/tmp/postgresql/tablespace573346360';
+CREATE TABLESPACE tablespace242764032 LOCATION '/tmp/postgresql/tablespace242764032';
+CREATE TABLESPACE tablespace489432436 LOCATION '/tmp/postgresql/tablespace489432436';
+CREATE TABLESPACE tablespace669193045 LOCATION '/tmp/postgresql/tablespace669193045';
+CREATE TABLESPACE tablespace1989419327 LOCATION '/tmp/postgresql/tablespace1989419327';
+CREATE TABLESPACE tablespace2053269083 LOCATION '/tmp/postgresql/tablespace2053269083';
+CREATE TABLESPACE tablespace491280950 LOCATION '/tmp/postgresql/tablespace491280950';
+CREATE TABLESPACE tablespace317416529 LOCATION '/tmp/postgresql/tablespace317416529';
+CREATE TABLESPACE tablespace1028420988 LOCATION '/tmp/postgresql/tablespace1028420988';
+CREATE TABLESPACE tablespace355513647 LOCATION '/tmp/postgresql/tablespace355513647';
+CREATE TABLESPACE tablespace621149328 LOCATION '/tmp/postgresql/tablespace621149328';
+CREATE TABLESPACE tablespace893616749 LOCATION '/tmp/postgresql/tablespace893616749';
+CREATE TABLESPACE tablespace2094566738 LOCATION '/tmp/postgresql/tablespace2094566738';
+CREATE TABLESPACE tablespace155401184 LOCATION '/tmp/postgresql/tablespace155401184';
+CREATE TABLESPACE tablespace481151023 LOCATION '/tmp/postgresql/tablespace481151023';
+CREATE TABLESPACE tablespace573282189 LOCATION '/tmp/postgresql/tablespace573282189';
+CREATE TABLESPACE tablespace1731378770 LOCATION '/tmp/postgresql/tablespace1731378770';
+CREATE TABLESPACE tablespace521494243 LOCATION '/tmp/postgresql/tablespace521494243';
+CREATE TABLESPACE tablespace1177469487 LOCATION '/tmp/postgresql/tablespace1177469487';
+CREATE TABLESPACE tablespace498449096 LOCATION '/tmp/postgresql/tablespace498449096';
+CREATE TABLESPACE tablespace41130936 LOCATION '/tmp/postgresql/tablespace41130936';
+CREATE TABLESPACE tablespace1185992968 LOCATION '/tmp/postgresql/tablespace1185992968';
+CREATE TABLESPACE tablespace849691471 LOCATION '/tmp/postgresql/tablespace849691471';
+CREATE TABLESPACE tablespace1871684791 LOCATION '/tmp/postgresql/tablespace1871684791';
+CREATE TABLESPACE tablespace379020367 LOCATION '/tmp/postgresql/tablespace379020367';
+CREATE TABLESPACE tablespace737561530 LOCATION '/tmp/postgresql/tablespace737561530';
+CREATE TABLESPACE tablespace56691239 LOCATION '/tmp/postgresql/tablespace56691239';
+CREATE TABLESPACE tablespace590785417 LOCATION '/tmp/postgresql/tablespace590785417';
+CREATE TABLESPACE tablespace581630226 LOCATION '/tmp/postgresql/tablespace581630226';
+CREATE TABLESPACE tablespace1605177109 LOCATION '/tmp/postgresql/tablespace1605177109';
+CREATE TABLESPACE tablespace1950569851 LOCATION '/tmp/postgresql/tablespace1950569851';
+CREATE TABLESPACE tablespace1301743487 LOCATION '/tmp/postgresql/tablespace1301743487';
+CREATE TABLESPACE tablespace1003051809 LOCATION '/tmp/postgresql/tablespace1003051809';
+CREATE TABLESPACE tablespace208284263 LOCATION '/tmp/postgresql/tablespace208284263';
+CREATE TABLESPACE tablespace795739761 LOCATION '/tmp/postgresql/tablespace795739761';
+CREATE TABLESPACE tablespace255287028 LOCATION '/tmp/postgresql/tablespace255287028';
+CREATE TABLESPACE tablespace1014149661 LOCATION '/tmp/postgresql/tablespace1014149661';
+CREATE TABLESPACE tablespace528518212 LOCATION '/tmp/postgresql/tablespace528518212';
+CREATE TABLESPACE tablespace274516676 LOCATION '/tmp/postgresql/tablespace274516676';
+CREATE TABLESPACE tablespace1831967427 LOCATION '/tmp/postgresql/tablespace1831967427';
+CREATE TABLESPACE tablespace317053569 LOCATION '/tmp/postgresql/tablespace317053569';
+CREATE TABLESPACE tablespace1128979162 LOCATION '/tmp/postgresql/tablespace1128979162';
+CREATE TABLESPACE tablespace1184976667 LOCATION '/tmp/postgresql/tablespace1184976667';
+CREATE TABLESPACE tablespace1113195130 LOCATION '/tmp/postgresql/tablespace1113195130';
+CREATE TABLESPACE tablespace1229290422 LOCATION '/tmp/postgresql/tablespace1229290422';
+CREATE TABLESPACE tablespace20976669 LOCATION '/tmp/postgresql/tablespace20976669';
+CREATE TABLESPACE tablespace916158782 LOCATION '/tmp/postgresql/tablespace916158782';
+CREATE TABLESPACE tablespace1964351619 LOCATION '/tmp/postgresql/tablespace1964351619';
+CREATE TABLESPACE tablespace309438063 LOCATION '/tmp/postgresql/tablespace309438063';
+CREATE TABLESPACE tablespace1600386574 LOCATION '/tmp/postgresql/tablespace1600386574';
+CREATE TABLESPACE tablespace145140320 LOCATION '/tmp/postgresql/tablespace145140320';
+CREATE TABLESPACE tablespace1300295320 LOCATION '/tmp/postgresql/tablespace1300295320';
+CREATE TABLESPACE tablespace983497437 LOCATION '/tmp/postgresql/tablespace983497437';
+CREATE TABLESPACE tablespace1304702740 LOCATION '/tmp/postgresql/tablespace1304702740';
+CREATE TABLESPACE tablespace223676729 LOCATION '/tmp/postgresql/tablespace223676729';
+CREATE TABLESPACE tablespace984074709 LOCATION '/tmp/postgresql/tablespace984074709';
+CREATE TABLESPACE tablespace1389647602 LOCATION '/tmp/postgresql/tablespace1389647602';
+CREATE TABLESPACE tablespace1037260324 LOCATION '/tmp/postgresql/tablespace1037260324';
+CREATE TABLESPACE tablespace2003948679 LOCATION '/tmp/postgresql/tablespace2003948679';
+CREATE TABLESPACE tablespace212840191 LOCATION '/tmp/postgresql/tablespace212840191';
+CREATE TABLESPACE tablespace1251478690 LOCATION '/tmp/postgresql/tablespace1251478690';
+CREATE TABLESPACE tablespace1184017134 LOCATION '/tmp/postgresql/tablespace1184017134';
+CREATE TABLESPACE tablespace1789115674 LOCATION '/tmp/postgresql/tablespace1789115674';
+CREATE TABLESPACE tablespace620052202 LOCATION '/tmp/postgresql/tablespace620052202';
+CREATE TABLESPACE tablespace1798676527 LOCATION '/tmp/postgresql/tablespace1798676527';
+CREATE TABLESPACE tablespace1167826519 LOCATION '/tmp/postgresql/tablespace1167826519';
+CREATE TABLESPACE tablespace2141734938 LOCATION '/tmp/postgresql/tablespace2141734938';
+CREATE TABLESPACE tablespace1547569784 LOCATION '/tmp/postgresql/tablespace1547569784';
+CREATE TABLESPACE tablespace1277496909 LOCATION '/tmp/postgresql/tablespace1277496909';
+CREATE TABLESPACE tablespace2117739125 LOCATION '/tmp/postgresql/tablespace2117739125';
+CREATE TABLESPACE tablespace625031516 LOCATION '/tmp/postgresql/tablespace625031516';
+CREATE TABLESPACE tablespace1648338709 LOCATION '/tmp/postgresql/tablespace1648338709';
+CREATE TABLESPACE tablespace1614584442 LOCATION '/tmp/postgresql/tablespace1614584442';
+CREATE TABLESPACE tablespace1290322705 LOCATION '/tmp/postgresql/tablespace1290322705';
+CREATE TABLESPACE tablespace789382553 LOCATION '/tmp/postgresql/tablespace789382553';
+CREATE TABLESPACE tablespace551357152 LOCATION '/tmp/postgresql/tablespace551357152';
+CREATE TABLESPACE tablespace662054205 LOCATION '/tmp/postgresql/tablespace662054205';
+CREATE TABLESPACE tablespace513770919 LOCATION '/tmp/postgresql/tablespace513770919';
+CREATE TABLESPACE tablespace1906527399 LOCATION '/tmp/postgresql/tablespace1906527399';
+CREATE TABLESPACE tablespace949694690 LOCATION '/tmp/postgresql/tablespace949694690';
+CREATE TABLESPACE tablespace1630603841 LOCATION '/tmp/postgresql/tablespace1630603841';
+CREATE TABLESPACE tablespace2022085069 LOCATION '/tmp/postgresql/tablespace2022085069';
+CREATE TABLESPACE tablespace2104384454 LOCATION '/tmp/postgresql/tablespace2104384454';
+CREATE TABLESPACE tablespace2062419282 LOCATION '/tmp/postgresql/tablespace2062419282';
+CREATE TABLESPACE tablespace1324975834 LOCATION '/tmp/postgresql/tablespace1324975834';
+CREATE TABLESPACE tablespace2109579641 LOCATION '/tmp/postgresql/tablespace2109579641';
+CREATE TABLESPACE tablespace1608169415 LOCATION '/tmp/postgresql/tablespace1608169415';
+CREATE TABLESPACE tablespace1511954904 LOCATION '/tmp/postgresql/tablespace1511954904';
+CREATE TABLESPACE tablespace805218319 LOCATION '/tmp/postgresql/tablespace805218319';
+CREATE TABLESPACE tablespace101267759 LOCATION '/tmp/postgresql/tablespace101267759';
+CREATE TABLESPACE tablespace1284878188 LOCATION '/tmp/postgresql/tablespace1284878188';
+CREATE TABLESPACE tablespace497787371 LOCATION '/tmp/postgresql/tablespace497787371';
+CREATE TABLESPACE tablespace427802839 LOCATION '/tmp/postgresql/tablespace427802839';
+CREATE TABLESPACE tablespace22456374 LOCATION '/tmp/postgresql/tablespace22456374';
+CREATE TABLESPACE tablespace783545753 LOCATION '/tmp/postgresql/tablespace783545753';
+CREATE TABLESPACE tablespace1160066753 LOCATION '/tmp/postgresql/tablespace1160066753';
+CREATE TABLESPACE tablespace815425672 LOCATION '/tmp/postgresql/tablespace815425672';
+CREATE TABLESPACE tablespace287822063 LOCATION '/tmp/postgresql/tablespace287822063';
+CREATE TABLESPACE tablespace1673085830 LOCATION '/tmp/postgresql/tablespace1673085830';
+CREATE TABLESPACE tablespace1654973424 LOCATION '/tmp/postgresql/tablespace1654973424';
+CREATE TABLESPACE tablespace235012333 LOCATION '/tmp/postgresql/tablespace235012333';
+CREATE TABLESPACE tablespace1914157339 LOCATION '/tmp/postgresql/tablespace1914157339';
+CREATE TABLESPACE tablespace1218052904 LOCATION '/tmp/postgresql/tablespace1218052904';
+CREATE TABLESPACE tablespace1495464809 LOCATION '/tmp/postgresql/tablespace1495464809';
+CREATE TABLESPACE tablespace1011467401 LOCATION '/tmp/postgresql/tablespace1011467401';
+CREATE TABLESPACE tablespace80273912 LOCATION '/tmp/postgresql/tablespace80273912';
+CREATE TABLESPACE tablespace1257242927 LOCATION '/tmp/postgresql/tablespace1257242927';
+CREATE TABLESPACE tablespace1376399827 LOCATION '/tmp/postgresql/tablespace1376399827';
+CREATE TABLESPACE tablespace1300913385 LOCATION '/tmp/postgresql/tablespace1300913385';
+CREATE TABLESPACE tablespace2125359268 LOCATION '/tmp/postgresql/tablespace2125359268';
+CREATE TABLESPACE tablespace1589323662 LOCATION '/tmp/postgresql/tablespace1589323662';
+CREATE TABLESPACE tablespace1753907913 LOCATION '/tmp/postgresql/tablespace1753907913';
+CREATE TABLESPACE tablespace1967915246 LOCATION '/tmp/postgresql/tablespace1967915246';
+CREATE TABLESPACE tablespace138473025 LOCATION '/tmp/postgresql/tablespace138473025';
+CREATE TABLESPACE tablespace187121548 LOCATION '/tmp/postgresql/tablespace187121548';
+CREATE TABLESPACE tablespace2018270484 LOCATION '/tmp/postgresql/tablespace2018270484';
+CREATE TABLESPACE tablespace1740511963 LOCATION '/tmp/postgresql/tablespace1740511963';
+CREATE TABLESPACE tablespace1330661469 LOCATION '/tmp/postgresql/tablespace1330661469';
+CREATE TABLESPACE tablespace921680919 LOCATION '/tmp/postgresql/tablespace921680919';
+CREATE TABLESPACE tablespace809834230 LOCATION '/tmp/postgresql/tablespace809834230';
+CREATE TABLESPACE tablespace2003138251 LOCATION '/tmp/postgresql/tablespace2003138251';
+CREATE TABLESPACE tablespace1497561331 LOCATION '/tmp/postgresql/tablespace1497561331';
+CREATE TABLESPACE tablespace1998228474 LOCATION '/tmp/postgresql/tablespace1998228474';
+CREATE TABLESPACE tablespace26061408 LOCATION '/tmp/postgresql/tablespace26061408';
+CREATE TABLESPACE tablespace109705432 LOCATION '/tmp/postgresql/tablespace109705432';
+CREATE TABLESPACE tablespace708079354 LOCATION '/tmp/postgresql/tablespace708079354';
+CREATE TABLESPACE tablespace1625486375 LOCATION '/tmp/postgresql/tablespace1625486375';
+CREATE TABLESPACE tablespace1027389743 LOCATION '/tmp/postgresql/tablespace1027389743';
+CREATE TABLESPACE tablespace1640815443 LOCATION '/tmp/postgresql/tablespace1640815443';
+CREATE TABLESPACE tablespace587402828 LOCATION '/tmp/postgresql/tablespace587402828';
+CREATE TABLESPACE tablespace1103983080 LOCATION '/tmp/postgresql/tablespace1103983080';
+CREATE TABLESPACE tablespace862247294 LOCATION '/tmp/postgresql/tablespace862247294';
+CREATE TABLESPACE tablespace2104522010 LOCATION '/tmp/postgresql/tablespace2104522010';
+CREATE TABLESPACE tablespace1233059906 LOCATION '/tmp/postgresql/tablespace1233059906';
+CREATE TABLESPACE tablespace654157122 LOCATION '/tmp/postgresql/tablespace654157122';
+CREATE TABLESPACE tablespace1752705487 LOCATION '/tmp/postgresql/tablespace1752705487';
+CREATE TABLESPACE tablespace1459259333 LOCATION '/tmp/postgresql/tablespace1459259333';
+CREATE TABLESPACE tablespace51039148 LOCATION '/tmp/postgresql/tablespace51039148';
+CREATE TABLESPACE tablespace1191658231 LOCATION '/tmp/postgresql/tablespace1191658231';
+CREATE TABLESPACE tablespace2104634720 LOCATION '/tmp/postgresql/tablespace2104634720';
+CREATE TABLESPACE tablespace1761220089 LOCATION '/tmp/postgresql/tablespace1761220089';
+CREATE TABLESPACE tablespace589215027 LOCATION '/tmp/postgresql/tablespace589215027';
+CREATE TABLESPACE tablespace798166788 LOCATION '/tmp/postgresql/tablespace798166788';
+CREATE TABLESPACE tablespace843640910 LOCATION '/tmp/postgresql/tablespace843640910';
+CREATE TABLESPACE tablespace786022809 LOCATION '/tmp/postgresql/tablespace786022809';
+CREATE TABLESPACE tablespace205514641 LOCATION '/tmp/postgresql/tablespace205514641';
+CREATE TABLESPACE tablespace173072074 LOCATION '/tmp/postgresql/tablespace173072074';
+CREATE TABLESPACE tablespace2034660344 LOCATION '/tmp/postgresql/tablespace2034660344';
+CREATE TABLESPACE tablespace717730303 LOCATION '/tmp/postgresql/tablespace717730303';
+CREATE TABLESPACE tablespace52192219 LOCATION '/tmp/postgresql/tablespace52192219';
+CREATE TABLESPACE tablespace1657774918 LOCATION '/tmp/postgresql/tablespace1657774918';
+CREATE TABLESPACE tablespace1695245116 LOCATION '/tmp/postgresql/tablespace1695245116';
+CREATE TABLESPACE tablespace937165396 LOCATION '/tmp/postgresql/tablespace937165396';
+CREATE TABLESPACE tablespace949795231 LOCATION '/tmp/postgresql/tablespace949795231';
+CREATE TABLESPACE tablespace284457803 LOCATION '/tmp/postgresql/tablespace284457803';
+CREATE TABLESPACE tablespace1377570441 LOCATION '/tmp/postgresql/tablespace1377570441';
+CREATE TABLESPACE tablespace784775103 LOCATION '/tmp/postgresql/tablespace784775103';
+CREATE TABLESPACE tablespace2027718494 LOCATION '/tmp/postgresql/tablespace2027718494';
+CREATE TABLESPACE tablespace1240059353 LOCATION '/tmp/postgresql/tablespace1240059353';
+CREATE TABLESPACE tablespace133738587 LOCATION '/tmp/postgresql/tablespace133738587';
+CREATE TABLESPACE tablespace57556898 LOCATION '/tmp/postgresql/tablespace57556898';
+CREATE TABLESPACE tablespace1511703188 LOCATION '/tmp/postgresql/tablespace1511703188';
+CREATE TABLESPACE tablespace1535077461 LOCATION '/tmp/postgresql/tablespace1535077461';
+CREATE TABLESPACE tablespace753006925 LOCATION '/tmp/postgresql/tablespace753006925';
+CREATE TABLESPACE tablespace101152239 LOCATION '/tmp/postgresql/tablespace101152239';
+CREATE TABLESPACE tablespace936560663 LOCATION '/tmp/postgresql/tablespace936560663';
+CREATE TABLESPACE tablespace1007992013 LOCATION '/tmp/postgresql/tablespace1007992013';
+CREATE TABLESPACE tablespace1250616439 LOCATION '/tmp/postgresql/tablespace1250616439';
+CREATE TABLESPACE tablespace1515205461 LOCATION '/tmp/postgresql/tablespace1515205461';
+CREATE TABLESPACE tablespace995046480 LOCATION '/tmp/postgresql/tablespace995046480';
+CREATE TABLESPACE tablespace1665526800 LOCATION '/tmp/postgresql/tablespace1665526800';
+CREATE TABLESPACE tablespace1226363818 LOCATION '/tmp/postgresql/tablespace1226363818';
+CREATE TABLESPACE tablespace62219134 LOCATION '/tmp/postgresql/tablespace62219134';
+CREATE TABLESPACE tablespace740787063 LOCATION '/tmp/postgresql/tablespace740787063';
+CREATE TABLESPACE tablespace1303717946 LOCATION '/tmp/postgresql/tablespace1303717946';
+CREATE TABLESPACE tablespace821228444 LOCATION '/tmp/postgresql/tablespace821228444';
+CREATE TABLESPACE tablespace357409624 LOCATION '/tmp/postgresql/tablespace357409624';
+CREATE TABLESPACE tablespace1077508572 LOCATION '/tmp/postgresql/tablespace1077508572';
+CREATE TABLESPACE tablespace543744685 LOCATION '/tmp/postgresql/tablespace543744685';
+CREATE TABLESPACE tablespace855762990 LOCATION '/tmp/postgresql/tablespace855762990';
+CREATE TABLESPACE tablespace682714967 LOCATION '/tmp/postgresql/tablespace682714967';
+CREATE TABLESPACE tablespace600790031 LOCATION '/tmp/postgresql/tablespace600790031';
+CREATE TABLESPACE tablespace374872689 LOCATION '/tmp/postgresql/tablespace374872689';
+CREATE TABLESPACE tablespace1780531405 LOCATION '/tmp/postgresql/tablespace1780531405';
+CREATE TABLESPACE tablespace920234425 LOCATION '/tmp/postgresql/tablespace920234425';
+CREATE TABLESPACE tablespace2009317189 LOCATION '/tmp/postgresql/tablespace2009317189';
+CREATE TABLESPACE tablespace1021161078 LOCATION '/tmp/postgresql/tablespace1021161078';
+CREATE TABLESPACE tablespace2141205634 LOCATION '/tmp/postgresql/tablespace2141205634';
+CREATE TABLESPACE tablespace1246634147 LOCATION '/tmp/postgresql/tablespace1246634147';
+CREATE TABLESPACE tablespace211065224 LOCATION '/tmp/postgresql/tablespace211065224';
+CREATE TABLESPACE tablespace32225239 LOCATION '/tmp/postgresql/tablespace32225239';
+CREATE TABLESPACE tablespace1474111057 LOCATION '/tmp/postgresql/tablespace1474111057';
+CREATE TABLESPACE tablespace1108081822 LOCATION '/tmp/postgresql/tablespace1108081822';
+CREATE TABLESPACE tablespace779450853 LOCATION '/tmp/postgresql/tablespace779450853';
+CREATE TABLESPACE tablespace955771892 LOCATION '/tmp/postgresql/tablespace955771892';
+CREATE TABLESPACE tablespace722170226 LOCATION '/tmp/postgresql/tablespace722170226';
+CREATE TABLESPACE tablespace11415198 LOCATION '/tmp/postgresql/tablespace11415198';
+CREATE TABLESPACE tablespace1737687225 LOCATION '/tmp/postgresql/tablespace1737687225';
+CREATE TABLESPACE tablespace28968675 LOCATION '/tmp/postgresql/tablespace28968675';
+CREATE TABLESPACE tablespace1903558016 LOCATION '/tmp/postgresql/tablespace1903558016';
+CREATE TABLESPACE tablespace1803564635 LOCATION '/tmp/postgresql/tablespace1803564635';
+CREATE TABLESPACE tablespace853012490 LOCATION '/tmp/postgresql/tablespace853012490';
+CREATE TABLESPACE tablespace1710570917 LOCATION '/tmp/postgresql/tablespace1710570917';
+CREATE TABLESPACE tablespace1368726234 LOCATION '/tmp/postgresql/tablespace1368726234';
+CREATE TABLESPACE tablespace155482267 LOCATION '/tmp/postgresql/tablespace155482267';
+CREATE TABLESPACE tablespace849677200 LOCATION '/tmp/postgresql/tablespace849677200';
+CREATE TABLESPACE tablespace296073286 LOCATION '/tmp/postgresql/tablespace296073286';
+CREATE TABLESPACE tablespace1232873166 LOCATION '/tmp/postgresql/tablespace1232873166';
+CREATE TABLESPACE tablespace1620516181 LOCATION '/tmp/postgresql/tablespace1620516181';
+CREATE TABLESPACE tablespace470597942 LOCATION '/tmp/postgresql/tablespace470597942';
+CREATE TABLESPACE tablespace990581832 LOCATION '/tmp/postgresql/tablespace990581832';
+CREATE TABLESPACE tablespace473921480 LOCATION '/tmp/postgresql/tablespace473921480';
+CREATE TABLESPACE tablespace1777759766 LOCATION '/tmp/postgresql/tablespace1777759766';
+CREATE TABLESPACE tablespace675518748 LOCATION '/tmp/postgresql/tablespace675518748';
+CREATE TABLESPACE tablespace640216770 LOCATION '/tmp/postgresql/tablespace640216770';
+CREATE TABLESPACE tablespace521376208 LOCATION '/tmp/postgresql/tablespace521376208';
+CREATE TABLESPACE tablespace26864675 LOCATION '/tmp/postgresql/tablespace26864675';
+CREATE TABLESPACE tablespace51801621 LOCATION '/tmp/postgresql/tablespace51801621';
+CREATE TABLESPACE tablespace695629489 LOCATION '/tmp/postgresql/tablespace695629489';
+CREATE TABLESPACE tablespace1493607026 LOCATION '/tmp/postgresql/tablespace1493607026';
+CREATE TABLESPACE tablespace1096840885 LOCATION '/tmp/postgresql/tablespace1096840885';
+CREATE TABLESPACE tablespace1448570266 LOCATION '/tmp/postgresql/tablespace1448570266';
+CREATE TABLESPACE tablespace932579127 LOCATION '/tmp/postgresql/tablespace932579127';
+CREATE TABLESPACE tablespace55919939 LOCATION '/tmp/postgresql/tablespace55919939';
+CREATE TABLESPACE tablespace188717409 LOCATION '/tmp/postgresql/tablespace188717409';
+CREATE TABLESPACE tablespace1062395987 LOCATION '/tmp/postgresql/tablespace1062395987';
+CREATE TABLESPACE tablespace873318871 LOCATION '/tmp/postgresql/tablespace873318871';
+CREATE TABLESPACE tablespace1467715599 LOCATION '/tmp/postgresql/tablespace1467715599';
+CREATE TABLESPACE tablespace1354492462 LOCATION '/tmp/postgresql/tablespace1354492462';
+CREATE TABLESPACE tablespace746371654 LOCATION '/tmp/postgresql/tablespace746371654';
+CREATE TABLESPACE tablespace1058693294 LOCATION '/tmp/postgresql/tablespace1058693294';
+CREATE TABLESPACE tablespace994273022 LOCATION '/tmp/postgresql/tablespace994273022';
+CREATE TABLESPACE tablespace1276387312 LOCATION '/tmp/postgresql/tablespace1276387312';
+CREATE TABLESPACE tablespace1453847272 LOCATION '/tmp/postgresql/tablespace1453847272';
+CREATE TABLESPACE tablespace785684682 LOCATION '/tmp/postgresql/tablespace785684682';
+CREATE TABLESPACE tablespace1110513932 LOCATION '/tmp/postgresql/tablespace1110513932';
+CREATE TABLESPACE tablespace1810344038 LOCATION '/tmp/postgresql/tablespace1810344038';
+CREATE TABLESPACE tablespace1111008665 LOCATION '/tmp/postgresql/tablespace1111008665';
+CREATE TABLESPACE tablespace436413513 LOCATION '/tmp/postgresql/tablespace436413513';
+CREATE TABLESPACE tablespace651117567 LOCATION '/tmp/postgresql/tablespace651117567';
+CREATE TABLESPACE tablespace574736042 LOCATION '/tmp/postgresql/tablespace574736042';
+CREATE TABLESPACE tablespace1910634950 LOCATION '/tmp/postgresql/tablespace1910634950';
+CREATE TABLESPACE tablespace722558140 LOCATION '/tmp/postgresql/tablespace722558140';
+CREATE TABLESPACE tablespace1299906802 LOCATION '/tmp/postgresql/tablespace1299906802';
+CREATE TABLESPACE tablespace470956365 LOCATION '/tmp/postgresql/tablespace470956365';
+CREATE TABLESPACE tablespace899732268 LOCATION '/tmp/postgresql/tablespace899732268';
+CREATE TABLESPACE tablespace1740901708 LOCATION '/tmp/postgresql/tablespace1740901708';
+CREATE TABLESPACE tablespace359749726 LOCATION '/tmp/postgresql/tablespace359749726';
+CREATE TABLESPACE tablespace507275427 LOCATION '/tmp/postgresql/tablespace507275427';
+CREATE TABLESPACE tablespace1170491929 LOCATION '/tmp/postgresql/tablespace1170491929';
+CREATE TABLESPACE tablespace879052047 LOCATION '/tmp/postgresql/tablespace879052047';
+CREATE TABLESPACE tablespace872349296 LOCATION '/tmp/postgresql/tablespace872349296';
+CREATE TABLESPACE tablespace1636179212 LOCATION '/tmp/postgresql/tablespace1636179212';
+CREATE TABLESPACE tablespace586476454 LOCATION '/tmp/postgresql/tablespace586476454';
+CREATE TABLESPACE tablespace390082852 LOCATION '/tmp/postgresql/tablespace390082852';
+CREATE TABLESPACE tablespace282285899 LOCATION '/tmp/postgresql/tablespace282285899';
+CREATE TABLESPACE tablespace1187953935 LOCATION '/tmp/postgresql/tablespace1187953935';
+CREATE TABLESPACE tablespace21742095 LOCATION '/tmp/postgresql/tablespace21742095';
+CREATE TABLESPACE tablespace593887015 LOCATION '/tmp/postgresql/tablespace593887015';
+CREATE TABLESPACE tablespace429376320 LOCATION '/tmp/postgresql/tablespace429376320';
+CREATE TABLESPACE tablespace555226069 LOCATION '/tmp/postgresql/tablespace555226069';
+CREATE TABLESPACE tablespace1437213915 LOCATION '/tmp/postgresql/tablespace1437213915';
+CREATE TABLESPACE tablespace2010433350 LOCATION '/tmp/postgresql/tablespace2010433350';
+CREATE TABLESPACE tablespace1175204636 LOCATION '/tmp/postgresql/tablespace1175204636';
+CREATE TABLESPACE tablespace453615410 LOCATION '/tmp/postgresql/tablespace453615410';
+CREATE TABLESPACE tablespace1906528544 LOCATION '/tmp/postgresql/tablespace1906528544';
+CREATE TABLESPACE tablespace1782152866 LOCATION '/tmp/postgresql/tablespace1782152866';
+CREATE TABLESPACE tablespace218760283 LOCATION '/tmp/postgresql/tablespace218760283';
+CREATE TABLESPACE tablespace1773626892 LOCATION '/tmp/postgresql/tablespace1773626892';
+CREATE TABLESPACE tablespace1936247227 LOCATION '/tmp/postgresql/tablespace1936247227';
+CREATE TABLESPACE tablespace1118171494 LOCATION '/tmp/postgresql/tablespace1118171494';
+CREATE TABLESPACE tablespace1441670494 LOCATION '/tmp/postgresql/tablespace1441670494';
+CREATE TABLESPACE tablespace244668030 LOCATION '/tmp/postgresql/tablespace244668030';
+CREATE TABLESPACE tablespace743079859 LOCATION '/tmp/postgresql/tablespace743079859';
+CREATE TABLESPACE tablespace1605616946 LOCATION '/tmp/postgresql/tablespace1605616946';
+CREATE TABLESPACE tablespace17531332 LOCATION '/tmp/postgresql/tablespace17531332';
+CREATE TABLESPACE tablespace1587555367 LOCATION '/tmp/postgresql/tablespace1587555367';
+CREATE TABLESPACE tablespace24887897 LOCATION '/tmp/postgresql/tablespace24887897';
+CREATE TABLESPACE tablespace816677698 LOCATION '/tmp/postgresql/tablespace816677698';
+CREATE TABLESPACE tablespace1961277077 LOCATION '/tmp/postgresql/tablespace1961277077';
+CREATE TABLESPACE tablespace1558503022 LOCATION '/tmp/postgresql/tablespace1558503022';
+CREATE TABLESPACE tablespace804124543 LOCATION '/tmp/postgresql/tablespace804124543';
+CREATE TABLESPACE tablespace762751655 LOCATION '/tmp/postgresql/tablespace762751655';
+CREATE TABLESPACE tablespace891031192 LOCATION '/tmp/postgresql/tablespace891031192';
+CREATE TABLESPACE tablespace850368201 LOCATION '/tmp/postgresql/tablespace850368201';
+CREATE TABLESPACE tablespace1160911835 LOCATION '/tmp/postgresql/tablespace1160911835';
+CREATE TABLESPACE tablespace1376504498 LOCATION '/tmp/postgresql/tablespace1376504498';
+CREATE TABLESPACE tablespace1659946622 LOCATION '/tmp/postgresql/tablespace1659946622';
+CREATE TABLESPACE tablespace801844940 LOCATION '/tmp/postgresql/tablespace801844940';
+CREATE TABLESPACE tablespace208800563 LOCATION '/tmp/postgresql/tablespace208800563';
+CREATE TABLESPACE tablespace630433027 LOCATION '/tmp/postgresql/tablespace630433027';
+CREATE TABLESPACE tablespace649107764 LOCATION '/tmp/postgresql/tablespace649107764';
+CREATE TABLESPACE tablespace1096431271 LOCATION '/tmp/postgresql/tablespace1096431271';
+CREATE TABLESPACE tablespace531796124 LOCATION '/tmp/postgresql/tablespace531796124';
+CREATE TABLESPACE tablespace2065323987 LOCATION '/tmp/postgresql/tablespace2065323987';
+CREATE TABLESPACE tablespace1679332351 LOCATION '/tmp/postgresql/tablespace1679332351';
+CREATE TABLESPACE tablespace905085767 LOCATION '/tmp/postgresql/tablespace905085767';
+CREATE TABLESPACE tablespace1118781120 LOCATION '/tmp/postgresql/tablespace1118781120';
+CREATE TABLESPACE tablespace1680838738 LOCATION '/tmp/postgresql/tablespace1680838738';
+CREATE TABLESPACE tablespace1127232236 LOCATION '/tmp/postgresql/tablespace1127232236';
+CREATE TABLESPACE tablespace1908688036 LOCATION '/tmp/postgresql/tablespace1908688036';
+CREATE TABLESPACE tablespace633409545 LOCATION '/tmp/postgresql/tablespace633409545';
+CREATE TABLESPACE tablespace1002489019 LOCATION '/tmp/postgresql/tablespace1002489019';
+CREATE TABLESPACE tablespace34718977 LOCATION '/tmp/postgresql/tablespace34718977';
+CREATE TABLESPACE tablespace1706402790 LOCATION '/tmp/postgresql/tablespace1706402790';
+CREATE TABLESPACE tablespace744541978 LOCATION '/tmp/postgresql/tablespace744541978';
+CREATE TABLESPACE tablespace1101559486 LOCATION '/tmp/postgresql/tablespace1101559486';
+CREATE TABLESPACE tablespace860035162 LOCATION '/tmp/postgresql/tablespace860035162';
+CREATE TABLESPACE tablespace813427136 LOCATION '/tmp/postgresql/tablespace813427136';
+CREATE TABLESPACE tablespace1408648890 LOCATION '/tmp/postgresql/tablespace1408648890';
+CREATE TABLESPACE tablespace1972075951 LOCATION '/tmp/postgresql/tablespace1972075951';
+CREATE TABLESPACE tablespace2136960662 LOCATION '/tmp/postgresql/tablespace2136960662';
+CREATE TABLESPACE tablespace1222323358 LOCATION '/tmp/postgresql/tablespace1222323358';
+CREATE TABLESPACE tablespace1556429410 LOCATION '/tmp/postgresql/tablespace1556429410';
+CREATE TABLESPACE tablespace968710315 LOCATION '/tmp/postgresql/tablespace968710315';
+CREATE TABLESPACE tablespace938719517 LOCATION '/tmp/postgresql/tablespace938719517';
+CREATE TABLESPACE tablespace1817544452 LOCATION '/tmp/postgresql/tablespace1817544452';
+CREATE TABLESPACE tablespace1609115219 LOCATION '/tmp/postgresql/tablespace1609115219';
+CREATE TABLESPACE tablespace1157925135 LOCATION '/tmp/postgresql/tablespace1157925135';
+CREATE TABLESPACE tablespace76422421 LOCATION '/tmp/postgresql/tablespace76422421';
+CREATE TABLESPACE tablespace1303565738 LOCATION '/tmp/postgresql/tablespace1303565738';
+CREATE TABLESPACE tablespace175163362 LOCATION '/tmp/postgresql/tablespace175163362';
+CREATE TABLESPACE tablespace204993674 LOCATION '/tmp/postgresql/tablespace204993674';
+CREATE TABLESPACE tablespace841072639 LOCATION '/tmp/postgresql/tablespace841072639';
+CREATE TABLESPACE tablespace585760196 LOCATION '/tmp/postgresql/tablespace585760196';
+CREATE TABLESPACE tablespace1187671463 LOCATION '/tmp/postgresql/tablespace1187671463';
+CREATE TABLESPACE tablespace315510641 LOCATION '/tmp/postgresql/tablespace315510641';
+CREATE TABLESPACE tablespace805297081 LOCATION '/tmp/postgresql/tablespace805297081';
+CREATE TABLESPACE tablespace974437203 LOCATION '/tmp/postgresql/tablespace974437203';
+CREATE TABLESPACE tablespace852627434 LOCATION '/tmp/postgresql/tablespace852627434';
+CREATE TABLESPACE tablespace2073595627 LOCATION '/tmp/postgresql/tablespace2073595627';
+CREATE TABLESPACE tablespace214375141 LOCATION '/tmp/postgresql/tablespace214375141';
+CREATE TABLESPACE tablespace691468119 LOCATION '/tmp/postgresql/tablespace691468119';
+CREATE TABLESPACE tablespace1509044398 LOCATION '/tmp/postgresql/tablespace1509044398';
+CREATE TABLESPACE tablespace1090544489 LOCATION '/tmp/postgresql/tablespace1090544489';
+CREATE TABLESPACE tablespace1355431169 LOCATION '/tmp/postgresql/tablespace1355431169';
+CREATE TABLESPACE tablespace2093131269 LOCATION '/tmp/postgresql/tablespace2093131269';
+CREATE TABLESPACE tablespace1206420493 LOCATION '/tmp/postgresql/tablespace1206420493';
+CREATE TABLESPACE tablespace776190601 LOCATION '/tmp/postgresql/tablespace776190601';
+CREATE TABLESPACE tablespace1653539547 LOCATION '/tmp/postgresql/tablespace1653539547';
+CREATE TABLESPACE tablespace2095131950 LOCATION '/tmp/postgresql/tablespace2095131950';
+CREATE TABLESPACE tablespace702505078 LOCATION '/tmp/postgresql/tablespace702505078';
+CREATE TABLESPACE tablespace155601342 LOCATION '/tmp/postgresql/tablespace155601342';
+CREATE TABLESPACE tablespace891708046 LOCATION '/tmp/postgresql/tablespace891708046';
+CREATE TABLESPACE tablespace967529040 LOCATION '/tmp/postgresql/tablespace967529040';
+CREATE TABLESPACE tablespace1487730402 LOCATION '/tmp/postgresql/tablespace1487730402';
+CREATE TABLESPACE tablespace1454514232 LOCATION '/tmp/postgresql/tablespace1454514232';
+CREATE TABLESPACE tablespace1463747590 LOCATION '/tmp/postgresql/tablespace1463747590';
+CREATE TABLESPACE tablespace177778932 LOCATION '/tmp/postgresql/tablespace177778932';
+CREATE TABLESPACE tablespace1344885551 LOCATION '/tmp/postgresql/tablespace1344885551';
+CREATE TABLESPACE tablespace1077952857 LOCATION '/tmp/postgresql/tablespace1077952857';
+CREATE TABLESPACE tablespace351470870 LOCATION '/tmp/postgresql/tablespace351470870';
+CREATE TABLESPACE tablespace227522781 LOCATION '/tmp/postgresql/tablespace227522781';
+CREATE TABLESPACE tablespace1152132140 LOCATION '/tmp/postgresql/tablespace1152132140';
+CREATE TABLESPACE tablespace1730299617 LOCATION '/tmp/postgresql/tablespace1730299617';
+CREATE TABLESPACE tablespace1030882751 LOCATION '/tmp/postgresql/tablespace1030882751';
+CREATE TABLESPACE tablespace1981756501 LOCATION '/tmp/postgresql/tablespace1981756501';
+CREATE TABLESPACE tablespace954420258 LOCATION '/tmp/postgresql/tablespace954420258';
+CREATE TABLESPACE tablespace1386613563 LOCATION '/tmp/postgresql/tablespace1386613563';
+CREATE TABLESPACE tablespace1086880873 LOCATION '/tmp/postgresql/tablespace1086880873';
+CREATE TABLESPACE tablespace629823088 LOCATION '/tmp/postgresql/tablespace629823088';
+CREATE TABLESPACE tablespace726874319 LOCATION '/tmp/postgresql/tablespace726874319';
+CREATE TABLESPACE tablespace894196646 LOCATION '/tmp/postgresql/tablespace894196646';
+CREATE TABLESPACE tablespace1092964946 LOCATION '/tmp/postgresql/tablespace1092964946';
+CREATE TABLESPACE tablespace275796280 LOCATION '/tmp/postgresql/tablespace275796280';
+CREATE TABLESPACE tablespace737280966 LOCATION '/tmp/postgresql/tablespace737280966';
+CREATE TABLESPACE tablespace1890300553 LOCATION '/tmp/postgresql/tablespace1890300553';
+CREATE TABLESPACE tablespace1579075471 LOCATION '/tmp/postgresql/tablespace1579075471';
+CREATE TABLESPACE tablespace1727558660 LOCATION '/tmp/postgresql/tablespace1727558660';
+CREATE TABLESPACE tablespace1735285439 LOCATION '/tmp/postgresql/tablespace1735285439';
+CREATE TABLESPACE tablespace311949748 LOCATION '/tmp/postgresql/tablespace311949748';
+CREATE TABLESPACE tablespace1872207711 LOCATION '/tmp/postgresql/tablespace1872207711';
+CREATE TABLESPACE tablespace1217122719 LOCATION '/tmp/postgresql/tablespace1217122719';
+CREATE TABLESPACE tablespace1993551790 LOCATION '/tmp/postgresql/tablespace1993551790';
+CREATE TABLESPACE tablespace2083017867 LOCATION '/tmp/postgresql/tablespace2083017867';
+CREATE TABLESPACE tablespace419796113 LOCATION '/tmp/postgresql/tablespace419796113';
+CREATE TABLESPACE tablespace71659173 LOCATION '/tmp/postgresql/tablespace71659173';
+CREATE TABLESPACE tablespace123285801 LOCATION '/tmp/postgresql/tablespace123285801';
+CREATE TABLESPACE tablespace2102653539 LOCATION '/tmp/postgresql/tablespace2102653539';
+CREATE TABLESPACE tablespace351933838 LOCATION '/tmp/postgresql/tablespace351933838';
+CREATE TABLESPACE tablespace56752034 LOCATION '/tmp/postgresql/tablespace56752034';
+CREATE TABLESPACE tablespace928451212 LOCATION '/tmp/postgresql/tablespace928451212';
+CREATE TABLESPACE tablespace1845422244 LOCATION '/tmp/postgresql/tablespace1845422244';
+CREATE TABLESPACE tablespace1408125104 LOCATION '/tmp/postgresql/tablespace1408125104';
+CREATE TABLESPACE tablespace2065170290 LOCATION '/tmp/postgresql/tablespace2065170290';
+CREATE TABLESPACE tablespace1382116420 LOCATION '/tmp/postgresql/tablespace1382116420';
+CREATE TABLESPACE tablespace795874594 LOCATION '/tmp/postgresql/tablespace795874594';
+CREATE TABLESPACE tablespace141777045 LOCATION '/tmp/postgresql/tablespace141777045';
+CREATE TABLESPACE tablespace1734460787 LOCATION '/tmp/postgresql/tablespace1734460787';
+CREATE TABLESPACE tablespace1741413412 LOCATION '/tmp/postgresql/tablespace1741413412';
+CREATE TABLESPACE tablespace122226774 LOCATION '/tmp/postgresql/tablespace122226774';
+CREATE TABLESPACE tablespace2114455618 LOCATION '/tmp/postgresql/tablespace2114455618';
+CREATE TABLESPACE tablespace409043904 LOCATION '/tmp/postgresql/tablespace409043904';
+CREATE TABLESPACE tablespace198921599 LOCATION '/tmp/postgresql/tablespace198921599';
+CREATE TABLESPACE tablespace1866004369 LOCATION '/tmp/postgresql/tablespace1866004369';
+CREATE TABLESPACE tablespace519343982 LOCATION '/tmp/postgresql/tablespace519343982';
+CREATE TABLESPACE tablespace1210664313 LOCATION '/tmp/postgresql/tablespace1210664313';
+CREATE TABLESPACE tablespace1830519156 LOCATION '/tmp/postgresql/tablespace1830519156';
+CREATE TABLESPACE tablespace1120122692 LOCATION '/tmp/postgresql/tablespace1120122692';
+CREATE TABLESPACE tablespace1487781563 LOCATION '/tmp/postgresql/tablespace1487781563';
+CREATE TABLESPACE tablespace1053771007 LOCATION '/tmp/postgresql/tablespace1053771007';
+CREATE TABLESPACE tablespace1147678537 LOCATION '/tmp/postgresql/tablespace1147678537';
+CREATE TABLESPACE tablespace647347543 LOCATION '/tmp/postgresql/tablespace647347543';
+CREATE TABLESPACE tablespace492858389 LOCATION '/tmp/postgresql/tablespace492858389';
+CREATE TABLESPACE tablespace2128073262 LOCATION '/tmp/postgresql/tablespace2128073262';
+CREATE TABLESPACE tablespace123401353 LOCATION '/tmp/postgresql/tablespace123401353';
+CREATE TABLESPACE tablespace452864827 LOCATION '/tmp/postgresql/tablespace452864827';
+CREATE TABLESPACE tablespace342238918 LOCATION '/tmp/postgresql/tablespace342238918';
+CREATE TABLESPACE tablespace1277018293 LOCATION '/tmp/postgresql/tablespace1277018293';
+CREATE TABLESPACE tablespace703532366 LOCATION '/tmp/postgresql/tablespace703532366';
+CREATE TABLESPACE tablespace1699209295 LOCATION '/tmp/postgresql/tablespace1699209295';
+CREATE TABLESPACE tablespace579089338 LOCATION '/tmp/postgresql/tablespace579089338';
+CREATE TABLESPACE tablespace461528629 LOCATION '/tmp/postgresql/tablespace461528629';
+CREATE TABLESPACE tablespace625726604 LOCATION '/tmp/postgresql/tablespace625726604';
+CREATE TABLESPACE tablespace1506448407 LOCATION '/tmp/postgresql/tablespace1506448407';
+CREATE TABLESPACE tablespace1307955714 LOCATION '/tmp/postgresql/tablespace1307955714';
+CREATE TABLESPACE tablespace432926868 LOCATION '/tmp/postgresql/tablespace432926868';
+CREATE TABLESPACE tablespace1724320840 LOCATION '/tmp/postgresql/tablespace1724320840';
+CREATE TABLESPACE tablespace313325683 LOCATION '/tmp/postgresql/tablespace313325683';
+CREATE TABLESPACE tablespace560121511 LOCATION '/tmp/postgresql/tablespace560121511';
+CREATE TABLESPACE tablespace2085207101 LOCATION '/tmp/postgresql/tablespace2085207101';
+CREATE TABLESPACE tablespace995093972 LOCATION '/tmp/postgresql/tablespace995093972';
+CREATE TABLESPACE tablespace1165026272 LOCATION '/tmp/postgresql/tablespace1165026272';
+CREATE TABLESPACE tablespace335753560 LOCATION '/tmp/postgresql/tablespace335753560';
+CREATE TABLESPACE tablespace901550689 LOCATION '/tmp/postgresql/tablespace901550689';
+CREATE TABLESPACE tablespace1083441687 LOCATION '/tmp/postgresql/tablespace1083441687';
+CREATE TABLESPACE tablespace864191437 LOCATION '/tmp/postgresql/tablespace864191437';
+CREATE TABLESPACE tablespace609331265 LOCATION '/tmp/postgresql/tablespace609331265';
+CREATE TABLESPACE tablespace1989338921 LOCATION '/tmp/postgresql/tablespace1989338921';
+CREATE TABLESPACE tablespace1582219727 LOCATION '/tmp/postgresql/tablespace1582219727';
+CREATE TABLESPACE tablespace539203257 LOCATION '/tmp/postgresql/tablespace539203257';
+CREATE TABLESPACE tablespace1036819640 LOCATION '/tmp/postgresql/tablespace1036819640';
+CREATE TABLESPACE tablespace253456399 LOCATION '/tmp/postgresql/tablespace253456399';
+CREATE TABLESPACE tablespace1196752331 LOCATION '/tmp/postgresql/tablespace1196752331';
+CREATE TABLESPACE tablespace1210822291 LOCATION '/tmp/postgresql/tablespace1210822291';
+CREATE TABLESPACE tablespace828901138 LOCATION '/tmp/postgresql/tablespace828901138';
+CREATE TABLESPACE tablespace1591822843 LOCATION '/tmp/postgresql/tablespace1591822843';
+CREATE TABLESPACE tablespace51187483 LOCATION '/tmp/postgresql/tablespace51187483';
+CREATE TABLESPACE tablespace238451437 LOCATION '/tmp/postgresql/tablespace238451437';
+CREATE TABLESPACE tablespace2070960958 LOCATION '/tmp/postgresql/tablespace2070960958';
+CREATE TABLESPACE tablespace1951180713 LOCATION '/tmp/postgresql/tablespace1951180713';
+CREATE TABLESPACE tablespace86298477 LOCATION '/tmp/postgresql/tablespace86298477';
+CREATE TABLESPACE tablespace1744378657 LOCATION '/tmp/postgresql/tablespace1744378657';
+CREATE TABLESPACE tablespace1220527299 LOCATION '/tmp/postgresql/tablespace1220527299';
+CREATE TABLESPACE tablespace1540556746 LOCATION '/tmp/postgresql/tablespace1540556746';
+CREATE TABLESPACE tablespace1651923276 LOCATION '/tmp/postgresql/tablespace1651923276';
+CREATE TABLESPACE tablespace395802832 LOCATION '/tmp/postgresql/tablespace395802832';
+CREATE TABLESPACE tablespace675719971 LOCATION '/tmp/postgresql/tablespace675719971';
+CREATE TABLESPACE tablespace1579152217 LOCATION '/tmp/postgresql/tablespace1579152217';
+CREATE TABLESPACE tablespace1059885136 LOCATION '/tmp/postgresql/tablespace1059885136';
+CREATE TABLESPACE tablespace1576184295 LOCATION '/tmp/postgresql/tablespace1576184295';
+CREATE TABLESPACE tablespace352878101 LOCATION '/tmp/postgresql/tablespace352878101';
+CREATE TABLESPACE tablespace280970194 LOCATION '/tmp/postgresql/tablespace280970194';
+CREATE TABLESPACE tablespace592998731 LOCATION '/tmp/postgresql/tablespace592998731';
+CREATE TABLESPACE tablespace420043518 LOCATION '/tmp/postgresql/tablespace420043518';
+CREATE TABLESPACE tablespace130927044 LOCATION '/tmp/postgresql/tablespace130927044';
+CREATE TABLESPACE tablespace619835767 LOCATION '/tmp/postgresql/tablespace619835767';
+CREATE TABLESPACE tablespace2017995466 LOCATION '/tmp/postgresql/tablespace2017995466';
+CREATE TABLESPACE tablespace732119421 LOCATION '/tmp/postgresql/tablespace732119421';
+CREATE TABLESPACE tablespace116167417 LOCATION '/tmp/postgresql/tablespace116167417';
+CREATE TABLESPACE tablespace1282828663 LOCATION '/tmp/postgresql/tablespace1282828663';
+INSERT INTO t4(c0) VALUES(0.7922309200942276), (0.16271244105250027), (0.868239673744069);
+INSERT INTO t1(c0) VALUES(0.8214560206663049);
+LISTEN asdf;
+INSERT INTO t1(c0) VALUES(0.15913348460268983), (0.3916910124750492), (0.8077210193364218);
+ANALYZE( VERBOSE);
+RESET ROLE;
+INSERT INTO t3(c0) OVERRIDING USER VALUE VALUES(0.23240234751591782);
+CREATE MATERIALIZED VIEW v0(c0, c1, c2) AS (SELECT (((((((('(-1746878032,1079857024]'::int4range)+('[-2044289006,870384136)'::int4range)))-(((NULL)+('[-1428269986,-1309705648]'::int4range)))))-(((CAST(0.28719258 AS int4range))+((('[-97828104,50989247]'::int4range)-('(-1794308918,856614037]'::int4range)))))))+((((((('(-1835984871,1090875908)'::int4range)*('[-949245485,1495660005]'::int4range)))+((('[-903249863,165164441]'::int4range)*('(-932126961,1604574714]'::int4range)))))+((((('(-1307392348,1034961083]'::int4range)*('[983757231,1998014817)'::int4range)))*((('(-734230614,-183789559)'::int4range)-('[-1181299690,-61265573]'::int4range)))))))), 0.18379599358173904, CAST(-1.7943089E9 AS MONEY) FROM ONLY t4, ONLY t0, ONLY t3, ONLY t2 LIMIT 8865350589785227469);
+CREATE VIEW v0(c0) AS (SELECT ((NOT (((((((((NULL)&<('[221318887,1069767950]'::int4range)))OR((FALSE) IN (TRUE))))AND((FALSE) IS UNKNOWN)))OR(((t4.c0)!=(t2.c0))))))AND(((('-1130315722')::VARCHAR~CAST(t1.c0 AS VARCHAR))OR((B'1111111111111111111111111111111111011101101110001001100011001010') IS NULL)))) FROM t2, t1, t4*, t0 WHERE ((('3N%x' COLLATE "ka_GE.utf8") COLLATE "yo_NG.utf8") COLLATE "ko_KR.utf8")!~*('190.88.93.136')::VARCHAR(111));
+UPDATE t2 SET c0=DEFAULT WHERE ((((((('[-1951608794,1303538138]'::int4range)+('(-1194311857,1025676032]'::int4range)))*((('[-930937678,412935506)'::int4range)-('[-2138242181,-848941145]'::int4range)))))+((((('[-1264825065,-1227096355]'::int4range)+('(359251411,2127535592)'::int4range)))+((('[-435628870,1251532786)'::int4range)+('[1234680725,2013377387]'::int4range)))))))::BOOLEAN;
+INSERT INTO t1(c0) VALUES(0.38093651036277154);
+INSERT INTO t3(c0) VALUES(0.1729556642740837), (0.14644909319069832), (0.4804343819645692);
+REINDEX DATABASE w2525936279x0;
+UPDATE t4 SET c0=0.9150326446329079 WHERE (((masklen('254.167.162.15'))^(num_nulls('(-848941145,1969807931)'::int4range, -919051608, -113007733))))::BOOLEAN;
+UPDATE t1 SET c0=DEFAULT WHERE (((((((('[-594048507,513617974)'::int4range)-('(-1238466419,-594048507]'::int4range)))-((('[-1163249910,-682598869]'::int4range)*('[-1723650025,1385161270)'::int4range)))))+((((('(-1970169637,1660477254)'::int4range)*('[-1158769383,-901441805)'::int4range)))-((('[-1394176258,-733833412]'::int4range)+('[-1394011147,-878824627)'::int4range)))))))&<((((((('(-923149434,240529835)'::int4range)+('(-1456902905,1345925943)'::int4range)))*((('(-723803366,1604574714)'::int4range)*('(-1948021287,-1627249750]'::int4range)))))-((((('[-1217765844,-513362168]'::int4range)-('[-1680418972,-723803366)'::int4range)))-((('(-212323025,143771837)'::int4range)+('[-1608090657,654319623)'::int4range))))))));
+ANALYZE( VERBOSE);
+RESET ROLE;
+INSERT INTO t2(c0) VALUES(0.21641840604166296), (0.9564838935334888), (0.5274981421862216), (0.8010284194021332), (0.03962180030622997);
+INSERT INTO t0(c0) OVERRIDING SYSTEM VALUE VALUES(0.39365644325152116), (0.1507715673678358), (0.6226536889640919);
+UPDATE t0 SET c0=0.3846992662144012 WHERE (((((((('[-1964150097,1408306972)'::int4range)*('[-1747521859,487397903]'::int4range)))+(range_merge('[-603412864,-173680425]'::int4range, '[-34259879,879999054)'::int4range))))*((((('[-1644024360,-391338951]'::int4range)-('[-1256494746,1502557363]'::int4range)))-((('(-1696633900,1776558902]'::int4range)*('(-480942861,244651676]'::int4range)))))))&&((((((('[-1329015652,820513603)'::int4range)+('[-108952278,1939763522)'::int4range)))*((('(-1359207714,1661482258]'::int4range)-('[-925631912,544589099)'::int4range)))))*('[-2045605884,-932126961]'::int4range))));
+UPDATE t2 SET c0=DEFAULT WHERE ('243.33.61.16')::BOOLEAN;
+UPDATE t3 SET c0=DEFAULT WHERE ((NOT ((((('(-1388406661,1374186437]'::int4range)*('(-1348908656,1549556414]'::int4range)))@>((('(-1915105550,-1277585083]'::int4range)+('(-1130315722,2056287686]'::int4range))))))OR((+ (length('A7^P}<B')))::BOOLEAN));
+RESET ALL;
+INSERT INTO t4(c0) VALUES(0.7882591375705792);
+INSERT INTO t0(c0) VALUES(0.5921041788579421);
+INSERT INTO t1(c0) VALUES(0.6587237199010021);
+RESET ROLE;
+RESET ALL;
+DROP INDEX IF EXISTS i0;
+INSERT INTO t1(c0) OVERRIDING USER VALUE VALUES(0.003123550137224096) ON CONFLICT  DO NOTHING;
+INSERT INTO t0(c0) VALUES(0.5938059205960883) ON CONFLICT  DO NOTHING;
+INSERT INTO t2(c0) VALUES(CAST(-1.6687226E9 AS DECIMAL)) ON CONFLICT (c0) DO NOTHING;
+INSERT INTO t2(c0) VALUES(0.47814494641111627);
+INSERT INTO t1(c0) VALUES(0.8760858506664273), (0.293548372534539), (0.479025937022996);
+RESET ROLE;
+COMMIT;
+SET SESSION statement_timeout = 5000;\n;
+
+java.lang.AssertionError: ALTER TABLE  ONLY t4 ALTER c0  SET(n_distinct=-0.8, n_distinct_inherited=0.1), FORCE ROW LEVEL SECURITY, VALIDATE CONSTRAINT asdf, ENABLE ROW LEVEL SECURITY, SET WITHOUT CLUSTER, ALTER c0 SET STATISTICS 3759, SET WITHOUT OIDS, ADD CONSTRAINT T CHECK((pg_is_other_temp_schema()) IS TRUE), ALTER c0 SET STORAGE EXTERNAL, OWNER TO SESSION_USER, ALTER c0 DROP NOT NULL, NO FORCE ROW LEVEL SECURITY;
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.StatementExecutor.executeStatements(StatementExecutor.java:70)
+	at sqlancer.postgres.PostgresProvider.prepareTables(PostgresProvider.java:362)
+	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:219)
+	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: ERROR: ALTER action SET WITHOUT CLUSTER cannot be performed on relation "t4"
+  Detail: This operation is not supported for partitioned tables.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2676)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2366)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:356)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:496)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:413)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:333)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:319)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:295)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:290)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 16 more
+--java.lang.AssertionError: ALTER TABLE  ONLY t4 ALTER c0  SET(n_distinct=-0.8, n_distinct_inherited=0.1), FORCE ROW LEVEL SECURITY, VALIDATE CONSTRAINT asdf, ENABLE ROW LEVEL SECURITY, SET WITHOUT CLUSTER, ALTER c0 SET STATISTICS 3759, SET WITHOUT OIDS, ADD CONSTRAINT T CHECK((pg_is_other_temp_schema()) IS TRUE), ALTER c0 SET STORAGE EXTERNAL, OWNER TO SESSION_USER, ALTER c0 DROP NOT NULL, NO FORCE ROW LEVEL SECURITY;
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.StatementExecutor.executeStatements(StatementExecutor.java:70)
+--	at sqlancer.postgres.PostgresProvider.prepareTables(PostgresProvider.java:362)
+--	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:219)
+--	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.postgresql.util.PSQLException: ERROR: ALTER action SET WITHOUT CLUSTER cannot be performed on relation "t4"
+--  Detail: This operation is not supported for partitioned tables.
+--	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2676)
+--	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2366)
+--	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:356)
+--	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:496)
+--	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:413)
+--	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:333)
+--	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:319)
+--	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:295)
+--	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:290)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 16 more
+--
+-- Time: 2026/10/06 04:52:05
+-- Database: w2525936279x1
+-- Database version: 20devel
+-- seed value: 5002
+\c test;
+DROP DATABASE IF EXISTS w2525936279x1;
+CREATE DATABASE w2525936279x1  TEMPLATE template0;
+\c w2525936279x1;
+CREATE UNLOGGED TABLE IF NOT EXISTS t0(c0 BIT VARYING(32) , EXCLUDE (((upper((('Ll彊>ue8v\n')||(-1625139567))) COLLATE "ar_OM.utf8")) int2_bloom_ops NULLS LAST WITH @>, c0 WITH <>) WHERE (lower_inf((((('(-1002195438,-434005209)'::int4range)*('[413749850,1332182326]'::int4range)))*((('(-1074066119,-310948541]'::int4range)*('[188342106,780951867]'::int4range)))))), PRIMARY KEY(c0) WITH (autovacuum_freeze_table_age=904922668, autovacuum_vacuum_scale_factor=1.0E-5, autovacuum_freeze_min_age=641551469, autovacuum_analyze_scale_factor=1.0E-5, parallel_workers=907)) PARTITION BY LIST((((t0.c0)&(t0.c0)))text_minmax_ops);
+CREATE UNLOGGED TABLE IF NOT EXISTS t0(c0 money , c1 FLOAT  UNIQUE NOT NULL DEFAULT (8.921243854221485E18) PRIMARY KEY) USING heap;
+CREATE TEMP TABLE IF NOT EXISTS t1(c0 int4range  UNIQUE) INHERITS(t0) USING heap WITH (autovacuum_vacuum_threshold=381940561, parallel_workers=910, autovacuum_analyze_threshold=178527443, autovacuum_vacuum_scale_factor=1.0E-5);
+CREATE TEMPORARY TABLE IF NOT EXISTS t1(LIKE t0);
+CREATE TEMP TABLE IF NOT EXISTS t2(c0 boolean ) INHERITS(t0, t1) PARTITION BY LIST(('[-1700242658,-1676486816)'::int4range));
+CREATE TEMPORARY TABLE IF NOT EXISTS t2(c0 inet  PRIMARY KEY, FOREIGN KEY (c0) REFERENCES t1(c0) ON DELETE RESTRICT ON UPDATE RESTRICT DEFERRABLE INITIALLY DEFERRED, CHECK((((+ (-1405713334))*((0.09967092)::INT))) IN (0.1031374078920465)), UNIQUE(c0), EXCLUDE (((((((((('(-1548076182,707842373]'::int4range)*('(-575031817,685118360]'::int4range)))*((('[-2973285,2116388264]'::int4range)*('(-864838676,380961689]'::int4range)))))*(((CAST(TRUE AS int4range))*((('(-536267092,479857721)'::int4range)*('[613178192,1964235110)'::int4range)))))))-((((((('(738388955,848211068)'::int4range)*('(-1958934964,-1711106080]'::int4range)))-((('[-537094322,-6850415)'::int4range)+('[1593258756,2103836314)'::int4range)))))*((((('[-1342238477,490346333)'::int4range)+('(-84394495,671764351)'::int4range)))*((('(-1680830681,1039069113)'::int4range)*('(-443716272,652835252]'::int4range))))))))) oid_bloom_ops ASC WITH ~>=~, c0 NULLS FIRST WITH *)) PARTITION BY LIST((0.5276696146270554)time_bloom_ops) ON COMMIT PRESERVE ROWS ;
+CREATE TABLE IF NOT EXISTS t2(LIKE t1);
+CREATE TEMPORARY TABLE t3(LIKE t1);
+CREATE TABLE IF NOT EXISTS t4(c0 int4range  DEFAULT ((((((((('(1811206012,1913137184]'::int4range)-('(-1907744281,-404166530]'::int4range)))+((('[815961442,965070315)'::int4range)*('(-1575439399,1759296240)'::int4range)))))-('(195552274,1154177211]'::int4range)))*((((((('[-865445702,34069149]'::int4range)-('[-1156622751,0)'::int4range)))+((('[530734325,531605879]'::int4range)*('(-296386345,1925411140]'::int4range)))))*((((('[-1350229814,-1024233494]'::int4range)+('(-800812160,244412901]'::int4range)))*((('[-2018660931,-1924158244)'::int4range)-('(-666421679,109236529)'::int4range)))))))))) PARTITION BY RANGE(((((t4.c0)&&(t4.c0)))::INT));
+CREATE TABLE t5(c0 TEXT COLLATE "the_NP.utf8"  CHECK ((quote_literal(t5.c0) SIMILAR TO t5.c0)) DEFAULT ((upper((('1418853779')||(''))) COLLATE "doi_IN.utf8")) PRIMARY KEY, FOREIGN KEY (c0) REFERENCES t3(c1) MATCH SIMPLE ON DELETE NO ACTION ON UPDATE SET NULL) USING heap WITH (autovacuum_freeze_min_age=452162317, autovacuum_vacuum_scale_factor=1, fillfactor=79);
+CREATE TABLE t5(LIKE t2);
+DISCARD PLANS;
+INSERT INTO t4(c0) VALUES('(-878552547,1158863968]'::int4range);
+INSERT INTO t4(c0) VALUES('[254468594,689736035)'::int4range);
+INSERT INTO t1(c1, c0) OVERRIDING USER VALUE VALUES(0.7508327, (0.7956564)::MONEY), (0.4318461, (0.07394915)::MONEY), (1.8263114E9, (-1.1098159E9)::MONEY);
+INSERT INTO t3(c0, c1) VALUES((0.34186357)::MONEY, 0.04400396);
+INSERT INTO t0(c0) VALUES((0.061744437)::MONEY);
+
+java.lang.AssertionError: ALTER TABLE  t0 FORCE ROW LEVEL SECURITY, SET WITHOUT CLUSTER, SET WITHOUT OIDS, ALTER c0  SET(n_distinct=-0.5, n_distinct_inherited=-0.8), REPLICA IDENTITY DEFAULT, ADD CONSTRAINT z UNIQUE(c0), ALTER c0 DROP EXPRESSION, ALTER c0 SET STATISTICS 6965, ALTER c0 DROP NOT NULL;
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.StatementExecutor.executeStatements(StatementExecutor.java:70)
+	at sqlancer.postgres.PostgresProvider.prepareTables(PostgresProvider.java:362)
+	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:219)
+	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: ERROR: ALTER action SET WITHOUT CLUSTER cannot be performed on relation "t0"
+  Detail: This operation is not supported for partitioned tables.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2676)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2366)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:356)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:496)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:413)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:333)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:319)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:295)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:290)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 16 more
+--java.lang.AssertionError: ALTER TABLE  t0 FORCE ROW LEVEL SECURITY, SET WITHOUT CLUSTER, SET WITHOUT OIDS, ALTER c0  SET(n_distinct=-0.5, n_distinct_inherited=-0.8), REPLICA IDENTITY DEFAULT, ADD CONSTRAINT z UNIQUE(c0), ALTER c0 DROP EXPRESSION, ALTER c0 SET STATISTICS 6965, ALTER c0 DROP NOT NULL;
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.StatementExecutor.executeStatements(StatementExecutor.java:70)
+--	at sqlancer.postgres.PostgresProvider.prepareTables(PostgresProvider.java:362)
+--	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:219)
+--	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.postgresql.util.PSQLException: ERROR: ALTER action SET WITHOUT CLUSTER cannot be performed on relation "t0"
+--  Detail: This operation is not supported for partitioned tables.
+--	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2676)
+--	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2366)
+--	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:356)
+--	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:496)
+--	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:413)
+--	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:333)
+--	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:319)
+--	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:295)
+--	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:290)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 16 more
+--
+-- Time: 2026/10/06 04:54:42
+-- Database: w2525936279x2
+-- Database version: 20devel
+-- seed value: 5003
+\c test;
+DROP DATABASE IF EXISTS w2525936279x2;
+CREATE DATABASE w2525936279x2 WITH ENCODING 'utf8'  TEMPLATE template0;
+\c w2525936279x2;
+CREATE TABLE IF NOT EXISTS t0(c0 money  DEFAULT (CAST(-1.3579122E9 AS MONEY)) PRIMARY KEY, UNIQUE(c0), CHECK(split_part(('-239034770' COLLATE "sgs_LT.utf8"), ('[-440390221,-85046591)'::int4range)::INT)~CAST(t0.c0 AS VARCHAR(30)))) USING heap;
+CREATE TABLE IF NOT EXISTS t0(c0 inet  UNIQUE NOT NULL PRIMARY KEY, CHECK(((((CAST((('(-1307180472,517274110]'::int4range)-('(-2146975983,-624625221)'::int4range)) AS VARCHAR))||(CAST((('[-649188598,1220132947]'::int4range)*('[-239034770,443850711]'::int4range)) AS FLOAT))))LIKE(((((('-1552260234')||(0.4200016976514803)))||(('X2.eಾ8!m~' COLLATE "xh_ZA.utf8"))) COLLATE "sw_KE.utf8")))), EXCLUDE (((((((((('[-78473224,1440176026)'::int4range)*('(-98863614,77251643]'::int4range)))+((('(-982937247,-161009558]'::int4range)-('(865370479,2037690239]'::int4range)))))*((((('(1515326886,1928621642)'::int4range)+('(-1333544171,1899993134)'::int4range)))*((('[-404373537,1973085571]'::int4range)*('(1220541310,1828565416)'::int4range)))))))+((((((('[-5354716,532436062]'::int4range)*('[-95064145,1185623862]'::int4range)))-((('[120560807,128425123)'::int4range)+('[1357695549,2037690239]'::int4range)))))-((((('[-302593638,59575253]'::int4range)*('[640428414,698967432]'::int4range)))*((('(-715365919,905816659)'::int4range)*('(-1277595051,196501429)'::int4range))))))))) DESC WITH <->, c0 NULLS FIRST WITH +) WHERE (lower_inc((((('(-78473224,224769482)'::int4range)-('(-1343852288,-1290509060]'::int4range)))+((('[-36785269,1197732500)'::int4range)-('[-1714253759,1850769838)'::int4range))))))) USING heap WITH (autovacuum_freeze_max_age=1519919619);
+CREATE TABLE t0(c0 int4range ) PARTITION BY HASH((((to_ascii((1556098269)::VARCHAR) COLLATE "zh_SG.utf8"))::INT)kd_point_ops, ((((((((1744370196)%(1919834660)))^(pg_trigger_depth())))-(- (upper(t0.c0)))))::INT), ('132.123.251.4')oid_minmax_multi_ops);
+CREATE TEMPORARY TABLE t0(c0 inet , c1 REAL  NULL UNIQUE PRIMARY KEY, c2 REAL , CHECK((((((((FALSE)::INT)/(num_nonnulls((0.011072558)::MONEY, -1694438373, CAST(0.800977 AS MONEY)))))*(CAST(+ (-2082318467) AS INT))))<=(ascii(('0.11038990658459136' COLLATE "es_US.utf8"))))), UNIQUE(c2, c1, c0)) WITH (autovacuum_vacuum_cost_limit=462, autovacuum_vacuum_cost_delay=71, autovacuum_vacuum_scale_factor=0.9, autovacuum_analyze_threshold=1521180237, autovacuum_enabled=0, autovacuum_freeze_min_age=414068237, autovacuum_freeze_table_age=1420750229, autovacuum_freeze_max_age=381123683) ON COMMIT PRESERVE ROWS ;
+CREATE TEMP TABLE IF NOT EXISTS t0(c0 money , CHECK((((('A\r' COLLATE "es_PA.utf8") COLLATE "cy_GB.utf8"))||((CAST(FALSE AS VARCHAR(251)) COLLATE "gu_IN.utf8")))!~((((0.3825188627517805)::VARCHAR(102) COLLATE "fa_IR.utf8"))||(CAST(CAST('[-61513400,1424961242)'::int4range AS INT) AS BIT)))), UNIQUE(c0), EXCLUDE (c0 varchar_ops NULLS LAST WITH |>>) WITH (autovacuum_enabled=1, autovacuum_freeze_table_age=1922455829, parallel_workers=233)) USING heap WITH (autovacuum_freeze_min_age=103343993, autovacuum_freeze_table_age=190512569, parallel_workers=481, autovacuum_vacuum_cost_delay=75, autovacuum_vacuum_scale_factor=0.1, autovacuum_enabled=0);
+CREATE UNLOGGED TABLE IF NOT EXISTS t0(c0 money , EXCLUDE (c0 timetz_bloom_ops WITH *), PRIMARY KEY(c0)) USING heap WITH (autovacuum_vacuum_threshold=10091868, fillfactor=18, autovacuum_vacuum_cost_delay=38, autovacuum_analyze_threshold=313885004, autovacuum_freeze_min_age=116493308, autovacuum_freeze_table_age=278851082, autovacuum_vacuum_cost_limit=9697, autovacuum_vacuum_scale_factor=0.01, autovacuum_analyze_scale_factor=1.0E-5, autovacuum_enabled=1, autovacuum_freeze_max_age=69788863);
+CREATE TEMPORARY TABLE t0(c0 bigint , CHECK((((((((('[197367154,1751355612]'::int4range)+('[-1312970289,-118592952]'::int4range)))-((('[-122103724,2022732756]'::int4range)*('(-1385918719,-1261763435)'::int4range)))))-((((('[-924717718,1920290188)'::int4range)+('[-1878542689,83199213)'::int4range)))+('[-2065056528,1790672596)'::int4range)))))>>((((((('(70557730,1932866706]'::int4range)*('[941741961,990510049)'::int4range)))+((('(-1332103342,-847847860)'::int4range)*('(-1374745911,455167259]'::int4range)))))+((((('[-2097593863,1919834660)'::int4range)+('[-1122378549,973594616]'::int4range)))+((('[-1442169277,-538988124)'::int4range)+('[-804242798,1381785879)'::int4range))))))))), PRIMARY KEY(c0), UNIQUE(c0)) PARTITION BY LIST((((CAST(t0.c0 AS VARCHAR(540)))||('106.203.196.19')))) ON COMMIT DELETE ROWS ;
+CREATE TABLE t0(c0 int4range  DEFAULT ((((((+ (-1657890700))::int4range)-(range_merge(range_merge('[-1537469061,1850769838)'::int4range, '[99215018,402788225)'::int4range), (('(-1570598479,-101558747)'::int4range)*('[-1793620237,1876427366)'::int4range))))))+((((((('[-2131994284,479077077)'::int4range)*('(1548183128,1786350259]'::int4range)))+((('[317232780,1913140267)'::int4range)-('(-521330664,1648617419]'::int4range)))))+((((('[-351298198,32189947)'::int4range)*('[-974737817,330702641)'::int4range)))+((('[-558956424,1254032271)'::int4range)*('[-1527277523,1179565129]'::int4range))))))))), c1 int4range );
+CREATE UNLOGGED TABLE IF NOT EXISTS t0(c0 bigint  GENERATED ALWAYS AS IDENTITY NULL UNIQUE, UNIQUE(c0), CHECK(((0.24518836488959916)::INT) BETWEEN (t0.c0) AND (t0.c0)), PRIMARY KEY(c0));
+CREATE TEMP TABLE IF NOT EXISTS t0(c0 inet  UNIQUE NULL PRIMARY KEY DEFAULT ('26.15.125.114')) PARTITION BY RANGE((((((((B'1111111111111111111111111111111110001111011110011111101001101011')#(((B'1111111111111111111111111111111110011110001110010011000010100000')#(B'1111111111111111111111111111111110011111101100111001010101001010')))))#(B'1111100100010011110100101100110')))>>(((((((B'101010100101011101110110010010')#(B'1101001000101000100101100110011')))<<(((B'1111111111111111111111111111111110010100101100101111100011110110')>>(B'1111111111111111111111111111111110101001010011111000111110011101')))))>>(((((B'1111111111111111111111111111111111111011010100101001011111111000')<<(B'1111111111111111111111111111111110100010100110110111101111110010')))&(((B'1111111111111111111111111111111110100011011110100110001101110110')<<(B'100100001000100010100110100001'))))))))));
+CREATE TEMPORARY TABLE IF NOT EXISTS t0(c0 DECIMAL  CHECK ((t0.c0) BETWEEN (t0.c0) AND (t0.c0)), c1 name COLLATE "wal_ET.utf8"  DEFAULT ((((CAST((('(-1825203677,-1261763435)'::int4range)-('[-1261763435,-695302691)'::int4range)) AS VARCHAR(193)) COLLATE "te_IN.utf8"))||(((((((B'1110100101000000111100011000101')>>(B'1010011100100101011001001100111')))<<(((B'1100110010010011101011111000000')|(B'1001011110011100011011001110010')))))|(B'1111111111111111111111111111111110000000111011000101100101010100'))))) PRIMARY KEY) PARTITION BY RANGE((0.8389734917246376));
+CREATE UNLOGGED TABLE IF NOT EXISTS t0(c0 name COLLATE "mni_IN.utf8"  PRIMARY KEY NULL CHECK ((((((((('[1552718526,1979065318)'::int4range)-('(-1803399420,1854020116]'::int4range)))*('[-1207885964,-915331548)'::int4range)))+(((((NULL)*('[1331988769,1730183053)'::int4range)))-((('[-185479704,846641502]'::int4range)+('[-1357912160,-1216999492)'::int4range)))))))-|-((((((('(-2074993842,1220132947)'::int4range)*('(-878608756,1876427366]'::int4range)))-((('(-1257552785,44608516]'::int4range)+('[-1880783955,1093927308]'::int4range)))))*(range_merge((('(-1755156864,675906319)'::int4range)+('(-1391500855,-994100965)'::int4range)), (('(-1453283356,1250000658]'::int4range)-('(-924394325,1412241412]'::int4range)))))))) NO INHERIT UNIQUE, EXCLUDE (c0 numeric_minmax_ops WITH <) WITH (parallel_workers=604) WHERE (((t0.c0)LIKE((t0.c0 COLLATE "az_IR.utf8")))));
+CREATE TABLE t0(c0 bigint  GENERATED BY DEFAULT AS IDENTITY) PARTITION BY HASH((t0.c0));
+CREATE UNLOGGED TABLE IF NOT EXISTS t1(c0 FLOAT , c1 boolean  UNIQUE NOT NULL CHECK (inet_same_family('110.224.70.167', '187.157.102.28')) DEFAULT (((('30.253.162.255')::VARCHAR(639) COLLATE "ar_KW.utf8")) NOT IN ('255022324')) PRIMARY KEY, c2 BIT VARYING(362)  DEFAULT (((B'1000000010100111011011111010')&(((((B'1100010010000111110011111001011')||(((B'1101010010001010110100011011110')|(B'110010011101101011100101011110')))))>>(((((B'1010101000001110101010011101110')<<(B'1111111111111111111111111111111111011110000101000111110111000010')))&(((B'1111111111111111111111111111111110101111111001100111000100000000')>>(B'1000110000110100111011001111100'))))))))) CHECK ((0.3859386) NOT IN (0.7988275)) NO INHERIT, UNIQUE(c2, c0, c1)) USING heap WITH (autovacuum_freeze_max_age=786459476, autovacuum_vacuum_scale_factor=0.2, fillfactor=14, autovacuum_analyze_threshold=919430954);
+CREATE TEMP TABLE t1(LIKE t0);
+CREATE UNLOGGED TABLE IF NOT EXISTS t2(c0 smallint  PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY) USING heap;
+CREATE TEMPORARY TABLE IF NOT EXISTS t3(LIKE t0);
+CREATE TEMP TABLE t4(LIKE t0);
+CREATE TEMP TABLE t5(c0 BIT VARYING(41) , UNIQUE(c0) WITH (autovacuum_freeze_min_age=997083640, autovacuum_vacuum_scale_factor=0.01, autovacuum_analyze_threshold=906498755, parallel_workers=138, autovacuum_vacuum_cost_delay=91, autovacuum_freeze_table_age=463914174, autovacuum_vacuum_threshold=1550924692, autovacuum_vacuum_cost_limit=3830, fillfactor=67), PRIMARY KEY(c0)) INHERITS(t0, t4, t3) PARTITION BY HASH((t5.c0)) ON COMMIT PRESERVE ROWS ;
+CREATE TEMP TABLE IF NOT EXISTS t5(LIKE t3);
+INSERT INTO t1(c0) OVERRIDING USER VALUE VALUES((((((((B'100000110101010100010111101111')||(B'1111111111111111111111111111111110110010101011011111000010110101')))||(((B'1101000110000111001100010101000')&(B'1111111111111111111111111111111110110001101111011010100111001111')))))#(((((B'1111010101101111101101110101000')||(B'1111111111111111111111111111111110110011111101100010100111010101')))#(((B'1000110101010110010111100110110')>>(B'1100100101110100100010001110110')))))))::INT);
+INSERT INTO t2(c0) VALUES(((0.9609016)::MONEY)::INT), (-1442572887), (lower(((CAST(2141074517 AS int4range))-((('(-776958081,-166890313)'::int4range)+('(114345542,1850769838]'::int4range))))));
+INSERT INTO t2(c0) OVERRIDING USER VALUE VALUES(90451724) ON CONFLICT (c0) DO NOTHING;
+CLUSTER ;
+ALTER TABLE  ONLY t2 ALTER c0  RESET(n_distinct, n_distinct_inherited), ENABLE ROW LEVEL SECURITY, ADD CONSTRAINT b FOREIGN KEY (c0) REFERENCES t3(c0) ON DELETE NO ACTION ON UPDATE RESTRICT, SET WITHOUT OIDS, ALTER c0 SET NOT NULL, SET WITHOUT CLUSTER, DISABLE ROW LEVEL SECURITY, ALTER c0 SET STATISTICS 8904, ALTER c0  SET(n_distinct_inherited=0.1, n_distinct=-0.1), SET UNLOGGED, NOT OF, ALTER c0 DROP EXPRESSION, NO FORCE ROW LEVEL SECURITY, REPLICA IDENTITY DEFAULT, ALTER c0 DROP DEFAULT;
+ALTER TABLE  ONLY t1 DISABLE ROW LEVEL SECURITY, ALTER c0 SET STORAGE EXTENDED, ALTER c0 SET NOT NULL, NO FORCE ROW LEVEL SECURITY, ADD CONSTRAINT l EXCLUDE (c0 jsonb_ops WITH <=) NOT VALID, ENABLE ROW LEVEL SECURITY;
+ALTER TABLE  ONLY t0 SET WITHOUT OIDS;
+UPDATE t5 SET c0=-1520459858 WHERE TRUE;
+INSERT INTO t3(c0) VALUES(197367154);
+DELETE FROM ONLY t0;
+ANALYZE( VERBOSE);
+INSERT INTO t1(c0) VALUES((((((-762276380)::INT)+(num_nonnulls((0.7991188)::MONEY, '140.83.72.216', 0.22892116023801046))))^(((+ (CAST('' AS INT)))-(lower('[-1847571624,-1730496013]'::int4range))))));
+INSERT INTO t3(c0) VALUES(-803524876);
+DISCARD ALL;
+VACUUM (VERBOSE, INDEX_CLEANUP);
+INSERT INTO t2(c0) VALUES(1552718526);
+INSERT INTO t2(c0) VALUES((((((CAST(TRUE AS BIT))>>(((B'1111111111111111111111111111111110000010000001000001101001011000')&(B'101111000001100111110000101100')))))>>(((((B'1000110101010110010111100110110')<<(NULL)))#(((B'1111111111111111111111111111111111000110110100110000110101011110')>>(B'1101100000101010001010111100010')))))))::INT);
+INSERT INTO t2(c0) VALUES(((((- (strpos('-166890313', '')))-((CAST(0.65301657 AS MONEY))::INT)))+(+ (((- (-573676657))%(('(1730183053,1882712928]'::int4range)::INT))))));
+INSERT INTO t2(c0) VALUES(-1740560370) ON CONFLICT (c0) DO NOTHING;
+INSERT INTO t2(c0) VALUES(1185623862), (((num_nonnulls(((B'1001110011011010001010000010011')#(B'100000110101010100010111101111'))))/(masklen('36.76.121.186')))), (((((((('[-260446874,582106373)'::int4range)*('[1901966427,1910197512]'::int4range)))<<((('[-126457382,788954156)'::int4range)*('[-954769564,-633617999)'::int4range)))))::INT)^(((((((-2082318467)/(225635572)))-(abs(1974361154))))+(((get_byte('', -213703044))%(+ (-1825203677))))))));
+SET CONSTRAINTS ALL DEFERRED;
+INSERT INTO t0(c0) VALUES(((- (((+ (1630132715))+(((-871787097)/(216148662))))))-(((((num_nulls(0.8405419804884283))*(abs(1601824660))))%(abs(1809661083)))))), (((((get_bit(('qjJ6''S*.z[]' COLLATE "en_IE.utf8"), (0.7353353106967221)::INT))^(+ (((-222641734)/(-1789961241))))))+(pg_backend_pid()))), (+ (+ (CAST((0.20246167)::MONEY AS INT))));
+INSERT INTO t2(c0) VALUES(1657513765), (num_nonnulls(0.7916552209614323)), (788954156), (850940164), (-15814874);
+INSERT INTO t0(c0) OVERRIDING SYSTEM VALUE VALUES(DEFAULT);
+INSERT INTO t2(c0) OVERRIDING USER VALUE VALUES(-138124815);
+CLUSTER ;
+INSERT INTO t2(c0) VALUES(532436062);
+INSERT INTO t0(c0) OVERRIDING USER VALUE VALUES(-347166123);
+INSERT INTO t0(c0) VALUES(97616057);
+INSERT INTO t0(c0) VALUES(DEFAULT) ON CONFLICT  DO NOTHING;
+INSERT INTO t2(c0) VALUES(abs(926613907));
+INSERT INTO t2(c0) VALUES(+ ((0.06288803310135849)::INT)), (-1528204032), (-695302691);
+INSERT INTO t2(c0) VALUES(- (CAST(((((337560248)^(455167259)))*(CAST(B'1111111111111111111111111111111111011001000011010011010000001100' AS INT))) AS INT))), (- (((1621089608)+(to_hex('-512962859'))))), (2038035982);
+INSERT INTO t2(c0) VALUES(pg_backend_pid());
+INSERT INTO t0(c0) VALUES(675906319), (-2131994284), ((0.27672005)::INT);
+INSERT INTO t0(c0) VALUES(1814985687) ON CONFLICT  DO NOTHING;
+INSERT INTO t2(c0) VALUES(232445007) ON CONFLICT (c0) DO NOTHING;
+INSERT INTO t2(c0) VALUES(- ((((- (318307530))::INT)^(CAST((('0.5508877854088069')||('[224769482,551377402]'::int4range)) AS INT)))));
+INSERT INTO t0(c0) VALUES(+ (((((B'1101001100100111100011010101001')::INT)::INT)/(+ (length('1515326886'))))));
+INSERT INTO t2(c0) VALUES(1179565129), (-691963822), (-2130546389);
+INSERT INTO t0(c0) VALUES(((family('36.217.72.132'))-(NULL)));
+INSERT INTO t2(c0) VALUES(+ (+ (CAST((0.263572)::INT AS INT))));
+CREATE TEMPORARY RECURSIVE VIEW v0(c0) AS (SELECT DISTINCT ((((((((B'1111111111111111111111111111111111000100100110011001010111001000')<<(B'1111111111111111111111111111111111011010001011011111001100100100')))&(((B'1111111111111111111111111111111111111011110011111100000100110000')<<(B'100100110110100111111010011100')))))||(((((B'1011111011110011110011110010100')#(B'1010010110110011000101000111010')))||(((B'1001110011011010001010000010011')>>(B'1111111111111111111111111111111111111001010010101000111011000001')))))))|(((B'1101101010010111100110110000011')<<((((0.03631720153556173)::BIT(975))>>(B'1111111111111111111111111111111110101111111001100111000100000000')))))) FROM ONLY t0, t2* GROUP BY (((((((('[-931724201,342670168]'::int4range)*('[334267717,497745202)'::int4range)))*((('[255022324,376057063)'::int4range)-('[-673018121,1881127151]'::int4range)))))+((((('[-1030151441,1730183053)'::int4range)+('(-114578307,367435105]'::int4range)))-((('(-1262814867,2098020753)'::int4range)*('[-201426466,324753064)'::int4range)))))))*((((((('(-1278737735,1648617419)'::int4range)*('(-1119398335,443850711)'::int4range)))*((('[-403330424,1283540088)'::int4range)-('[-1825203677,-1369734116]'::int4range)))))+((((('[-1526308599,1692255893]'::int4range)+('(-1997874885,1413558025]'::int4range)))-((('(-1261763435,-259778903)'::int4range)+('(-182576059,41725442]'::int4range)))))))) HAVING (upper(MAX((CAST(t2.c0 AS VARCHAR(909)) COLLATE "pl_PL.utf8"))) SIMILAR TO ((version())||(CAST(0.6331451 AS MONEY)))));
+CREATE RECURSIVE VIEW v0(c0) AS (SELECT (range_merge((((('[-1343852288,-1190380618]'::int4range)-('[-1207885964,1899232475]'::int4range)))-((('[513749512,1133628079)'::int4range)*('[114345542,981211041]'::int4range)))), (((('[-1874743237,-49922377]'::int4range)*('[550847983,1597358115)'::int4range)))*((('(-1059006499,-205087386]'::int4range)+('(-577617059,1451391530)'::int4range))))))::VARCHAR FROM t2, t0 WHERE CAST('241.65.238.209' AS BOOLEAN) LIMIT 5120994253664916919 OFFSET 7198829426791706290);
+CREATE MATERIALIZED VIEW v0(c0) AS (SELECT DISTINCT ON (0.6734223521489773) NOT ((((upper(NULL))||(((B'1111111111111111111111111111111111010100110000101111011110111110')|(B'1111111111111111111111111111111110001110011000000001100011111001')))) SIMILAR TO ((CAST(0.7359261670849849 AS VARCHAR(881)))||((NULL)::DECIMAL)))) FROM ONLY t0, t2);
+CREATE MATERIALIZED VIEW v0(c0) AS (SELECT (0.9672047)::MONEY FROM t2*);
+DROP INDEX IF EXISTS i4 RESTRICT;
+
+java.lang.AssertionError: ALTER TABLE  ONLY t0 ALTER c1 SET STORAGE EXTENDED, DISABLE ROW LEVEL SECURITY, NOT OF, ALTER c0 DROP DEFAULT, NO FORCE ROW LEVEL SECURITY, SET WITHOUT CLUSTER, SET WITHOUT OIDS, ALTER c1 SET STATISTICS 2878, ENABLE ROW LEVEL SECURITY, ALTER c1  RESET(n_distinct, n_distinct_inherited), OWNER TO CURRENT_USER, ALTER c1 SET NOT NULL, ALTER c0 DROP EXPRESSION;
+	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+	at sqlancer.Main$QueryManager.execute(Main.java:381)
+	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+	at sqlancer.StatementExecutor.executeStatements(StatementExecutor.java:70)
+	at sqlancer.postgres.PostgresProvider.prepareTables(PostgresProvider.java:362)
+	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:219)
+	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:1)
+	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+	at sqlancer.Main$2.run(Main.java:747)
+	at sqlancer.Main$2.runThread(Main.java:729)
+	at sqlancer.Main$2.run(Main.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: ERROR: ALTER action SET WITHOUT CLUSTER cannot be performed on relation "t0"
+  Detail: This operation is not supported for partitioned tables.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2676)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2366)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:356)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:496)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:413)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:333)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:319)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:295)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:290)
+	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+	... 16 more
+--java.lang.AssertionError: ALTER TABLE  ONLY t0 ALTER c1 SET STORAGE EXTENDED, DISABLE ROW LEVEL SECURITY, NOT OF, ALTER c0 DROP DEFAULT, NO FORCE ROW LEVEL SECURITY, SET WITHOUT CLUSTER, SET WITHOUT OIDS, ALTER c1 SET STATISTICS 2878, ENABLE ROW LEVEL SECURITY, ALTER c1  RESET(n_distinct, n_distinct_inherited), OWNER TO CURRENT_USER, ALTER c1 SET NOT NULL, ALTER c0 DROP EXPRESSION;
+--	at sqlancer.common.query.SQLQueryAdapter.checkException(SQLQueryAdapter.java:166)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:147)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:122)
+--	at sqlancer.common.query.SQLQueryAdapter.execute(SQLQueryAdapter.java:102)
+--	at sqlancer.Main$QueryManager.execute(Main.java:381)
+--	at sqlancer.GlobalState.executeStatement(GlobalState.java:108)
+--	at sqlancer.StatementExecutor.executeStatements(StatementExecutor.java:70)
+--	at sqlancer.postgres.PostgresProvider.prepareTables(PostgresProvider.java:362)
+--	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:219)
+--	at sqlancer.postgres.PostgresProvider.generateDatabase(PostgresProvider.java:1)
+--	at sqlancer.ProviderAdapter.generateAndTestDatabase(ProviderAdapter.java:52)
+--	at sqlancer.Main$DBMSExecutor.run(Main.java:483)
+--	at sqlancer.Main$2.run(Main.java:747)
+--	at sqlancer.Main$2.runThread(Main.java:729)
+--	at sqlancer.Main$2.run(Main.java:720)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+--	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+--	at java.base/java.lang.Thread.run(Thread.java:1583)
+--Caused by: org.postgresql.util.PSQLException: ERROR: ALTER action SET WITHOUT CLUSTER cannot be performed on relation "t0"
+--  Detail: This operation is not supported for partitioned tables.
+--	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2676)
+--	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2366)
+--	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:356)
+--	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:496)
+--	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:413)
+--	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:333)
+--	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:319)
+--	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:295)
+--	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:290)
+--	at sqlancer.common.query.SQLQueryAdapter.internalExecute(SQLQueryAdapter.java:140)
+--	... 16 more
+--
+-- Time: 2026/10/06 05:14:19
+-- Database: w2525936279x3
+-- Database version: 20devel
+-- seed value: 5004
+\c test;
+DROP DATABASE IF EXISTS w2525936279x3;
+CREATE DATABASE w2525936279x3 ;
+\c w2525936279x3;
+CREATE TEMPORARY TABLE IF NOT EXISTS t0(c0 inet  NULL, c1 FLOAT  NOT NULL) PARTITION BY RANGE(((t0.c0) BETWEEN SYMMETRIC (t0.c0) AND (t0.c0)));
+CREATE TEMP TABLE t1(LIKE t0 INCLUDING STATISTICS);
+CREATE TEMPORARY TABLE t2(c0 inet  PRIMARY KEY, CHECK((((CAST((('[-1013736136,-869831107]'::int4range)-('[-1511957357,1364754298)'::int4range)) AS INT))::BOOLEAN)OR((((((((((218168380)%(439928130)))::BOOLEAN)AND(((CAST(-1910701033 AS VARCHAR(313)))LIKE((('V .\rЗ\rsꙋs')||('-406174658')))))))AND((md5('*}~)W#VL') SIMILAR TO (B'1')::VARCHAR(561)))))AND(CAST(0.7322357275015554 AS BOOLEAN)))))), FOREIGN KEY (c0) REFERENCES t0(c0) ON DELETE NO ACTION ON UPDATE RESTRICT NOT DEFERRABLE, EXCLUDE (((0.31561496418692436)::VARCHAR) char_ops NULLS LAST WITH <=) WITH (autovacuum_vacuum_scale_factor=0.1, fillfactor=96, autovacuum_vacuum_cost_delay=26, parallel_workers=444, autovacuum_freeze_max_age=513126548, autovacuum_vacuum_threshold=1146253999, autovacuum_freeze_min_age=199291260)) PARTITION BY HASH((((((btrim('', './pH㭑hNS') COLLATE "ia_FR.utf8"))||(-1018008107)) SIMILAR TO CAST(lower('gGwOB1鍆') AS VARCHAR(958)))), (((- (- (((1767737683)%(-834135840)))))-(- (371627672)))), (get_bit((((('' COLLATE "bho_NP.utf8"))||(0.7767102094969421)) COLLATE "ve_ZA.utf8"), length((NULL COLLATE "pap_CW.utf8")))));
+CREATE TABLE t2(c0 money , c1 DECIMAL ) INHERITS(t1, t0) WITH (parallel_workers=460);
+CREATE TEMPORARY TABLE IF NOT EXISTS t2(c0 TEXT COLLATE "en_IL.utf8"  PRIMARY KEY NULL DEFAULT (quote_ident((((TRUE)::VARCHAR)||(((2142947039)<=(1851191964)))))) UNIQUE, UNIQUE(c0)) INHERITS(t1, t0) PARTITION BY RANGE((CAST((((((('[-1819131044,1797142751)'::int4range)+('[-1267061738,-120887564)'::int4range)))*((('[-994718039,113686624)'::int4range)-('(-1250539513,-908135957)'::int4range)))))*((((('[-9223372036854775808,2026357808]'::int4range)*('[465260433,1202136213)'::int4range)))*((('[-1095687381,1940788589]'::int4range)*('(-1485704399,-652977610)'::int4range)))))) AS INT))poly_ops) ON COMMIT DROP ;
+CREATE TEMPORARY TABLE t2(LIKE t1);
+CREATE TABLE IF NOT EXISTS t3(LIKE t0 EXCLUDING IDENTITY EXCLUDING ALL);
+CREATE TEMPORARY TABLE t4(LIKE t1);
+CREATE UNLOGGED TABLE IF NOT EXISTS t5(LIKE t3);
+CREATE STATISTICS  IF NOT EXISTS s0 (ndistinct, mcv, dependencies) ON c0, c1 FROM t2;
+UPDATE t5 SET c1=(CAST(((((((B'1111111111111111111111111111111110111000101111100110111001001000')|(B'1111111111111111111111111111111111010010001000101011001000000011')))|(((B'1111111111111111111111111111111110001110011010001111110001100000')>>(B'1100111010001101100111000011111')))))||(((((B'1101011110100100100100100100100')<<(B'101011100111000100111001111110')))#(((B'1111111111111111111111111111111110111111010111111000100001010011')<<(B'1000101010011010000101110000011')))))) AS INT)), c0='222.161.47.104' WHERE (((CAST(0.19661638758773448 AS VARCHAR(249)) COLLATE "th_TH.utf8"))LIKE((((('' COLLATE "lij_IT.utf8") COLLATE "xh_ZA.utf8"))||(-1.407599821E9))));
+UPDATE t5 SET c0=(t5.c0) WHERE (pg_backend_pid())::BOOLEAN;
+UNLISTEN *;
+INSERT INTO t3(c1) VALUES(0.23259032), (0.28327143), (num_nonnulls('9.186.10.47', '(-486332644,1781286802)'::int4range, -1.8062235E9, 0.8923751, '183.132.108.164')) ON CONFLICT  DO NOTHING;
+CLUSTER ;
+INSERT INTO t3(c1, c0) OVERRIDING SYSTEM VALUE VALUES(0.7393123, '72.145.68.33');
+INSERT INTO t2(c0) VALUES('2.243.162.19');
+INSERT INTO t0(c0) VALUES('149.154.5.182');
+INSERT INTO t3(c1, c0) VALUES(0.9523415, '68.6.187.205');
+VACUUM (FULL 0);
+UPDATE t5 SET c1=(((- (- (((-196336540)/('1635719260')))))+(- (+ (pg_backend_pid()))))) WHERE (((((((((((B'1111010110010100010011110')&(B'1111111111111111111111111111111110101110100100001000111101111100')))>>(((B'1111111111111111111111111111111110101001101011110011101000110100')>>(B'111001001010000011101110000010'))))) NOTNULL)AND(NOT ((((('[-222001787,-45141323]'::int4range)+('[-1621444986,-1175408114)'::int4range)))@>((('[-1192779994,492252095]'::int4range)-('(-406174658,727760836]'::int4range))))))))AND(((('(-1763859938,-192749077)'::int4range)*('[1479299079,1537312165]'::int4range))) NOT IN ((('(-1789914227,-742091115)'::int4range)-('(-1983270727,56808367]'::int4range))))))OR((lower('0.5796967884069796') SIMILAR TO (upper('''9') COLLATE "de_LI.utf8"))));
+UPDATE t3 SET c0=(netmask('239.147.72.64')) WHERE (('71.68.103.19')>(t3.c0));
+NOTIFY test;
+DELETE FROM t5 RETURNING (('116.250.50.222')<=(t5.c0));
+INSERT INTO t5(c1) OVERRIDING USER VALUE VALUES(0.0022186376);
+SET SESSION from_collapse_limit=696042204;
+DROP INDEX IF EXISTS i2 CASCADE;
+ALTER TABLE  t3 ALTER c1 SET STORAGE EXTENDED, ALTER c1  SET(n_distinct_inherited=0, n_distinct=0.1), ADD CONSTRAINT i UNIQUE(c0, c1) NOT VALID, ALTER c1  SET DATA TYPE BIT VARYING(213), FORCE ROW LEVEL SECURITY, ALTER c0 DROP DEFAULT, ALTER c0 SET STATISTICS 9110, ALTER c1  RESET(n_distinct_inherited), NO FORCE ROW LEVEL SECURITY, ALTER c1 DROP EXPRESSION IF EXISTS, DROP  IF EXISTS c0, ALTER c1 DROP NOT NULL, ENABLE ROW LEVEL SECURITY, SET WITHOUT CLUSTER, SET WITHOUT OIDS, SET LOGGED;
+ALTER TABLE  t2 ALTER c0 DROP NOT NULL, VALIDATE CONSTRAINT asdf, SET WITHOUT OIDS, NOT OF, ALTER c0  TYPE money, ALTER c0 DROP EXPRESSION IF EXISTS, NO FORCE ROW LEVEL SECURITY;
+ALTER TABLE  t3 ALTER c1 SET NOT NULL, DISABLE ROW LEVEL SECURITY, ENABLE ROW LEVEL SECURITY, ALTER c1  SET DATA TYPE boolean, FORCE ROW LEVEL SECURITY, SET UNLOGGED, ALTER c1  RESET(n_distinct, n_distinct_inherited), REPLICA IDENTITY DEFAULT, DROP c1 CASCADE, ALTER c1 SET STATISTICS 323, ADD CONSTRAINT R PRIMARY KEY(c0) WITH (autovacuum_freeze_min_age=101072853, autovacuum_vacuum_scale_factor=0.2, autovacuum_freeze_max_age=1223368800, autovacuum_enabled=0, autovacuum_vacuum_cost_delay=90, autovacuum_vacuum_threshold=285031868, fillfactor=14, parallel_workers=861, autovacuum_freeze_table_age=1006936349, autovacuum_vacuum_cost_limit=7937, autovacuum_analyze_threshold=923416167, autovacuum_analyze_scale_factor=0.8) NOT VALID, VALIDATE CONSTRAINT asdf, SET WITHOUT CLUSTER, ALTER c0 SET STORAGE MAIN, NO FORCE ROW LEVEL SECURITY, ALTER c1  SET(n_distinct_inherited=1.0E-9, n_distinct=0), SET WITHOUT OIDS;
+ALTER TABLE  t4 ENABLE ROW LEVEL SECURITY, ALTER c1  RESET(n_distinct_inherited, n_distinct), ADD CONSTRAINT n FOREIGN KEY (c1) REFERENCES t2(c0) MATCH FULL ON DELETE SET NULL ON UPDATE SET NULL, NO FORCE ROW LEVEL SECURITY, ALTER c0  SET(n_distinct=1, n_distinct_inherited=-1.0E-10), ALTER c0 SET NOT NULL, ALTER c0 SET STORAGE MAIN, SET WITHOUT OIDS, REPLICA IDENTITY FULL, VALIDATE CONSTRAINT asdf, NOT OF, FORCE ROW LEVEL SECURITY, ALTER c1 SET DEFAULT 0.74614924, DROP  IF EXISTS c0 CASCADE;
+ALTER TABLE  ONLY t5 NO FORCE ROW LEVEL SECURITY, ENABLE ROW LEVEL SECURITY, DROP  IF EXISTS c0 CASCADE, NOT OF, ALTER c1  SET DATA TYPE DECIMAL, DISABLE ROW LEVEL SECURITY, ALTER c0  SET(n_distinct=-0.2), ALTER c1 SET STATISTICS 6504, SET WITHOUT CLUSTER, REPLICA IDENTITY NOTHING, ADD CONSTRAINT n CHECK(NOT (NOT (((((((((t5.c0)IS DISTINCT FROM(t5.c0)))AND((FALSE) IS NOT UNKNOWN)))AND(('' SIMILAR TO '-1192779994'))))AND(((TRUE)OR(TRUE))))))), ALTER c1  RESET(n_distinct_inherited), ALTER c0 DROP DEFAULT, SET WITHOUT OIDS, FORCE ROW LEVEL SECURITY, ALTER c0 DROP EXPRESSION, ALTER c1 SET NOT NULL, SET LOGGED, VALIDATE CONSTRAINT asdf;
+
+exit code 255, 3601 s

@@ -1,0 +1,63 @@
+==== postgres FOLD | ORDERED / row-key helper / filter | +4008s
+window: LAG(t4.c1, 0) OVER (PARTITION BY t4.c1 ORDER BY t4.c1, t4.tableoid, t4.ctid)
+Q  -> 0 rows: 
+Q' -> 1 rows: [97241042, tid:(0,1)]
+SELECT t4.tableoid, t4.ctid, LAG(t4.c1, 0) OVER (PARTITION BY t4.c1 ORDER BY t4.c1, t4.tableoid, t4.ctid) FROM t4 WHERE 1=1;
+SELECT s.wk0, s.wk1 FROM (SELECT t4.tableoid AS wk0, t4.ctid AS wk1, LAG(t4.c1, 0) OVER (PARTITION BY t4.c1 ORDER BY t4.c1, t4.tableoid, t4.ctid) AS w FROM t4 WHERE 1=1) AS s WHERE (s.w COLLATE "C") = 'y﹆$ 0'::text;
+SELECT t4.tableoid, t4.ctid FROM t4 WHERE (1=1) AND (((CASE WHEN t4.tableoid IS NOT DISTINCT FROM '97241042'::oid AND t4.ctid IS NOT DISTINCT FROM '(0,2)'::tid THEN '-1451648090'::text WHEN t4.tableoid IS NOT DISTINCT FROM '97241042'::oid AND t4.ctid IS NOT DISTINCT FROM '(0,4)'::tid THEN '0.224097424887006'::text WHEN t4.tableoid IS NOT DISTINCT FROM '97241042'::oid AND t4.ctid IS NOT DISTINCT FROM '(0,5)'::tid THEN '44.86.47.145'::text WHEN t4.tableoid IS NOT DISTINCT FROM '97241042'::oid AND t4.ctid IS NOT DISTINCT FROM '(0,7)'::tid THEN 'i('::text WHEN t4.tableoid IS NOT DISTINCT FROM '97241042'::oid AND t4.ctid IS NOT DISTINCT FROM '(0,1)'::tid THEN 'y﹆$ 0'::text WHEN t4.tableoid IS NOT DISTINCT FROM '97241042'::oid AND t4.ctid IS NOT DISTINCT FROM '(0,3)'::tid THEN '}7䝙9pㄫ륛D'::text WHEN t4.tableoid IS NOT DISTINCT FROM '97241042'::oid AND t4.ctid IS NOT DISTINCT FROM '(0,6)'::tid THEN 'ꆔx9zn'::text END) COLLATE "C") = 'y﹆$ 0'::text);
+SELECT s.wk0, s.wk1 FROM (SELECT t4.tableoid AS wk0, t4.ctid AS wk1, LAG(t4.c1, 0) OVER (PARTITION BY t4.c1 ORDER BY t4.c1, t4.tableoid, t4.ctid) AS w FROM t4 WHERE 1=1) AS s WHERE (s.w COLLATE "C") = 'y﹆$ 0'::text;
+
+==== postgres FOLD | ORDERED / row-key helper / filter | +4008s
+window: LAG(t4.c1) OVER (ORDER BY t4.c2, t4.tableoid, t4.ctid)
+Q  -> 2 rows: [97241042, tid:(0,2)] [97241042, tid:(0,3)]
+Q' -> 1 rows: [97241042, tid:(0,3)]
+SELECT t4.tableoid, t4.ctid, LAG(t4.c1) OVER (ORDER BY t4.c2, t4.tableoid, t4.ctid) FROM t4 WHERE t4.c1!~*lower((t4.c2)::VARCHAR);
+SELECT s.wk0, s.wk1 FROM (SELECT t4.tableoid AS wk0, t4.ctid AS wk1, LAG(t4.c1) OVER (ORDER BY t4.c2, t4.tableoid, t4.ctid) AS w FROM t4 WHERE t4.c1!~*lower((t4.c2)::VARCHAR)) AS s WHERE (s.w COLLATE "C") <> 'y﹆$ 0'::text;
+SELECT t4.tableoid, t4.ctid FROM t4 WHERE (t4.c1!~*lower((t4.c2)::VARCHAR)) AND (((CASE WHEN t4.tableoid IS NOT DISTINCT FROM '97241042'::oid AND t4.ctid IS NOT DISTINCT FROM '(0,1)'::tid THEN NULL::text WHEN t4.tableoid IS NOT DISTINCT FROM '97241042'::oid AND t4.ctid IS NOT DISTINCT FROM '(0,2)'::tid THEN 'y﹆$ 0'::text WHEN t4.tableoid IS NOT DISTINCT FROM '97241042'::oid AND t4.ctid IS NOT DISTINCT FROM '(0,3)'::tid THEN '-1451648090'::text END) COLLATE "C") <> 'y﹆$ 0'::text);
+SELECT s.wk0, s.wk1 FROM (SELECT t4.tableoid AS wk0, t4.ctid AS wk1, LAG(t4.c1) OVER (ORDER BY t4.c2, t4.tableoid, t4.ctid) AS w FROM t4 WHERE t4.c1!~*lower((t4.c2)::VARCHAR)) AS s WHERE (s.w COLLATE "C") <> 'y﹆$ 0'::text;
+
+==== postgres FOLD | PARTITION / GROUP BY helper / filter | +4008s
+window: MAX((t4.c1 COLLATE "C")) OVER (PARTITION BY t4.c2, t4.c1)
+Q  -> 6 rows: [97241042, tid:(0,1)] [97241042, tid:(0,3)] [97241042, tid:(0,4)] [97241042, tid:(0,5)] [97241042, tid:(0,6)] [97241042, tid:(0,7)]
+Q' -> 5 rows: [97241042, tid:(0,3)] [97241042, tid:(0,4)] [97241042, tid:(0,5)] [97241042, tid:(0,6)] [97241042, tid:(0,7)]
+SELECT t4.c2, t4.c1, MAX((t4.c1 COLLATE "C")) FROM t4 WHERE 1=1 GROUP BY t4.c2, t4.c1;
+SELECT s.wk0, s.wk1 FROM (SELECT t4.tableoid AS wk0, t4.ctid AS wk1, MAX((t4.c1 COLLATE "C")) OVER (PARTITION BY t4.c2, t4.c1) AS w FROM t4 WHERE 1=1) AS s WHERE (s.w COLLATE "C") > '-1451648090'::text;
+SELECT t4.tableoid, t4.ctid FROM t4 WHERE (1=1) AND (((CASE WHEN t4.c2 IS NOT DISTINCT FROM 'f'::bool AND t4.c1 IS NOT DISTINCT FROM '}7䝙9pㄫ륛D'::text THEN '}7䝙9pㄫ륛D'::text WHEN t4.c2 IS NOT DISTINCT FROM NULL::bool AND t4.c1 IS NOT DISTINCT FROM 'ꆔx9zn'::text THEN 'ꆔx9zn'::text WHEN t4.c2 IS NOT DISTINCT FROM NULL::bool AND t4.c1 IS NOT DISTINCT FROM '0.224097424887006'::text THEN '0.224097424887006'::text WHEN t4.c2 IS NOT DISTINCT FROM NULL::bool AND t4.c1 IS NOT DISTINCT FROM '44.86.47.145'::text THEN '44.86.47.145'::text WHEN t4.c2 IS NOT DISTINCT FROM NULL::bool AND t4.c1 IS NOT DISTINCT FROM 'i('::text THEN 'i('::text WHEN t4.c2 IS NOT DISTINCT FROM 'f'::bool AND t4.c1 IS NOT DISTINCT FROM '-1451648090'::text THEN '-1451648090'::text WHEN t4.c2 IS NOT DISTINCT FROM 'f'::bool AND t4.c1 IS NOT DISTINCT FROM 'y﹆$ 0'::text THEN 'y﹆$ 0'::text END) COLLATE "C") > '-1451648090'::text);
+SELECT s.wk0, s.wk1 FROM (SELECT t4.tableoid AS wk0, t4.ctid AS wk1, MAX((t4.c1 COLLATE "C")) OVER (PARTITION BY t4.c2, t4.c1) AS w FROM t4 WHERE 1=1) AS s WHERE (s.w COLLATE "C") > '-1451648090'::text;
+
+==== postgres FOLD | PARTITION / GROUP BY helper / filter | +42460s
+window: COUNT(t0.c1) OVER (PARTITION BY t0.c0)
+Q  -> 3 rows: [139029964, tid:(0,1)] [139029964, tid:(0,2)] [139029964, tid:(0,3)]
+Q' -> 2 rows: [139029964, tid:(0,2)] [139029964, tid:(0,3)]
+SELECT t0.c0, COUNT(t0.c1) FROM t0 WHERE 1=1 GROUP BY t0.c0;
+WITH s AS (SELECT t0.tableoid AS wk0, t0.ctid AS wk1, COUNT(t0.c1) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) SELECT s.wk0, s.wk1 FROM s WHERE s.w IS NOT DISTINCT FROM '1'::int8;
+SELECT t0.tableoid, t0.ctid FROM t0 WHERE (1=1) AND ((CASE WHEN t0.c0 IS NOT DISTINCT FROM NULL::text THEN '1'::int8 WHEN t0.c0 IS NOT DISTINCT FROM 'y)ktsl'::text THEN '1'::int8 WHEN t0.c0 IS NOT DISTINCT FROM '$ 0'::text THEN '1'::int8 END) IS NOT DISTINCT FROM '1'::int8);
+WITH s AS (SELECT t0.tableoid AS wk0, t0.ctid AS wk1, COUNT(t0.c1) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) SELECT s.wk0, s.wk1 FROM s WHERE s.w IS NOT DISTINCT FROM '1'::int8;
+
+==== postgres FOLD | PARTITION / GROUP BY helper / projection | +42460s
+window: COUNT(*) OVER (PARTITION BY t0.c0)
+Q  -> 3 rows: [139029964, tid:(0,1), 1] [139029964, tid:(0,2), 1] [139029964, tid:(0,3), 1]
+Q' -> 3 rows: [139029964, tid:(0,1), NULL] [139029964, tid:(0,2), 1] [139029964, tid:(0,3), 1]
+SELECT t0.c0, COUNT(*) FROM t0 WHERE 1=1 GROUP BY t0.c0;
+SELECT s.wk0, s.wk1, s.w FROM (SELECT t0.tableoid AS wk0, t0.ctid AS wk1, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS s;
+SELECT t0.tableoid, t0.ctid, (CASE WHEN t0.c0 IS NOT DISTINCT FROM NULL::text THEN '1'::int8 WHEN t0.c0 IS NOT DISTINCT FROM 'y)ktsl'::text THEN '1'::int8 WHEN t0.c0 IS NOT DISTINCT FROM '$ 0'::text THEN '1'::int8 END) FROM t0 WHERE 1=1;
+SELECT s.wk0, s.wk1, s.w FROM (SELECT t0.tableoid AS wk0, t0.ctid AS wk1, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS s;
+
+==== postgres FOLD | PARTITION / GROUP BY helper / projection | +42460s
+window: AVG(t0.c1) OVER (PARTITION BY t0.c0)
+Q  -> 3 rows: [139029964, tid:(0,1), -99544138] [139029964, tid:(0,2), 1] [139029964, tid:(0,3), -1791821719]
+Q' -> 3 rows: [139029964, tid:(0,1), NULL] [139029964, tid:(0,2), 1] [139029964, tid:(0,3), -1791821719]
+SELECT t0.c0, AVG(t0.c1) FROM t0 WHERE 1=1 GROUP BY t0.c0;
+SELECT s.wk0, s.wk1, s.w FROM (SELECT t0.tableoid AS wk0, t0.ctid AS wk1, AVG(t0.c1) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS s;
+SELECT t0.tableoid, t0.ctid, (CASE WHEN t0.c0 IS NOT DISTINCT FROM NULL::text THEN '-1791821719.00000000'::numeric WHEN t0.c0 IS NOT DISTINCT FROM 'y)ktsl'::text THEN '1.00000000000000000000'::numeric WHEN t0.c0 IS NOT DISTINCT FROM '$ 0'::text THEN '-99544138.000000000000'::numeric END) FROM t0 WHERE 1=1;
+SELECT s.wk0, s.wk1, s.w FROM (SELECT t0.tableoid AS wk0, t0.ctid AS wk1, AVG(t0.c1) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS s;
+
+==== postgres FOLD | PARTITION / GROUP BY helper / projection | +85751s
+window: MIN((t5.c0 COLLATE "C")) OVER (PARTITION BY t5.c0)
+Q  -> 7 rows: [182484673, tid:(0,1), bpchar:r{f~                                                                                                                      ] [182484673, tid:(0,2), bpchar:v8                                                                                                                        ] [182484673, tid:(0,3), bpchar:$ 0] [182484673, tid:(0,4), bpchar:AC                                                                                                                        ] [182484673, tid:(0,5), bpchar:nLu⪈G                                                                                                                     ] [182484673, tid:(0,6), bpchar:JqO *Z                                                                                                                    ] [182484673, tid:(0,7), bpchar:empty                                                                                                                     ]
+Q' -> 7 rows: [182484673, tid:(0,1), bpchar:r{f~                                                                                                                      ] [182484673, tid:(0,2), bpchar:v8                                                                                                                        ] [182484673, tid:(0,3), NULL] [182484673, tid:(0,4), bpchar:AC                                                                                                                        ] [182484673, tid:(0,5), bpchar:nLu⪈G                                                                                                                     ] [182484673, tid:(0,6), bpchar:JqO *Z                                                                                                                    ] [182484673, tid:(0,7), bpchar:empty                                                                                                                     ]
+SELECT t5.c0, MIN((t5.c0 COLLATE "C")) FROM t5 WHERE 1=1 GROUP BY t5.c0;
+SELECT s.wk0, s.wk1, s.w FROM (SELECT t5.tableoid AS wk0, t5.ctid AS wk1, MIN((t5.c0 COLLATE "C")) OVER (PARTITION BY t5.c0) AS w FROM t5 WHERE 1=1) AS s;
+SELECT t5.tableoid, t5.ctid, (CASE WHEN t5.c0 IS NOT DISTINCT FROM 'v8                                                                                                                        '::bpchar THEN 'v8                                                                                                                        '::bpchar WHEN t5.c0 IS NOT DISTINCT FROM 'r{f~                                                                                                                      '::bpchar THEN 'r{f~                                                                                                                      '::bpchar WHEN t5.c0 IS NOT DISTINCT FROM 'AC                                                                                                                        '::bpchar THEN 'AC                                                                                                                        '::bpchar WHEN t5.c0 IS NOT DISTINCT FROM 'empty                                                                                                                     '::bpchar THEN 'empty                                                                                                                     '::bpchar WHEN t5.c0 IS NOT DISTINCT FROM 'JqO *Z                                                                                                                    '::bpchar THEN 'JqO *Z                                                                                                                    '::bpchar WHEN t5.c0 IS NOT DISTINCT FROM 'nLu⪈G                                                                                                                     '::bpchar THEN 'nLu⪈G                                                                                                                     '::bpchar WHEN t5.c0 IS NOT DISTINCT FROM '$ 0'::bpchar THEN '$ 0'::bpchar END) FROM t5 WHERE 1=1;
+SELECT s.wk0, s.wk1, s.w FROM (SELECT t5.tableoid AS wk0, t5.ctid AS wk1, MIN((t5.c0 COLLATE "C")) OVER (PARTITION BY t5.c0) AS w FROM t5 WHERE 1=1) AS s;
+

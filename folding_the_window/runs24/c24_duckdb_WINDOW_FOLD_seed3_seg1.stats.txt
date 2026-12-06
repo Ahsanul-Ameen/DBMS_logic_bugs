@@ -1,0 +1,18 @@
+
+==== window oracle summary (86398 s) ====
+       1  duckdb FOLD | MISMATCH | ORDERED / row-key helper / filter / only one side fails
+ 3793500  duckdb FOLD | attempted
+  422738  duckdb FOLD | checked GROUP BY helper
+  260524  duckdb FOLD | checked aggregate helper
+ 1333367  duckdb FOLD | checked row-key helper
+ 2016630  duckdb FOLD | compared
+    1081  duckdb FOLD | float sum compared for NULL-ness only (no error bound)
+  115761  duckdb FOLD | float sum compared within its error bound
+   82795  duckdb FOLD | helper rows 0
+  466949  duckdb FOLD | helper rows 1
+  697176  duckdb FOLD | helper rows 10+
+  769808  duckdb FOLD | helper rows 2-9
+ 1085528  duckdb FOLD | ignored (error in setup query)
+      98  duckdb FOLD | ignored (expected error on one side)
+    1474  duckdb FOLD | ignored (too many rows)
+   50528  duckdb FOLD | FIRST SEEN | ORDERED / row-key helper / filter / only one side fails

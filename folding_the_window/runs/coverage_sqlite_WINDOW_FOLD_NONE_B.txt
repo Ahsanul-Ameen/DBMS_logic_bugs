@@ -1,0 +1,10 @@
+
+==== window oracle summary (6 s) ====
+    5410  sqlite3 FOLD | attempted
+    2000  sqlite3 FOLD | compared
+     384  sqlite3 FOLD | helper rows 0
+     560  sqlite3 FOLD | helper rows 1
+     528  sqlite3 FOLD | helper rows 10+
+     528  sqlite3 FOLD | helper rows 2-9
+      10  sqlite3 FOLD | ignored (error in setup query)
+exit code 0, 7 s

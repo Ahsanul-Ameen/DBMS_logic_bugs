@@ -1,0 +1,1584 @@
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: COUNT(*) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p)
+filter: scale(wtwin.p) > 1
+Q     -> 2 rows: [276114866, tid:(0,1), 2] [276114866, tid:(0,4), 2]
+truth -> 2 rows: [276114866, tid:(0,1), 3] [276114866, tid:(0,4), 3]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (10, 1.00, 2, 16, 0.904);
+INSERT INTO wtwin VALUES (3, 2, 2, 8, -0.983);
+INSERT INTO wtwin VALUES (7, 1.00, 1, 1, 0.681);
+INSERT INTO wtwin VALUES (1, 1.00, 1, 14, 0.167);
+INSERT INTO wtwin VALUES (12, 1.0, 2, 5, -0.285);
+INSERT INTO wtwin VALUES (6, 2.0, 2, 2, -0.482);
+INSERT INTO wtwin VALUES (4, NULL, 4, 19, -0.744);
+INSERT INTO wtwin VALUES (2, 3, 4, 18, 0.015);
+INSERT INTO wtwin VALUES (5, 2, 3, 15, 0.757);
+INSERT INTO wtwin VALUES (11, 3, 2, 10, 0.027);
+INSERT INTO wtwin VALUES (8, 1, 3, -3, -0.982);
+INSERT INTO wtwin VALUES (9, NULL, 4, 7, -0.648);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(*) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE scale(wtwin.p) > 1;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) > 1;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE scale(wtwin.p) > 1;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE scale(wtwin.p) > 1;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: COUNT(*) OVER (PARTITION BY wtwin.p)
+filter: wtwin.p::text LIKE '%0'
+Q     -> 1 rows: [276115194, tid:(0,6), 1]
+truth -> 1 rows: [276115194, tid:(0,6), 3]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (6, 1, 2, NULL, -0.361);
+INSERT INTO wtwin VALUES (1, 2, 3, 3, 0.333);
+INSERT INTO wtwin VALUES (2, 2, 4, 12, 0.091);
+INSERT INTO wtwin VALUES (5, 3, 2, 19, 0.547);
+INSERT INTO wtwin VALUES (3, NULL, 4, 15, -0.552);
+INSERT INTO wtwin VALUES (4, 2.0, 3, 19, -0.223);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE wtwin.p::text LIKE '%0';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE wtwin.p::text LIKE '%0';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE wtwin.p::text LIKE '%0';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE wtwin.p::text LIKE '%0';
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: AVG(wtwin.v) OVER (PARTITION BY wtwin.p)
+filter: scale(wtwin.p) = 0
+Q     -> 5 rows: [276115470, tid:(0,11), 11.333333333333334] [276115470, tid:(0,14), 6] [276115470, tid:(0,19), 11.333333333333334] [276115470, tid:(0,8), 11.333333333333334] [276115470, tid:(0,9), 16]
+truth -> 5 rows: [276115470, tid:(0,11), 11.333333333333334] [276115470, tid:(0,14), 14] [276115470, tid:(0,19), 11.333333333333334] [276115470, tid:(0,8), 11.333333333333334] [276115470, tid:(0,9), 16]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (7, 1.00, 3, 16, 0.344);
+INSERT INTO wtwin VALUES (10, 3, 3, -2, 0.642);
+INSERT INTO wtwin VALUES (14, 2.0, 3, NULL, -0.929);
+INSERT INTO wtwin VALUES (6, NULL, 3, -5, 0.146);
+INSERT INTO wtwin VALUES (18, 1, 3, -1, 0.469);
+INSERT INTO wtwin VALUES (8, 2.0, 2, 3, -0.931);
+INSERT INTO wtwin VALUES (15, 1.00, 4, 15, 0.911);
+INSERT INTO wtwin VALUES (11, 3, 1, 7, 0.552);
+INSERT INTO wtwin VALUES (12, 2, 3, 16, -0.492);
+INSERT INTO wtwin VALUES (9, NULL, 1, 13, -0.397);
+INSERT INTO wtwin VALUES (5, 3, 3, 14, 0.596);
+INSERT INTO wtwin VALUES (17, NULL, 3, 11, 0.225);
+INSERT INTO wtwin VALUES (19, 2, 3, 2, 0.231);
+INSERT INTO wtwin VALUES (2, 1, 2, 6, 0.819);
+INSERT INTO wtwin VALUES (4, 3, 4, -1, -0.223);
+INSERT INTO wtwin VALUES (13, 1.0, 3, 19, -0.899);
+INSERT INTO wtwin VALUES (1, NULL, 1, 1, 0.336);
+INSERT INTO wtwin VALUES (3, 1.0, 4, -2, -0.669);
+INSERT INTO wtwin VALUES (16, 3, 2, 13, 0.436);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, AVG(wtwin.v) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.v) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE scale(wtwin.p) = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.v) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE scale(wtwin.p) = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: COUNT(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o)
+filter: scale(wtwin.p) > 1
+Q     -> 2 rows: [276115491, tid:(0,7), 2] [276115491, tid:(0,8), 1]
+truth -> 2 rows: [276115491, tid:(0,7), 4] [276115491, tid:(0,8), 2]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (2, 3, 4, 9, 0.295);
+INSERT INTO wtwin VALUES (10, 2, 1, 17, 0.338);
+INSERT INTO wtwin VALUES (5, 3, 1, 13, -0.132);
+INSERT INTO wtwin VALUES (11, 2.0, 4, 4, 0.283);
+INSERT INTO wtwin VALUES (13, 1, 4, 7, 0.908);
+INSERT INTO wtwin VALUES (1, NULL, 2, 17, 0.375);
+INSERT INTO wtwin VALUES (12, 1.00, 4, 10, 0.747);
+INSERT INTO wtwin VALUES (4, 1.00, 1, 7, -0.899);
+INSERT INTO wtwin VALUES (3, 2, 3, 3, 0.723);
+INSERT INTO wtwin VALUES (7, NULL, 1, 15, 0.292);
+INSERT INTO wtwin VALUES (6, NULL, 4, 15, 0.072);
+INSERT INTO wtwin VALUES (8, 1.0, 1, 10, -0.051);
+INSERT INTO wtwin VALUES (9, NULL, 2, 10, -0.913);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE scale(wtwin.p) > 1;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) > 1;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE scale(wtwin.p) > 1;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: LAST_VALUE(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN UNBOUNDED PRECEDING AND 0 FOLLOWING EXCLUDE GROUP)
+filter: length(wtwin.p::text) % 2 = 0
+Q     -> 3 rows: [276115571, tid:(0,1), NULL] [276115571, tid:(0,3), 5] [276115571, tid:(0,7), 5]
+truth -> 3 rows: [276115571, tid:(0,1), NULL] [276115571, tid:(0,3), 5] [276115571, tid:(0,7), 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (3, '-0'::float8, 1, 5, -0.166);
+INSERT INTO wtwin VALUES (2, 2, 2, 3, 0.962);
+INSERT INTO wtwin VALUES (16, '-0'::float8, 3, 5, -0.945);
+INSERT INTO wtwin VALUES (6, '0'::float8, 3, 9, -0.064);
+INSERT INTO wtwin VALUES (9, '0'::float8, 3, 1, 0.039);
+INSERT INTO wtwin VALUES (10, 2, 3, 14, 0.415);
+INSERT INTO wtwin VALUES (17, '-0'::float8, 1, 17, 0.607);
+INSERT INTO wtwin VALUES (13, 2, 2, 1, 0.803);
+INSERT INTO wtwin VALUES (12, '0'::float8, 1, NULL, 0.349);
+INSERT INTO wtwin VALUES (5, 1, 3, 15, 0.815);
+INSERT INTO wtwin VALUES (1, '0'::float8, 3, 13, -0.415);
+INSERT INTO wtwin VALUES (14, NULL, 1, -1, 0.098);
+INSERT INTO wtwin VALUES (7, 1, 4, 8, -0.804);
+INSERT INTO wtwin VALUES (15, '-0'::float8, 2, 6, -0.342);
+INSERT INTO wtwin VALUES (11, 2, 1, 1, 0.96);
+INSERT INTO wtwin VALUES (4, 2, 1, 3, 0.585);
+INSERT INTO wtwin VALUES (8, 1, 1, 17, -0.431);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, LAST_VALUE(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN UNBOUNDED PRECEDING AND 0 FOLLOWING EXCLUDE GROUP) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, LAST_VALUE(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN UNBOUNDED PRECEDING AND 0 FOLLOWING EXCLUDE GROUP) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE length(wtwin.p::text) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, LAST_VALUE(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN UNBOUNDED PRECEDING AND 0 FOLLOWING EXCLUDE GROUP) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: COUNT(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC)
+filter: length(wtwin.p::text) % 2 = 0
+Q     -> 3 rows: [276115737, tid:(0,12), 2] [276115737, tid:(0,3), 3] [276115737, tid:(0,6), 2]
+truth -> 3 rows: [276115737, tid:(0,12), 3] [276115737, tid:(0,3), 5] [276115737, tid:(0,6), 3]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (16, 2, 3, 4, 0.097);
+INSERT INTO wtwin VALUES (15, NULL, 4, 7, -0.912);
+INSERT INTO wtwin VALUES (11, '-0'::float8, 1, 9, -0.538);
+INSERT INTO wtwin VALUES (13, 2, 3, 11, -0.112);
+INSERT INTO wtwin VALUES (14, 2, 1, 6, 0.889);
+INSERT INTO wtwin VALUES (3, '-0'::float8, 2, 17, -0.801);
+INSERT INTO wtwin VALUES (2, 1, 4, 15, 0.241);
+INSERT INTO wtwin VALUES (5, '0'::float8, 1, 7, -0.657);
+INSERT INTO wtwin VALUES (12, '-0'::float8, 2, 0, 0.273);
+INSERT INTO wtwin VALUES (7, 1, 3, 8, -0.813);
+INSERT INTO wtwin VALUES (17, 1, 2, 2, 0.183);
+INSERT INTO wtwin VALUES (9, '-0'::float8, 2, 11, -0.304);
+INSERT INTO wtwin VALUES (4, NULL, 3, 8, -0.07);
+INSERT INTO wtwin VALUES (1, 2, 1, 14, 0.488);
+INSERT INTO wtwin VALUES (8, '0'::float8, 2, 12, -0.645);
+INSERT INTO wtwin VALUES (6, 2, 4, 12, -0.113);
+INSERT INTO wtwin VALUES (10, NULL, 1, 3, -0.759);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE length(wtwin.p::text) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: FIRST_VALUE(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p, wtwin.tableoid, wtwin.ctid)
+filter: wtwin.p::text LIKE '-%'
+Q     -> 2 rows: [276115763, tid:(0,2), 2] [276115763, tid:(0,4), 2]
+truth -> 2 rows: [276115763, tid:(0,2), 4] [276115763, tid:(0,4), 4]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (7, '0'::float8, 4, 9, 0.548);
+INSERT INTO wtwin VALUES (6, '-0'::float8, 2, NULL, 0.976);
+INSERT INTO wtwin VALUES (2, '0'::float8, 3, 2, -0.162);
+INSERT INTO wtwin VALUES (5, '-0'::float8, 3, 16, -0.94);
+INSERT INTO wtwin VALUES (4, NULL, 1, 11, -0.762);
+INSERT INTO wtwin VALUES (3, '0'::float8, 1, 4, -0.074);
+INSERT INTO wtwin VALUES (1, 2, 2, 11, 0.268);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, FIRST_VALUE(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, FIRST_VALUE(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE wtwin.p::text LIKE '-%';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE wtwin.p::text LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, FIRST_VALUE(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE wtwin.p::text LIKE '-%';
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: AVG(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC, wtwin.v DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING)
+filter: wtwin.p::text LIKE '-%'
+Q     -> 4 rows: [276115776, tid:(0,10), 3] [276115776, tid:(0,2), NULL] [276115776, tid:(0,3), 2] [276115776, tid:(0,5), 2.6666666666666665]
+truth -> 4 rows: [276115776, tid:(0,10), 2.3333333333333335] [276115776, tid:(0,2), 3] [276115776, tid:(0,3), 2] [276115776, tid:(0,5), 2.6666666666666665]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (1, '0'::float8, 3, 13, 0.709);
+INSERT INTO wtwin VALUES (18, '-0'::float8, 2, 10, -0.101);
+INSERT INTO wtwin VALUES (12, '-0'::float8, 4, 5, -0.25);
+INSERT INTO wtwin VALUES (5, 2, 4, 18, 0.824);
+INSERT INTO wtwin VALUES (13, '-0'::float8, 3, -1, -0.48);
+INSERT INTO wtwin VALUES (2, '0'::float8, 2, 5, -0.511);
+INSERT INTO wtwin VALUES (10, NULL, 4, 5, -0.555);
+INSERT INTO wtwin VALUES (16, 2, 4, -3, -0.361);
+INSERT INTO wtwin VALUES (7, 2, 3, -3, -0.958);
+INSERT INTO wtwin VALUES (3, '-0'::float8, 2, 1, 0.263);
+INSERT INTO wtwin VALUES (6, 2, 4, 1, -0.618);
+INSERT INTO wtwin VALUES (14, '0'::float8, 1, -1, -0.894);
+INSERT INTO wtwin VALUES (9, NULL, 3, -2, -0.22);
+INSERT INTO wtwin VALUES (17, 2, 3, 17, 0.82);
+INSERT INTO wtwin VALUES (8, 1, 3, -1, -0.072);
+INSERT INTO wtwin VALUES (11, NULL, 1, 9, 0.04);
+INSERT INTO wtwin VALUES (4, '0'::float8, 1, 8, 0.876);
+INSERT INTO wtwin VALUES (15, 1, 2, -2, -0.502);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, AVG(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC, wtwin.v DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC, wtwin.v DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE wtwin.p::text LIKE '-%';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE wtwin.p::text LIKE '-%';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC, wtwin.v DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE wtwin.p::text LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC, wtwin.v DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE wtwin.p::text LIKE '-%';
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 3 FOLLOWING AND UNBOUNDED FOLLOWING)
+filter: length(wtwin.p::text) % 2 = 0
+Q     -> 3 rows: [276115837, tid:(0,1), 0] [276115837, tid:(0,10), 0] [276115837, tid:(0,7), 0]
+truth -> 3 rows: [276115837, tid:(0,1), 0] [276115837, tid:(0,10), 0] [276115837, tid:(0,7), 4]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (1, '-0'::float8, 1, 19, 0.437);
+INSERT INTO wtwin VALUES (8, 1, 1, 8, 0.898);
+INSERT INTO wtwin VALUES (10, '0'::float8, 3, 10, -0.489);
+INSERT INTO wtwin VALUES (11, '0'::float8, 2, 16, -0.964);
+INSERT INTO wtwin VALUES (5, 1, 2, 6, -0.645);
+INSERT INTO wtwin VALUES (17, 2, 2, 14, 0.726);
+INSERT INTO wtwin VALUES (15, '-0'::float8, 1, 7, -0.958);
+INSERT INTO wtwin VALUES (3, 2, 4, NULL, 0.145);
+INSERT INTO wtwin VALUES (13, '0'::float8, 2, 18, -0.058);
+INSERT INTO wtwin VALUES (7, '-0'::float8, 3, 18, 0.601);
+INSERT INTO wtwin VALUES (14, 1, 1, NULL, -0.454);
+INSERT INTO wtwin VALUES (6, '0'::float8, 1, 18, -0.428);
+INSERT INTO wtwin VALUES (12, '-0'::float8, 3, -5, -0.081);
+INSERT INTO wtwin VALUES (16, 1, 1, 18, -0.644);
+INSERT INTO wtwin VALUES (9, '-0'::float8, 3, 3, 0.184);
+INSERT INTO wtwin VALUES (2, '-0'::float8, 1, -5, 0.033);
+INSERT INTO wtwin VALUES (4, '-0'::float8, 3, 3, 0.173);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 3 FOLLOWING AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 3 FOLLOWING AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE length(wtwin.p::text) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 3 FOLLOWING AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: COUNT(wtwin.v) OVER (PARTITION BY wtwin.p)
+filter: scale(wtwin.p) = 0
+Q     -> 4 rows: [276116025, tid:(0,10), 2] [276116025, tid:(0,12), 1] [276116025, tid:(0,6), 1] [276116025, tid:(0,7), 2]
+truth -> 4 rows: [276116025, tid:(0,10), 2] [276116025, tid:(0,12), 3] [276116025, tid:(0,6), 2] [276116025, tid:(0,7), 2]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (10, NULL, 4, 10, -0.936);
+INSERT INTO wtwin VALUES (4, NULL, 4, -4, 0.326);
+INSERT INTO wtwin VALUES (1, 2.0, 1, -1, -0.484);
+INSERT INTO wtwin VALUES (9, 1, 2, 17, 0.269);
+INSERT INTO wtwin VALUES (11, 1.0, 3, 16, 0.49);
+INSERT INTO wtwin VALUES (3, 2, 4, 16, -0.342);
+INSERT INTO wtwin VALUES (7, 3, 4, 16, 0.209);
+INSERT INTO wtwin VALUES (8, 1.0, 1, 4, 0.145);
+INSERT INTO wtwin VALUES (2, 1, 2, NULL, -0.879);
+INSERT INTO wtwin VALUES (5, 3, 4, 17, 0.382);
+INSERT INTO wtwin VALUES (6, 2.0, 2, NULL, 0.753);
+INSERT INTO wtwin VALUES (12, 1, 1, 14, 0.474);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE scale(wtwin.p) = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE scale(wtwin.p) = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: FIRST_VALUE(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid)
+filter: wtwin.p::text LIKE '-%'
+Q     -> 1 rows: [276116279, tid:(0,7), 3]
+truth -> 1 rows: [276116279, tid:(0,7), 4]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (8, 2, 1, 2, 0.152);
+INSERT INTO wtwin VALUES (7, 1, 4, 3, -0.081);
+INSERT INTO wtwin VALUES (4, '0'::float8, 1, 9, 0.32);
+INSERT INTO wtwin VALUES (6, 1, 1, 0, 0.978);
+INSERT INTO wtwin VALUES (2, NULL, 1, 6, 0.725);
+INSERT INTO wtwin VALUES (1, NULL, 4, NULL, -0.194);
+INSERT INTO wtwin VALUES (3, '-0'::float8, 1, 12, -0.617);
+INSERT INTO wtwin VALUES (5, '0'::float8, 3, 6, 0.882);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, FIRST_VALUE(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, FIRST_VALUE(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE wtwin.p::text LIKE '-%';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE wtwin.p::text LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, FIRST_VALUE(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE wtwin.p::text LIKE '-%';
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +13s
+window: ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid)
+filter: length(wtwin.p::text) % 2 = 0
+Q     -> 3 rows: [276122161, tid:(0,13), 3] [276122161, tid:(0,7), 1] [276122161, tid:(0,9), 2]
+truth -> 3 rows: [276122161, tid:(0,13), 7] [276122161, tid:(0,7), 5] [276122161, tid:(0,9), 6]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (12, NULL, 3, 16, -0.901);
+INSERT INTO wtwin VALUES (11, '0'::float8, 4, 5, -0.704);
+INSERT INTO wtwin VALUES (6, '0'::float8, 1, 18, 0.414);
+INSERT INTO wtwin VALUES (3, '0'::float8, 4, 17, 0.365);
+INSERT INTO wtwin VALUES (16, '0'::float8, 1, 4, -0.905);
+INSERT INTO wtwin VALUES (7, NULL, 4, 6, 0.926);
+INSERT INTO wtwin VALUES (15, '-0'::float8, 4, NULL, 0.754);
+INSERT INTO wtwin VALUES (1, 1, 1, NULL, 0.025);
+INSERT INTO wtwin VALUES (10, '-0'::float8, 4, 4, -0.623);
+INSERT INTO wtwin VALUES (14, 1, 4, 8, -0.524);
+INSERT INTO wtwin VALUES (8, 1, 2, NULL, -0.402);
+INSERT INTO wtwin VALUES (5, 2, 1, 15, 0.427);
+INSERT INTO wtwin VALUES (9, '-0'::float8, 4, 16, 0.219);
+INSERT INTO wtwin VALUES (2, '0'::float8, 1, -2, -0.27);
+INSERT INTO wtwin VALUES (13, NULL, 2, 2, 0.526);
+INSERT INTO wtwin VALUES (4, '0'::float8, 1, 12, 0.002);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE length(wtwin.p::text) % 2 = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE length(wtwin.p::text) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +13s
+window: COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC NULLS LAST)
+filter: (length(wtwin.p::text) % 2 = 0) AND {W} IS NOT NULL
+Q     -> 6 rows: [276122197, tid:(0,10), 2] [276122197, tid:(0,13), 6] [276122197, tid:(0,14), 5] [276122197, tid:(0,17), 3] [276122197, tid:(0,5), 1] [276122197, tid:(0,6), 4]
+truth -> 6 rows: [276122197, tid:(0,10), 2] [276122197, tid:(0,13), 8] [276122197, tid:(0,14), 7] [276122197, tid:(0,17), 3] [276122197, tid:(0,5), 1] [276122197, tid:(0,6), 6]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (7, 2, 4, 13, 0.21);
+INSERT INTO wtwin VALUES (5, NULL, 4, 12, -0.971);
+INSERT INTO wtwin VALUES (16, '0'::float8, 2, 16, 0.532);
+INSERT INTO wtwin VALUES (13, NULL, 1, NULL, 0.132);
+INSERT INTO wtwin VALUES (6, '-0'::float8, 3, 8, 0.901);
+INSERT INTO wtwin VALUES (17, '-0'::float8, 2, 16, -0.451);
+INSERT INTO wtwin VALUES (2, '0'::float8, 4, 1, 0.692);
+INSERT INTO wtwin VALUES (8, 1, 4, 2, -0.342);
+INSERT INTO wtwin VALUES (12, 1, 1, -1, 0.394);
+INSERT INTO wtwin VALUES (9, '-0'::float8, 1, 2, 0.837);
+INSERT INTO wtwin VALUES (3, 2, 2, -2, -0.566);
+INSERT INTO wtwin VALUES (1, 1, 3, 6, 0.34);
+INSERT INTO wtwin VALUES (15, '-0'::float8, 1, 2, -0.798);
+INSERT INTO wtwin VALUES (4, '-0'::float8, 4, 9, -0.537);
+INSERT INTO wtwin VALUES (11, 2, 4, 14, -0.423);
+INSERT INTO wtwin VALUES (10, 1, 2, -3, -0.738);
+INSERT INTO wtwin VALUES (14, '-0'::float8, 2, -2, 0.819);
+INSERT INTO wtwin VALUES (18, 2, 1, 17, 0.173);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC NULLS LAST) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC NULLS LAST) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE (length(wtwin.p::text) % 2 = 0) AND wtwin.w IS NOT NULL;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE (length(wtwin.p::text) % 2 = 0) AND wfence.w IS NOT NULL;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC NULLS LAST) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE (length(wtwin.p::text) % 2 = 0) AND wtwin.w IS NOT NULL;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +13s
+window: LEAD(wtwin.p, 3) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o, wtwin.tableoid, wtwin.ctid)
+filter: scale(wtwin.p) > 1
+Q     -> 2 rows: [276122248, tid:(0,1), NULL] [276122248, tid:(0,10), NULL]
+truth -> 2 rows: [276122248, tid:(0,1), 1] [276122248, tid:(0,10), 1]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (12, 1.00, 2, -1, 0.252);
+INSERT INTO wtwin VALUES (4, 1, 4, NULL, -0.697);
+INSERT INTO wtwin VALUES (18, 2, 4, 7, 0.302);
+INSERT INTO wtwin VALUES (11, 2.0, 4, 15, -0.24);
+INSERT INTO wtwin VALUES (9, 1, 2, -3, -0.894);
+INSERT INTO wtwin VALUES (17, 1.0, 1, -3, -0.727);
+INSERT INTO wtwin VALUES (7, 1.0, 2, 17, -0.202);
+INSERT INTO wtwin VALUES (15, 2, 4, 3, 0.255);
+INSERT INTO wtwin VALUES (6, NULL, 2, 10, 0.484);
+INSERT INTO wtwin VALUES (13, 1.00, 1, 9, 0.717);
+INSERT INTO wtwin VALUES (2, 3, 4, 9, -0.272);
+INSERT INTO wtwin VALUES (10, NULL, 4, 8, -0.9);
+INSERT INTO wtwin VALUES (3, 1, 1, NULL, -0.628);
+INSERT INTO wtwin VALUES (1, 2.0, 3, 13, 0.623);
+INSERT INTO wtwin VALUES (5, 1.0, 2, 14, 0.615);
+INSERT INTO wtwin VALUES (14, 2.0, 2, 2, -0.407);
+INSERT INTO wtwin VALUES (8, 3, 3, -2, 0.313);
+INSERT INTO wtwin VALUES (16, 1.0, 4, 5, 0.162);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, LEAD(wtwin.p, 3) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, LEAD(wtwin.p, 3) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE scale(wtwin.p) > 1;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) > 1;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, LEAD(wtwin.p, 3) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE scale(wtwin.p) > 1;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +13s
+window: NTILE(4) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.tableoid, wtwin.ctid)
+filter: scale(wtwin.p) = 0
+Q     -> 4 rows: [276122371, tid:(0,12), 1] [276122371, tid:(0,15), 2] [276122371, tid:(0,2), 1] [276122371, tid:(0,9), 1]
+truth -> 4 rows: [276122371, tid:(0,12), 2] [276122371, tid:(0,15), 4] [276122371, tid:(0,2), 3] [276122371, tid:(0,9), 1]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (7, 1.00, 2, 0, 0.827);
+INSERT INTO wtwin VALUES (1, 1, 3, 4, -0.072);
+INSERT INTO wtwin VALUES (6, 1.0, 1, 16, 0.778);
+INSERT INTO wtwin VALUES (14, 1.00, 4, 5, 0.059);
+INSERT INTO wtwin VALUES (10, 1.00, 4, 3, 0.151);
+INSERT INTO wtwin VALUES (15, 2, 2, 14, 0.741);
+INSERT INTO wtwin VALUES (4, 1.00, 2, NULL, 0.034);
+INSERT INTO wtwin VALUES (13, 2.0, 4, 6, 0.162);
+INSERT INTO wtwin VALUES (11, 3, 3, 7, -0.948);
+INSERT INTO wtwin VALUES (2, 1.0, 3, 0, -0.365);
+INSERT INTO wtwin VALUES (3, 2.0, 3, 7, 0.878);
+INSERT INTO wtwin VALUES (8, 2, 4, 16, 0.422);
+INSERT INTO wtwin VALUES (9, 3, 2, 18, -0.069);
+INSERT INTO wtwin VALUES (5, 1.0, 2, 8, 0.074);
+INSERT INTO wtwin VALUES (12, 2, 1, 15, -0.942);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, NTILE(4) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, NTILE(4) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE scale(wtwin.p) = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, NTILE(4) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE scale(wtwin.p) = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, NTILE(4) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE scale(wtwin.p) = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +23s
+window: COUNT(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC NULLS FIRST)
+filter: scale(wtwin.p) > 1
+Q     -> 1 rows: [276130210, tid:(0,12), 1]
+truth -> 1 rows: [276130210, tid:(0,12), 4]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (9, 2.0, 2, 19, 0.691);
+INSERT INTO wtwin VALUES (3, 2.0, 2, -1, 0.741);
+INSERT INTO wtwin VALUES (11, 1, 2, 17, 0.843);
+INSERT INTO wtwin VALUES (1, 3, 2, 12, -0.49);
+INSERT INTO wtwin VALUES (13, 1, 1, 10, 0.118);
+INSERT INTO wtwin VALUES (7, 1.0, 2, 6, 0.127);
+INSERT INTO wtwin VALUES (5, 3, 2, -2, 0.418);
+INSERT INTO wtwin VALUES (12, 1, 2, 2, -0.967);
+INSERT INTO wtwin VALUES (6, 3, 2, 8, -0.169);
+INSERT INTO wtwin VALUES (4, NULL, 1, -2, 0.06);
+INSERT INTO wtwin VALUES (14, 1, 2, 9, -0.731);
+INSERT INTO wtwin VALUES (8, 1.00, 2, 12, -0.433);
+INSERT INTO wtwin VALUES (2, 3, 1, 13, 0.349);
+INSERT INTO wtwin VALUES (10, 1.0, 2, NULL, 0.264);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC NULLS FIRST) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC NULLS FIRST) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE scale(wtwin.p) > 1;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) > 1;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC NULLS FIRST) AS w FROM wtwin WHERE wtwin.v > 3) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE scale(wtwin.p) > 1;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC NULLS FIRST) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE scale(wtwin.p) > 1;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +24s
+window: NTILE(4) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.tableoid, wtwin.ctid)
+filter: length(wtwin.p::text) % 2 = 0
+Q     -> 2 rows: [276130870, tid:(0,14), 2] [276130870, tid:(0,8), 1]
+truth -> 2 rows: [276130870, tid:(0,14), 3] [276130870, tid:(0,8), 2]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (2, NULL, 4, -5, -0.011);
+INSERT INTO wtwin VALUES (3, 1, 3, 10, 0.396);
+INSERT INTO wtwin VALUES (8, NULL, 4, 5, -0.73);
+INSERT INTO wtwin VALUES (4, 1, 1, -5, -0.79);
+INSERT INTO wtwin VALUES (12, '-0'::float8, 3, -4, 0.936);
+INSERT INTO wtwin VALUES (7, NULL, 1, 0, -0.989);
+INSERT INTO wtwin VALUES (6, 2, 1, 1, 0.761);
+INSERT INTO wtwin VALUES (9, '-0'::float8, 1, 9, 0.151);
+INSERT INTO wtwin VALUES (13, NULL, 3, 19, -0.202);
+INSERT INTO wtwin VALUES (15, '-0'::float8, 1, -3, 0.434);
+INSERT INTO wtwin VALUES (10, NULL, 2, 6, 0.79);
+INSERT INTO wtwin VALUES (1, 1, 1, -3, 0.365);
+INSERT INTO wtwin VALUES (16, '0'::float8, 3, 16, 0.782);
+INSERT INTO wtwin VALUES (14, '-0'::float8, 1, 7, -0.65);
+INSERT INTO wtwin VALUES (11, 1, 3, 15, -0.476);
+INSERT INTO wtwin VALUES (5, 1, 2, 12, -0.225);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, NTILE(4) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, NTILE(4) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE length(wtwin.p::text) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, NTILE(4) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +24s
+window: COUNT(*) OVER (PARTITION BY wtwin.p)
+filter: wtwin.p::text LIKE '%0'
+Q     -> 4 rows: [276131013, tid:(0,2), 3] [276131013, tid:(0,4), 3] [276131013, tid:(0,5), 1] [276131013, tid:(0,6), 3]
+truth -> 4 rows: [276131013, tid:(0,2), 5] [276131013, tid:(0,4), 5] [276131013, tid:(0,5), 3] [276131013, tid:(0,6), 5]
+same rows, 4 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (3, 2, 4, 19, 0.964);
+INSERT INTO wtwin VALUES (8, 1.0, 3, 2, 0.79);
+INSERT INTO wtwin VALUES (6, 1, 4, NULL, 0.86);
+INSERT INTO wtwin VALUES (9, 1.0, 2, 19, 0.514);
+INSERT INTO wtwin VALUES (2, 2.0, 2, 14, 0.798);
+INSERT INTO wtwin VALUES (4, 1.00, 2, 9, -0.994);
+INSERT INTO wtwin VALUES (7, 3, 1, -3, 0.331);
+INSERT INTO wtwin VALUES (5, 1, 1, 1, -0.559);
+INSERT INTO wtwin VALUES (1, 2, 3, 17, -0.487);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE wtwin.p::text LIKE '%0';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE wtwin.p::text LIKE '%0';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE wtwin.p::text LIKE '%0';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE wtwin.p::text LIKE '%0';
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +24s
+window: COUNT(wtwin.f) OVER (PARTITION BY wtwin.p)
+filter: wtwin.p::text LIKE '-%'
+Q     -> 2 rows: [276131115, tid:(0,1), 2] [276131115, tid:(0,3), 2]
+truth -> 2 rows: [276131115, tid:(0,1), 3] [276131115, tid:(0,3), 3]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (5, '-0'::float8, 2, 10, -0.17);
+INSERT INTO wtwin VALUES (6, 2, 1, -4, 0.631);
+INSERT INTO wtwin VALUES (2, '-0'::float8, 1, 16, -0.709);
+INSERT INTO wtwin VALUES (7, 2, 1, 12, -0.175);
+INSERT INTO wtwin VALUES (3, NULL, 3, 5, -0.824);
+INSERT INTO wtwin VALUES (4, 1, 2, 9, 0.436);
+INSERT INTO wtwin VALUES (1, '0'::float8, 1, 8, -0.581);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE wtwin.p::text LIKE '-%';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE wtwin.p::text LIKE '-%';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE wtwin.p::text LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE wtwin.p::text LIKE '-%';
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +24s
+window: AVG(wtwin.f) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p)
+filter: wtwin.p::text LIKE '%.0'
+Q     -> 1 rows: [276131129, tid:(0,3), 0.569]
+truth -> 1 rows: [276131129, tid:(0,3), 0.55575]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (2, 2, 2, 7, -0.706);
+INSERT INTO wtwin VALUES (11, NULL, 3, -1, -0.707);
+INSERT INTO wtwin VALUES (8, 2.0, 1, 14, 0.569);
+INSERT INTO wtwin VALUES (3, 3, 1, 19, 0.382);
+INSERT INTO wtwin VALUES (7, 1.00, 1, 2, -0.825);
+INSERT INTO wtwin VALUES (5, 2, 1, NULL, 0.912);
+INSERT INTO wtwin VALUES (1, NULL, 3, 7, -0.48);
+INSERT INTO wtwin VALUES (9, 2, 2, 15, 0.366);
+INSERT INTO wtwin VALUES (10, 2, 1, 5, 0.921);
+INSERT INTO wtwin VALUES (4, 2, 2, -4, 0.062);
+INSERT INTO wtwin VALUES (6, 2, 4, -3, -0.179);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, AVG(wtwin.f) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.f) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE wtwin.p::text LIKE '%.0';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE wtwin.p::text LIKE '%.0';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.f) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE wtwin.p::text LIKE '%.0';
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +24s
+window: MIN(wtwin.id) OVER (PARTITION BY wtwin.p)
+filter: length(wtwin.p::text) % 2 = 0
+Q     -> 1 rows: [276131284, tid:(0,12), 4]
+truth -> 1 rows: [276131284, tid:(0,12), 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (6, 2, 4, 12, 0.251);
+INSERT INTO wtwin VALUES (11, NULL, 4, 9, -0.458);
+INSERT INTO wtwin VALUES (2, 2, 3, -5, -0.371);
+INSERT INTO wtwin VALUES (5, 2, 4, 2, 0.473);
+INSERT INTO wtwin VALUES (15, 2, 3, 6, -0.38);
+INSERT INTO wtwin VALUES (13, '0'::float8, 3, 13, -0.433);
+INSERT INTO wtwin VALUES (16, 2, 4, 0, -0.072);
+INSERT INTO wtwin VALUES (17, '0'::float8, 4, 11, 0.046);
+INSERT INTO wtwin VALUES (1, '0'::float8, 4, 14, -0.555);
+INSERT INTO wtwin VALUES (9, 2, 2, -1, -0.472);
+INSERT INTO wtwin VALUES (3, 1, 4, 18, -0.429);
+INSERT INTO wtwin VALUES (4, '-0'::float8, 4, 15, -0.547);
+INSERT INTO wtwin VALUES (14, '0'::float8, 4, 1, 0.717);
+INSERT INTO wtwin VALUES (18, 1, 1, 17, 0.804);
+INSERT INTO wtwin VALUES (7, NULL, 3, 8, 0.708);
+INSERT INTO wtwin VALUES (12, 1, 2, 16, -0.237);
+INSERT INTO wtwin VALUES (19, '0'::float8, 2, 2, -0.398);
+INSERT INTO wtwin VALUES (8, 1, 2, NULL, 0.833);
+INSERT INTO wtwin VALUES (10, 2, 1, -5, 0.13);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, MIN(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, MIN(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE length(wtwin.p::text) % 2 = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, MIN(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE length(wtwin.p::text) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, MIN(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +36s
+window: SUM(wtwin.f) OVER (PARTITION BY wtwin.p)
+filter: wtwin.p::text LIKE '%.0'
+Q     -> 5 rows: [276142890, tid:(0,11), 0.08999999999999997] [276142890, tid:(0,12), 0.08999999999999997] [276142890, tid:(0,13), 0.08999999999999997] [276142890, tid:(0,14), -0.71] [276142890, tid:(0,6), -0.71]
+truth -> 5 rows: [276142890, tid:(0,11), -1.1029999999999998] [276142890, tid:(0,12), -1.1029999999999998] [276142890, tid:(0,13), -1.1029999999999998] [276142890, tid:(0,14), -0.05499999999999994] [276142890, tid:(0,6), -0.05499999999999994]
+same rows, 5 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (14, 1.00, 2, 15, 0.922);
+INSERT INTO wtwin VALUES (1, 1, 1, 9, -0.203);
+INSERT INTO wtwin VALUES (12, 3, 2, 13, 0.531);
+INSERT INTO wtwin VALUES (4, 2, 1, 15, 0.655);
+INSERT INTO wtwin VALUES (9, NULL, 1, 16, 0.52);
+INSERT INTO wtwin VALUES (3, 2.0, 2, -2, 0.117);
+INSERT INTO wtwin VALUES (7, 1.00, 4, 11, -0.905);
+INSERT INTO wtwin VALUES (5, 1.00, 4, 14, -0.175);
+INSERT INTO wtwin VALUES (10, 3, 1, -2, 0.656);
+INSERT INTO wtwin VALUES (17, NULL, 3, 9, 0.959);
+INSERT INTO wtwin VALUES (13, 1.0, 1, NULL, 0.425);
+INSERT INTO wtwin VALUES (2, 1.0, 2, -2, 0.19);
+INSERT INTO wtwin VALUES (6, 1.0, 4, 1, -0.525);
+INSERT INTO wtwin VALUES (11, 2.0, 2, 13, -0.827);
+INSERT INTO wtwin VALUES (15, 1, 2, 4, -0.256);
+INSERT INTO wtwin VALUES (8, 1, 4, 13, -0.576);
+INSERT INTO wtwin VALUES (16, NULL, 3, 8, -0.726);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE wtwin.p::text LIKE '%.0';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE wtwin.p::text LIKE '%.0';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE wtwin.p::text LIKE '%.0';
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +36s
+window: COUNT(*) OVER (PARTITION BY wtwin.p)
+filter: length(wtwin.p::text) % 2 = 0
+Q     -> 2 rows: [276142939, tid:(0,11), 2] [276142939, tid:(0,4), 2]
+truth -> 2 rows: [276142939, tid:(0,11), 5] [276142939, tid:(0,4), 5]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (10, 1, 4, 10, 0.38);
+INSERT INTO wtwin VALUES (4, 2.0, 4, 10, -0.039);
+INSERT INTO wtwin VALUES (6, 3, 4, 0, -0.618);
+INSERT INTO wtwin VALUES (3, 1.00, 2, 5, -0.491);
+INSERT INTO wtwin VALUES (13, 2, 2, 12, -0.894);
+INSERT INTO wtwin VALUES (5, NULL, 3, 3, 0.7);
+INSERT INTO wtwin VALUES (14, 3, 2, 15, 0.138);
+INSERT INTO wtwin VALUES (1, NULL, 4, -3, -0.444);
+INSERT INTO wtwin VALUES (15, 1.0, 3, 7, -0.619);
+INSERT INTO wtwin VALUES (12, 2.0, 1, -2, 0.666);
+INSERT INTO wtwin VALUES (2, 1.00, 4, 8, 0.083);
+INSERT INTO wtwin VALUES (7, NULL, 4, NULL, -0.19);
+INSERT INTO wtwin VALUES (9, 2.0, 4, 2, -0.192);
+INSERT INTO wtwin VALUES (11, 2, 1, 5, -0.183);
+INSERT INTO wtwin VALUES (8, 1.0, 4, 1, -0.497);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE length(wtwin.p::text) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +36s
+window: MAX(wtwin.f) OVER (PARTITION BY wtwin.p)
+filter: wtwin.p::text LIKE '%.0'
+Q     -> 4 rows: [276143168, tid:(0,11), 0.386] [276143168, tid:(0,15), -0.549] [276143168, tid:(0,5), -0.549] [276143168, tid:(0,9), 0.386]
+truth -> 4 rows: [276143168, tid:(0,11), 0.386] [276143168, tid:(0,15), 0.659] [276143168, tid:(0,5), 0.659] [276143168, tid:(0,9), 0.386]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (11, 1.00, 3, -3, 0.619);
+INSERT INTO wtwin VALUES (6, 1, 3, 11, 0.642);
+INSERT INTO wtwin VALUES (2, NULL, 1, 18, -0.087);
+INSERT INTO wtwin VALUES (13, 3, 2, 19, 0.772);
+INSERT INTO wtwin VALUES (4, 1.0, 3, 8, -0.549);
+INSERT INTO wtwin VALUES (10, 2, 2, 18, 0.333);
+INSERT INTO wtwin VALUES (3, NULL, 4, 13, 0.562);
+INSERT INTO wtwin VALUES (8, 1.00, 3, 15, -0.917);
+INSERT INTO wtwin VALUES (15, 2.0, 4, 10, 0.386);
+INSERT INTO wtwin VALUES (5, 1.00, 1, 6, 0.659);
+INSERT INTO wtwin VALUES (9, 2.0, 3, 18, 0.128);
+INSERT INTO wtwin VALUES (1, 2, 3, NULL, -0.404);
+INSERT INTO wtwin VALUES (12, 1.00, 3, 14, -0.094);
+INSERT INTO wtwin VALUES (14, 1.00, 2, -5, 0.291);
+INSERT INTO wtwin VALUES (7, 1.0, 4, 7, -0.973);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, MAX(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, MAX(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE wtwin.p::text LIKE '%.0';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE wtwin.p::text LIKE '%.0';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, MAX(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE wtwin.p::text LIKE '%.0';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, MAX(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE wtwin.p::text LIKE '%.0';
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +36s
+window: COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC, wtwin.f DESC NULLS FIRST, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING)
+filter: length(wtwin.p::text) % 2 = 0
+Q     -> 4 rows: [276143353, tid:(0,13), 3] [276143353, tid:(0,15), 1] [276143353, tid:(0,3), 2] [276143353, tid:(0,5), 0]
+truth -> 4 rows: [276143353, tid:(0,13), 3] [276143353, tid:(0,15), 2] [276143353, tid:(0,3), 3] [276143353, tid:(0,5), 1]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (9, NULL, 4, 13, 0.195);
+INSERT INTO wtwin VALUES (14, NULL, 3, 4, -0.753);
+INSERT INTO wtwin VALUES (12, '-0'::float8, 4, 8, 0.557);
+INSERT INTO wtwin VALUES (3, 1, 1, 7, 0.465);
+INSERT INTO wtwin VALUES (4, '-0'::float8, 4, 10, -0.972);
+INSERT INTO wtwin VALUES (16, '0'::float8, 2, -1, 0.938);
+INSERT INTO wtwin VALUES (11, 1, 4, 19, -0.554);
+INSERT INTO wtwin VALUES (6, 1, 4, 8, -0.5);
+INSERT INTO wtwin VALUES (15, 1, 1, 13, 0.113);
+INSERT INTO wtwin VALUES (10, NULL, 4, 11, -0.772);
+INSERT INTO wtwin VALUES (1, '0'::float8, 3, 12, -0.397);
+INSERT INTO wtwin VALUES (8, 1, 2, -3, 0.788);
+INSERT INTO wtwin VALUES (13, '-0'::float8, 4, -1, -0.642);
+INSERT INTO wtwin VALUES (7, 2, 1, 11, -0.021);
+INSERT INTO wtwin VALUES (2, '-0'::float8, 1, 9, -0.124);
+INSERT INTO wtwin VALUES (17, '0'::float8, 1, 5, 0.458);
+INSERT INTO wtwin VALUES (5, '0'::float8, 2, -3, -0.834);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC, wtwin.f DESC NULLS FIRST, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC, wtwin.f DESC NULLS FIRST, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE length(wtwin.p::text) % 2 = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC, wtwin.f DESC NULLS FIRST, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE length(wtwin.p::text) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC, wtwin.f DESC NULLS FIRST, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +36s
+window: LEAD(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC, wtwin.v, wtwin.tableoid, wtwin.ctid)
+filter: wtwin.p::text LIKE '%.0'
+Q     -> 4 rows: [276143453, tid:(0,15), NULL] [276143453, tid:(0,3), NULL] [276143453, tid:(0,5), -2] [276143453, tid:(0,8), 2]
+truth -> 4 rows: [276143453, tid:(0,15), -5] [276143453, tid:(0,3), 13] [276143453, tid:(0,5), 1] [276143453, tid:(0,8), 9]
+same rows, 4 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (9, 2, 3, 13, 0.704);
+INSERT INTO wtwin VALUES (1, 2, 2, 15, 0.421);
+INSERT INTO wtwin VALUES (2, 2.0, 1, 15, 0.583);
+INSERT INTO wtwin VALUES (3, 1, 4, -5, 0.945);
+INSERT INTO wtwin VALUES (15, 1.0, 3, 2, -0.865);
+INSERT INTO wtwin VALUES (16, 1, 4, 1, 0.082);
+INSERT INTO wtwin VALUES (17, 3, 4, 12, -0.008);
+INSERT INTO wtwin VALUES (12, 1.0, 3, 13, 0.668);
+INSERT INTO wtwin VALUES (6, 3, 3, 12, 0.444);
+INSERT INTO wtwin VALUES (8, NULL, 1, NULL, -0.198);
+INSERT INTO wtwin VALUES (14, 1.00, 1, 9, -0.281);
+INSERT INTO wtwin VALUES (13, 3, 4, NULL, -0.732);
+INSERT INTO wtwin VALUES (7, 1, 1, 18, -0.429);
+INSERT INTO wtwin VALUES (11, 1, 2, -3, -0.655);
+INSERT INTO wtwin VALUES (5, 1.0, 1, -2, 0.603);
+INSERT INTO wtwin VALUES (4, 2, 4, 2, -0.599);
+INSERT INTO wtwin VALUES (10, 3, 2, 3, -0.508);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, LEAD(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC, wtwin.v, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, LEAD(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC, wtwin.v, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE wtwin.p::text LIKE '%.0';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE wtwin.p::text LIKE '%.0';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, LEAD(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC, wtwin.v, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE wtwin.p::text LIKE '%.0';
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +36s
+window: SUM(wtwin.id) OVER (PARTITION BY wtwin.p)
+filter: scale(wtwin.p) > 1
+Q     -> 1 rows: [276144530, tid:(0,9), 11]
+truth -> 1 rows: [276144530, tid:(0,9), 24]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (12, 1.0, 4, 10, 0.556);
+INSERT INTO wtwin VALUES (9, 3, 2, 3, -0.533);
+INSERT INTO wtwin VALUES (3, 1, 1, -4, 0.4);
+INSERT INTO wtwin VALUES (10, NULL, 4, -3, -0.947);
+INSERT INTO wtwin VALUES (2, 1.00, 2, 2, 0.592);
+INSERT INTO wtwin VALUES (1, 1.0, 4, 8, 0.821);
+INSERT INTO wtwin VALUES (4, 2.0, 2, 17, -0.178);
+INSERT INTO wtwin VALUES (8, 2.0, 4, 19, 0.893);
+INSERT INTO wtwin VALUES (11, 1.00, 2, 9, 0.113);
+INSERT INTO wtwin VALUES (6, 3, 2, 9, 0.549);
+INSERT INTO wtwin VALUES (7, 2.0, 3, -2, 0.062);
+INSERT INTO wtwin VALUES (5, 3, 4, 11, -0.165);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, SUM(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, SUM(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE scale(wtwin.p) > 1;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) > 1;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, SUM(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE scale(wtwin.p) > 1;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, SUM(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE scale(wtwin.p) > 1;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +36s
+window: CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id)
+filter: length(wtwin.p::text) % 2 = 0
+Q     -> 2 rows: [276144606, tid:(0,16), 1.0] [276144606, tid:(0,5), 0.5]
+truth -> 2 rows: [276144606, tid:(0,16), 1.0] [276144606, tid:(0,5), 0.6]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (13, 1.00, 2, -3, 0.561);
+INSERT INTO wtwin VALUES (6, 1, 4, 1, 0.905);
+INSERT INTO wtwin VALUES (9, 2, 3, 15, -0.938);
+INSERT INTO wtwin VALUES (15, NULL, 3, 3, 0.699);
+INSERT INTO wtwin VALUES (4, 1.00, 4, 5, -0.679);
+INSERT INTO wtwin VALUES (2, 2.0, 3, -3, -0.808);
+INSERT INTO wtwin VALUES (10, NULL, 4, -3, -0.557);
+INSERT INTO wtwin VALUES (8, 1.00, 2, -3, 0.629);
+INSERT INTO wtwin VALUES (1, 1, 3, 1, -0.663);
+INSERT INTO wtwin VALUES (12, 3, 1, -2, 0.077);
+INSERT INTO wtwin VALUES (11, NULL, 3, 12, -0.101);
+INSERT INTO wtwin VALUES (14, 2.0, 3, 7, 0.471);
+INSERT INTO wtwin VALUES (17, NULL, 4, NULL, 0.549);
+INSERT INTO wtwin VALUES (7, 3, 1, 16, -0.247);
+INSERT INTO wtwin VALUES (3, 1.0, 4, NULL, 0.082);
+INSERT INTO wtwin VALUES (16, 1.00, 4, 4, -0.593);
+INSERT INTO wtwin VALUES (5, NULL, 4, NULL, 0.617);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE length(wtwin.p::text) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +36s
+window: COUNT(*) OVER (PARTITION BY wtwin.p)
+filter: wtwin.p::text LIKE '%.0'
+Q     -> 1 rows: [276144636, tid:(0,12), 1]
+truth -> 1 rows: [276144636, tid:(0,12), 5]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (8, 1, 1, 2, -0.951);
+INSERT INTO wtwin VALUES (3, 2, 3, 4, 0.329);
+INSERT INTO wtwin VALUES (7, 1, 1, NULL, -0.979);
+INSERT INTO wtwin VALUES (6, 1, 1, -1, -0.545);
+INSERT INTO wtwin VALUES (12, 1.0, 2, 10, -0.956);
+INSERT INTO wtwin VALUES (1, 1.0, 2, 10, 0.769);
+INSERT INTO wtwin VALUES (5, 1, 4, 0, -0.83);
+INSERT INTO wtwin VALUES (11, NULL, 4, 2, 0.599);
+INSERT INTO wtwin VALUES (9, 1.0, 2, 0, -0.441);
+INSERT INTO wtwin VALUES (10, NULL, 3, 16, 0.042);
+INSERT INTO wtwin VALUES (2, 2, 2, 1, -0.876);
+INSERT INTO wtwin VALUES (4, 1.0, 4, 12, -0.803);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE wtwin.p::text LIKE '%.0';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE wtwin.p::text LIKE '%.0';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE wtwin.p::text LIKE '%.0';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE wtwin.p::text LIKE '%.0';
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +36s
+window: COUNT(*) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o NULLS LAST)
+filter: wtwin.p::text LIKE '%.0'
+Q     -> 3 rows: [276144675, tid:(0,14), 3] [276144675, tid:(0,16), 2] [276144675, tid:(0,4), 1]
+truth -> 3 rows: [276144675, tid:(0,14), 9] [276144675, tid:(0,16), 6] [276144675, tid:(0,4), 2]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (4, 3, 1, 13, 0.791);
+INSERT INTO wtwin VALUES (5, 2, 4, 4, 0.827);
+INSERT INTO wtwin VALUES (6, 2, 2, NULL, 0.16);
+INSERT INTO wtwin VALUES (1, 1.0, 1, -4, 0.085);
+INSERT INTO wtwin VALUES (11, 1.00, 4, NULL, -0.851);
+INSERT INTO wtwin VALUES (3, NULL, 3, 12, 0.048);
+INSERT INTO wtwin VALUES (2, 3, 3, -5, -0.915);
+INSERT INTO wtwin VALUES (16, 1.00, 3, 6, 0.712);
+INSERT INTO wtwin VALUES (7, 3, 2, 3, -0.242);
+INSERT INTO wtwin VALUES (10, 1.00, 3, 13, -0.707);
+INSERT INTO wtwin VALUES (8, 1, 4, -1, -0.806);
+INSERT INTO wtwin VALUES (15, 3, 4, 11, -0.199);
+INSERT INTO wtwin VALUES (9, 1, 1, 12, -0.655);
+INSERT INTO wtwin VALUES (14, 1.0, 4, 8, 0.838);
+INSERT INTO wtwin VALUES (12, 1, 2, 8, -0.038);
+INSERT INTO wtwin VALUES (13, 1.0, 3, 12, -0.231);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(*) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o NULLS LAST) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o NULLS LAST) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE wtwin.p::text LIKE '%.0';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE wtwin.p::text LIKE '%.0';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o NULLS LAST) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE wtwin.p::text LIKE '%.0';
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +36s
+window: SUM(wtwin.f) OVER (PARTITION BY wtwin.p)
+filter: length(wtwin.p::text) % 2 = 0
+Q     -> 1 rows: [276144761, tid:(0,5), -0.273]
+truth -> 1 rows: [276144761, tid:(0,5), 0.265]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (3, 1, 2, 19, -0.972);
+INSERT INTO wtwin VALUES (9, 2, 2, -2, -0.528);
+INSERT INTO wtwin VALUES (10, '-0'::float8, 2, 7, -0.417);
+INSERT INTO wtwin VALUES (7, NULL, 3, 2, 0.243);
+INSERT INTO wtwin VALUES (11, '-0'::float8, 3, 17, -0.273);
+INSERT INTO wtwin VALUES (8, NULL, 4, 8, 0.012);
+INSERT INTO wtwin VALUES (6, 2, 1, 16, -0.626);
+INSERT INTO wtwin VALUES (5, '0'::float8, 4, 17, 0.538);
+INSERT INTO wtwin VALUES (2, NULL, 4, 8, 0.005);
+INSERT INTO wtwin VALUES (1, NULL, 1, 2, 0.677);
+INSERT INTO wtwin VALUES (4, '0'::float8, 2, NULL, -0.436);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE length(wtwin.p::text) % 2 = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE length(wtwin.p::text) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +36s
+window: AVG(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 2 PRECEDING AND UNBOUNDED FOLLOWING)
+filter: scale(wtwin.p) > 1
+Q     -> 2 rows: [276144856, tid:(0,12), 15] [276144856, tid:(0,14), 15]
+truth -> 2 rows: [276144856, tid:(0,12), 10] [276144856, tid:(0,14), 8.833333333333334]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (15, 1, 4, NULL, 0.568);
+INSERT INTO wtwin VALUES (10, 2, 4, 12, -0.878);
+INSERT INTO wtwin VALUES (4, 1.0, 3, 5, 0.293);
+INSERT INTO wtwin VALUES (1, 2, 2, 16, -0.04);
+INSERT INTO wtwin VALUES (11, 1.0, 3, 18, 0.297);
+INSERT INTO wtwin VALUES (18, 3, 3, 9, -0.171);
+INSERT INTO wtwin VALUES (7, 1, 1, 5, -0.838);
+INSERT INTO wtwin VALUES (17, 1, 3, NULL, 0.314);
+INSERT INTO wtwin VALUES (13, 1, 4, 3, -0.671);
+INSERT INTO wtwin VALUES (12, 3, 4, -1, -0.813);
+INSERT INTO wtwin VALUES (2, 1, 3, -1, 0.27);
+INSERT INTO wtwin VALUES (14, 1.00, 3, -3, 0.816);
+INSERT INTO wtwin VALUES (8, NULL, 1, -1, 0.532);
+INSERT INTO wtwin VALUES (16, 1.00, 3, 10, 0.903);
+INSERT INTO wtwin VALUES (9, 1, 1, -1, 0.084);
+INSERT INTO wtwin VALUES (3, 2, 1, 1, -0.452);
+INSERT INTO wtwin VALUES (6, NULL, 1, 17, -0.763);
+INSERT INTO wtwin VALUES (5, 1, 1, 19, 0.116);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, AVG(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 2 PRECEDING AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 2 PRECEDING AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE scale(wtwin.p) > 1;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) > 1;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 2 PRECEDING AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE scale(wtwin.p) > 1;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +37s
+window: COUNT(wtwin.v) FILTER (WHERE wtwin.v IS NOT NULL) OVER (PARTITION BY wtwin.p)
+filter: wtwin.p::text LIKE '-%'
+Q     -> 4 rows: [276145270, tid:(0,17), 4] [276145270, tid:(0,18), 4] [276145270, tid:(0,19), 4] [276145270, tid:(0,20), 4]
+truth -> 4 rows: [276145270, tid:(0,17), 6] [276145270, tid:(0,18), 6] [276145270, tid:(0,19), 6] [276145270, tid:(0,20), 6]
+same rows, 4 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (13, 2, 3, 10, -0.947);
+INSERT INTO wtwin VALUES (5, '-0'::float8, 2, -2, 0.558);
+INSERT INTO wtwin VALUES (18, NULL, 2, 4, -0.372);
+INSERT INTO wtwin VALUES (6, 1, 3, 2, -0.187);
+INSERT INTO wtwin VALUES (20, NULL, 3, 9, -0.084);
+INSERT INTO wtwin VALUES (12, NULL, 4, 12, -0.439);
+INSERT INTO wtwin VALUES (1, 1, 2, 7, 0.414);
+INSERT INTO wtwin VALUES (2, '0'::float8, 3, 2, -0.808);
+INSERT INTO wtwin VALUES (8, 1, 2, -2, -0.635);
+INSERT INTO wtwin VALUES (3, '0'::float8, 3, 14, -0.604);
+INSERT INTO wtwin VALUES (9, '0'::float8, 3, 0, -0.214);
+INSERT INTO wtwin VALUES (14, 2, 4, 5, 0.403);
+INSERT INTO wtwin VALUES (16, 2, 4, 5, -0.707);
+INSERT INTO wtwin VALUES (10, '-0'::float8, 2, 3, 0.444);
+INSERT INTO wtwin VALUES (15, '0'::float8, 4, -1, -0.509);
+INSERT INTO wtwin VALUES (17, '0'::float8, 3, 17, -0.444);
+INSERT INTO wtwin VALUES (11, '-0'::float8, 1, 8, 0.786);
+INSERT INTO wtwin VALUES (19, '-0'::float8, 1, 4, 0.369);
+INSERT INTO wtwin VALUES (4, '-0'::float8, 2, 18, -0.671);
+INSERT INTO wtwin VALUES (7, '-0'::float8, 2, 10, -0.2);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(wtwin.v) FILTER (WHERE wtwin.v IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.v) FILTER (WHERE wtwin.v IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE wtwin.p::text LIKE '-%';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE wtwin.p::text LIKE '-%';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.v) FILTER (WHERE wtwin.v IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE wtwin.p::text LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.v) FILTER (WHERE wtwin.v IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE wtwin.p::text LIKE '-%';
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +37s
+window: SUM(wtwin.o) OVER (PARTITION BY wtwin.p)
+filter: scale(wtwin.p) > 1
+Q     -> 1 rows: [276145341, tid:(0,10), 1]
+truth -> 1 rows: [276145341, tid:(0,10), 7]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (3, 3, 1, -3, -0.047);
+INSERT INTO wtwin VALUES (4, NULL, 4, 19, 0.84);
+INSERT INTO wtwin VALUES (8, 3, 1, 9, 0.359);
+INSERT INTO wtwin VALUES (11, NULL, 3, 6, -0.509);
+INSERT INTO wtwin VALUES (6, 2.0, 4, 11, -0.979);
+INSERT INTO wtwin VALUES (1, 2.0, 1, 3, 0.748);
+INSERT INTO wtwin VALUES (14, 1, 3, NULL, -0.597);
+INSERT INTO wtwin VALUES (5, NULL, 1, NULL, 0.17);
+INSERT INTO wtwin VALUES (15, 2.0, 3, 10, -0.294);
+INSERT INTO wtwin VALUES (19, 1.00, 1, 10, 0.007);
+INSERT INTO wtwin VALUES (17, 2.0, 4, 11, 0.943);
+INSERT INTO wtwin VALUES (10, 1.00, 2, 11, 0.14);
+INSERT INTO wtwin VALUES (2, 2, 2, 15, 0.439);
+INSERT INTO wtwin VALUES (12, 2.0, 2, 6, 0.434);
+INSERT INTO wtwin VALUES (13, NULL, 4, -1, -0.834);
+INSERT INTO wtwin VALUES (18, 1.0, 2, 1, -0.643);
+INSERT INTO wtwin VALUES (16, 1.0, 3, 6, -0.642);
+INSERT INTO wtwin VALUES (7, 2, 1, 8, 0.398);
+INSERT INTO wtwin VALUES (9, 2, 4, 19, 0.745);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, SUM(wtwin.o) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, SUM(wtwin.o) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE scale(wtwin.p) > 1;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) > 1;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, SUM(wtwin.o) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE scale(wtwin.p) > 1;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +37s
+window: PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o)
+filter: scale(wtwin.p) > 1
+Q     -> 1 rows: [276145433, tid:(0,13), 0.0]
+truth -> 1 rows: [276145433, tid:(0,13), 1.0]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (16, NULL, 1, -1, -0.42);
+INSERT INTO wtwin VALUES (19, 1, 2, -5, -0.092);
+INSERT INTO wtwin VALUES (14, 1, 1, -4, 0.887);
+INSERT INTO wtwin VALUES (2, 1, 1, 14, -0.357);
+INSERT INTO wtwin VALUES (1, 2, 2, NULL, -0.942);
+INSERT INTO wtwin VALUES (8, 2.0, 4, 9, -0.834);
+INSERT INTO wtwin VALUES (20, 1.0, 2, 15, 0.417);
+INSERT INTO wtwin VALUES (11, 3, 4, 1, -0.367);
+INSERT INTO wtwin VALUES (7, 1, 3, 9, -0.831);
+INSERT INTO wtwin VALUES (10, NULL, 1, 1, 0.834);
+INSERT INTO wtwin VALUES (18, 2.0, 1, 10, -0.178);
+INSERT INTO wtwin VALUES (6, 2, 3, 19, 0.997);
+INSERT INTO wtwin VALUES (5, 1.00, 4, 11, 0.655);
+INSERT INTO wtwin VALUES (15, 1.0, 2, 18, -0.95);
+INSERT INTO wtwin VALUES (12, 3, 3, 6, 0.098);
+INSERT INTO wtwin VALUES (17, 2, 4, 4, 0.318);
+INSERT INTO wtwin VALUES (9, 1, 2, 9, 0.146);
+INSERT INTO wtwin VALUES (3, 1, 3, -5, 0.57);
+INSERT INTO wtwin VALUES (4, NULL, 1, 13, -0.797);
+INSERT INTO wtwin VALUES (13, 2, 3, 0, -0.8);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE scale(wtwin.p) > 1;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) > 1;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE scale(wtwin.p) > 1;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +37s
+window: SUM(wtwin.f) OVER (PARTITION BY wtwin.p)
+filter: scale(wtwin.p) = 0
+Q     -> 4 rows: [276145519, tid:(0,1), -0.677] [276145519, tid:(0,17), -0.3360000000000001] [276145519, tid:(0,5), -0.677] [276145519, tid:(0,6), -0.3360000000000001]
+truth -> 4 rows: [276145519, tid:(0,1), -2.0940000000000003] [276145519, tid:(0,17), -0.3360000000000001] [276145519, tid:(0,5), -2.0940000000000003] [276145519, tid:(0,6), -0.3360000000000001]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (15, 1, 3, -2, 0.227);
+INSERT INTO wtwin VALUES (4, NULL, 2, 16, 0.377);
+INSERT INTO wtwin VALUES (8, 2.0, 3, 6, 0.557);
+INSERT INTO wtwin VALUES (2, 1.0, 3, -4, 0.845);
+INSERT INTO wtwin VALUES (1, 1, 1, 14, -0.904);
+INSERT INTO wtwin VALUES (17, 3, 2, 15, -0.931);
+INSERT INTO wtwin VALUES (9, NULL, 2, 0, 0.238);
+INSERT INTO wtwin VALUES (5, 2.0, 1, NULL, 0.831);
+INSERT INTO wtwin VALUES (6, 2.0, 1, 4, 0.052);
+INSERT INTO wtwin VALUES (16, 1.0, 1, NULL, -0.959);
+INSERT INTO wtwin VALUES (13, 1.0, 2, 3, -0.551);
+INSERT INTO wtwin VALUES (3, 1.00, 1, -2, -0.706);
+INSERT INTO wtwin VALUES (11, NULL, 3, 8, 0.105);
+INSERT INTO wtwin VALUES (12, NULL, 2, 19, -0.712);
+INSERT INTO wtwin VALUES (10, 1.0, 3, NULL, -0.046);
+INSERT INTO wtwin VALUES (7, 2.0, 3, -2, -0.661);
+INSERT INTO wtwin VALUES (14, 3, 4, 9, 0.595);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE scale(wtwin.p) = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE scale(wtwin.p) = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +37s
+window: AVG(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f, wtwin.tableoid, wtwin.ctid ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
+filter: scale(wtwin.p) = 0
+Q     -> 4 rows: [276145534, tid:(0,1), 13.666666666666666] [276145534, tid:(0,13), 13.666666666666666] [276145534, tid:(0,2), 7] [276145534, tid:(0,5), 13.666666666666666]
+truth -> 4 rows: [276145534, tid:(0,1), 12] [276145534, tid:(0,13), 12] [276145534, tid:(0,2), 6.5] [276145534, tid:(0,5), 12]
+same rows, 4 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (5, 2, 3, 14, 0.695);
+INSERT INTO wtwin VALUES (7, 1, 1, 7, -0.129);
+INSERT INTO wtwin VALUES (3, NULL, 3, 14, -0.456);
+INSERT INTO wtwin VALUES (11, 3, 4, NULL, 0.525);
+INSERT INTO wtwin VALUES (2, 2, 4, 12, -0.539);
+INSERT INTO wtwin VALUES (9, NULL, 1, 9, -0.524);
+INSERT INTO wtwin VALUES (6, 1, 2, NULL, 0.825);
+INSERT INTO wtwin VALUES (4, NULL, 3, 6, -0.184);
+INSERT INTO wtwin VALUES (14, NULL, 1, 17, 0.359);
+INSERT INTO wtwin VALUES (12, 1.00, 4, 1, -0.32);
+INSERT INTO wtwin VALUES (8, 1, 2, -2, -0.248);
+INSERT INTO wtwin VALUES (13, 1.0, 1, -5, 0.885);
+INSERT INTO wtwin VALUES (15, 2, 1, 15, -0.166);
+INSERT INTO wtwin VALUES (10, 1.00, 2, 6, 0.449);
+INSERT INTO wtwin VALUES (1, 2.0, 3, 7, -0.906);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, AVG(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f, wtwin.tableoid, wtwin.ctid ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f, wtwin.tableoid, wtwin.ctid ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE scale(wtwin.p) = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f, wtwin.tableoid, wtwin.ctid ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE wtwin.v > 3) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE scale(wtwin.p) = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f, wtwin.tableoid, wtwin.ctid ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE scale(wtwin.p) = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +37s
+window: AVG(wtwin.f) OVER (PARTITION BY wtwin.p)
+filter: scale(wtwin.p) = 0
+Q     -> 6 rows: [276145588, tid:(0,12), 0.18066666666666667] [276145588, tid:(0,13), 0.18066666666666667] [276145588, tid:(0,4), 0.18066666666666667] [276145588, tid:(0,5), 0.2145] [276145588, tid:(0,6), 0.666] [276145588, tid:(0,9), 0.2145]
+truth -> 6 rows: [276145588, tid:(0,12), 0.09299999999999999] [276145588, tid:(0,13), 0.09299999999999999] [276145588, tid:(0,4), 0.09299999999999999] [276145588, tid:(0,5), 0.2145] [276145588, tid:(0,6), 0.24400000000000005] [276145588, tid:(0,9), 0.2145]
+same rows, 4 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (6, 1.0, 2, 16, -0.817);
+INSERT INTO wtwin VALUES (4, 2.0, 1, -3, -0.17);
+INSERT INTO wtwin VALUES (2, NULL, 1, -2, -0.041);
+INSERT INTO wtwin VALUES (9, 2, 1, -3, -0.05);
+INSERT INTO wtwin VALUES (7, 3, 3, NULL, 0.378);
+INSERT INTO wtwin VALUES (5, 1, 3, 6, 0.666);
+INSERT INTO wtwin VALUES (12, 1.0, 4, -4, 0.172);
+INSERT INTO wtwin VALUES (3, 1.00, 1, 18, 0.633);
+INSERT INTO wtwin VALUES (11, 3, 4, -5, 0.051);
+INSERT INTO wtwin VALUES (10, NULL, 2, 8, 0.055);
+INSERT INTO wtwin VALUES (1, 1.0, 1, 19, 0.566);
+INSERT INTO wtwin VALUES (13, 2, 4, 4, -0.135);
+INSERT INTO wtwin VALUES (8, 2, 4, NULL, 0.727);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, AVG(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE scale(wtwin.p) = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE scale(wtwin.p) = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE scale(wtwin.p) = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +47s
+window: COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f)
+filter: scale(wtwin.p) = 0
+Q     -> 4 rows: [276153118, tid:(0,12), 3] [276153118, tid:(0,13), 2] [276153118, tid:(0,16), 1] [276153118, tid:(0,5), 1]
+truth -> 4 rows: [276153118, tid:(0,12), 4] [276153118, tid:(0,13), 3] [276153118, tid:(0,16), 1] [276153118, tid:(0,5), 2]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (12, 2, 2, -2, 0.948);
+INSERT INTO wtwin VALUES (16, 2.0, 1, 4, -0.694);
+INSERT INTO wtwin VALUES (14, 3, 1, NULL, -0.407);
+INSERT INTO wtwin VALUES (4, NULL, 1, 18, 0.685);
+INSERT INTO wtwin VALUES (15, 2, 4, 7, -0.28);
+INSERT INTO wtwin VALUES (10, 1.00, 4, 2, 0.349);
+INSERT INTO wtwin VALUES (5, NULL, 3, 1, -0.732);
+INSERT INTO wtwin VALUES (2, 1, 2, -4, 0.303);
+INSERT INTO wtwin VALUES (6, 1, 3, -5, 0.623);
+INSERT INTO wtwin VALUES (9, 1.0, 3, 8, -0.606);
+INSERT INTO wtwin VALUES (8, 1.00, 3, 16, -0.275);
+INSERT INTO wtwin VALUES (3, 2, 4, 9, 0.553);
+INSERT INTO wtwin VALUES (7, 2, 4, 18, 0.037);
+INSERT INTO wtwin VALUES (1, 3, 3, NULL, -0.333);
+INSERT INTO wtwin VALUES (13, 2.0, 4, -2, -0.887);
+INSERT INTO wtwin VALUES (11, 1, 4, 19, -0.724);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE scale(wtwin.p) = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f) AS w FROM wtwin WHERE wtwin.v > 3) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE scale(wtwin.p) = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE scale(wtwin.p) = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +47s
+window: COUNT(*) OVER (PARTITION BY wtwin.p)
+filter: (wtwin.p::text LIKE '-%') AND {W} IS NOT NULL
+Q     -> 3 rows: [276153218, tid:(0,10), 3] [276153218, tid:(0,11), 3] [276153218, tid:(0,3), 3]
+truth -> 3 rows: [276153218, tid:(0,10), 5] [276153218, tid:(0,11), 5] [276153218, tid:(0,3), 5]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (11, NULL, 2, 9, -0.915);
+INSERT INTO wtwin VALUES (6, '0'::float8, 1, 11, -0.58);
+INSERT INTO wtwin VALUES (4, '-0'::float8, 4, -3, -0.883);
+INSERT INTO wtwin VALUES (13, 1, 4, 16, -0.346);
+INSERT INTO wtwin VALUES (9, NULL, 3, -2, -0.799);
+INSERT INTO wtwin VALUES (5, NULL, 1, 9, -0.726);
+INSERT INTO wtwin VALUES (1, '0'::float8, 1, 10, -0.982);
+INSERT INTO wtwin VALUES (2, 2, 1, 13, -0.403);
+INSERT INTO wtwin VALUES (7, 1, 4, 10, -0.843);
+INSERT INTO wtwin VALUES (8, '-0'::float8, 4, -2, -0.863);
+INSERT INTO wtwin VALUES (12, '-0'::float8, 4, 2, -0.2);
+INSERT INTO wtwin VALUES (10, '0'::float8, 2, -5, 0.65);
+INSERT INTO wtwin VALUES (3, 1, 1, 13, -0.415);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE (wtwin.p::text LIKE '-%') AND wtwin.w IS NOT NULL;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE (wtwin.p::text LIKE '-%') AND wfence.w IS NOT NULL;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE (wtwin.p::text LIKE '-%') AND wtwin.w IS NOT NULL;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +47s
+window: FIRST_VALUE(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 1 PRECEDING AND 1 PRECEDING)
+filter: length(wtwin.p::text) % 2 = 0
+Q     -> 1 rows: [276153448, tid:(0,7), NULL]
+truth -> 1 rows: [276153448, tid:(0,7), 13]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (3, 2.0, 3, NULL, 0.856);
+INSERT INTO wtwin VALUES (9, 2, 3, 8, -0.934);
+INSERT INTO wtwin VALUES (6, 3, 1, NULL, -0.073);
+INSERT INTO wtwin VALUES (2, 1.0, 1, -1, 0.529);
+INSERT INTO wtwin VALUES (1, 3, 4, -2, 0.332);
+INSERT INTO wtwin VALUES (7, 1, 1, 13, -0.898);
+INSERT INTO wtwin VALUES (5, 1.00, 3, 5, 0.389);
+INSERT INTO wtwin VALUES (10, 3, 3, NULL, -0.318);
+INSERT INTO wtwin VALUES (8, 1, 2, NULL, 0.315);
+INSERT INTO wtwin VALUES (4, 2, 1, NULL, -0.836);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, FIRST_VALUE(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 1 PRECEDING AND 1 PRECEDING) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, FIRST_VALUE(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 1 PRECEDING AND 1 PRECEDING) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE length(wtwin.p::text) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, FIRST_VALUE(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN 1 PRECEDING AND 1 PRECEDING) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +47s
+window: COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC)
+filter: wtwin.p::text LIKE '-%'
+Q     -> 1 rows: [276153487, tid:(0,1), 1]
+truth -> 1 rows: [276153487, tid:(0,1), 3]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (19, '-0'::float8, 3, NULL, 0.772);
+INSERT INTO wtwin VALUES (2, 2, 2, 3, 0.026);
+INSERT INTO wtwin VALUES (20, NULL, 1, 5, -0.107);
+INSERT INTO wtwin VALUES (13, 2, 2, 19, 0.969);
+INSERT INTO wtwin VALUES (3, '0'::float8, 2, 14, -0.839);
+INSERT INTO wtwin VALUES (6, 2, 4, 14, -0.027);
+INSERT INTO wtwin VALUES (17, '0'::float8, 2, 13, -0.996);
+INSERT INTO wtwin VALUES (15, 2, 3, 10, 0.002);
+INSERT INTO wtwin VALUES (7, NULL, 2, -5, 0.777);
+INSERT INTO wtwin VALUES (14, 1, 4, 12, -0.597);
+INSERT INTO wtwin VALUES (12, '0'::float8, 4, NULL, -0.921);
+INSERT INTO wtwin VALUES (16, 2, 3, 4, -0.269);
+INSERT INTO wtwin VALUES (18, NULL, 4, 18, -0.623);
+INSERT INTO wtwin VALUES (10, NULL, 4, 13, 0.112);
+INSERT INTO wtwin VALUES (1, '0'::float8, 3, 18, -0.014);
+INSERT INTO wtwin VALUES (8, '0'::float8, 1, -5, -0.082);
+INSERT INTO wtwin VALUES (11, 2, 1, 4, 0.989);
+INSERT INTO wtwin VALUES (4, 2, 2, 6, -0.118);
+INSERT INTO wtwin VALUES (5, NULL, 1, -1, -0.251);
+INSERT INTO wtwin VALUES (9, NULL, 4, NULL, 0.464);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE wtwin.p::text LIKE '-%';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE wtwin.p::text LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE wtwin.p::text LIKE '-%';
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +47s
+window: SUM(wtwin.id) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.f DESC)
+filter: length(wtwin.p::text) % 2 = 0
+Q     -> 3 rows: [276153515, tid:(0,4), 4] [276153515, tid:(0,7), 6] [276153515, tid:(0,8), 15]
+truth -> 3 rows: [276153515, tid:(0,4), 23] [276153515, tid:(0,7), 25] [276153515, tid:(0,8), 34]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (1, 1, 2, NULL, -0.502);
+INSERT INTO wtwin VALUES (11, '0'::float8, 2, -5, -0.445);
+INSERT INTO wtwin VALUES (6, NULL, 2, 12, -0.901);
+INSERT INTO wtwin VALUES (4, '-0'::float8, 4, 9, -0.063);
+INSERT INTO wtwin VALUES (8, NULL, 4, 9, 0.41);
+INSERT INTO wtwin VALUES (10, '0'::float8, 3, NULL, -0.732);
+INSERT INTO wtwin VALUES (2, '-0'::float8, 2, 11, 0.829);
+INSERT INTO wtwin VALUES (9, '-0'::float8, 3, 17, 0.081);
+INSERT INTO wtwin VALUES (3, '0'::float8, 3, -2, -0.633);
+INSERT INTO wtwin VALUES (12, 1, 2, 10, -0.44);
+INSERT INTO wtwin VALUES (7, NULL, 3, 11, 0.179);
+INSERT INTO wtwin VALUES (5, '0'::float8, 1, -4, 0.568);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, SUM(wtwin.id) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.f DESC) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, SUM(wtwin.id) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.f DESC) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE length(wtwin.p::text) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, SUM(wtwin.id) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.f DESC) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +52s
+window: AVG(wtwin.f) OVER (PARTITION BY wtwin.p)
+filter: scale(wtwin.p) > 1
+Q     -> 2 rows: [276158748, tid:(0,12), 0.2605] [276158748, tid:(0,3), 0.2605]
+truth -> 2 rows: [276158748, tid:(0,12), 0.213] [276158748, tid:(0,3), 0.213]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (11, 1.0, 3, 7, -0.371);
+INSERT INTO wtwin VALUES (9, 2, 2, 9, 0.941);
+INSERT INTO wtwin VALUES (1, 1.00, 2, 5, 0.134);
+INSERT INTO wtwin VALUES (12, 3, 3, 15, -0.156);
+INSERT INTO wtwin VALUES (8, 1.0, 1, 14, 0.954);
+INSERT INTO wtwin VALUES (13, NULL, 2, 14, 0.875);
+INSERT INTO wtwin VALUES (10, 2, 1, 11, -0.904);
+INSERT INTO wtwin VALUES (5, NULL, 1, 0, 0.412);
+INSERT INTO wtwin VALUES (4, 2, 1, 11, -0.313);
+INSERT INTO wtwin VALUES (7, 1, 4, -1, 0.536);
+INSERT INTO wtwin VALUES (3, 1, 3, 8, -0.362);
+INSERT INTO wtwin VALUES (6, 1.00, 4, 18, 0.387);
+INSERT INTO wtwin VALUES (14, 2, 3, -1, -0.21);
+INSERT INTO wtwin VALUES (2, 3, 4, -5, -0.838);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, AVG(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE scale(wtwin.p) > 1;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) > 1;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE scale(wtwin.p) > 1;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE scale(wtwin.p) > 1;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +52s
+window: COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC)
+filter: scale(wtwin.p) = 0
+Q     -> 4 rows: [276159135, tid:(0,1), 1] [276159135, tid:(0,10), 2] [276159135, tid:(0,8), 1] [276159135, tid:(0,9), 2]
+truth -> 4 rows: [276159135, tid:(0,1), 1] [276159135, tid:(0,10), 4] [276159135, tid:(0,8), 1] [276159135, tid:(0,9), 4]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (4, 1, 3, 1, 0.099);
+INSERT INTO wtwin VALUES (7, 2.0, 1, 17, 0.928);
+INSERT INTO wtwin VALUES (3, NULL, 1, 6, -0.52);
+INSERT INTO wtwin VALUES (10, 1.0, 2, 8, -0.4);
+INSERT INTO wtwin VALUES (9, 2.0, 1, -3, 0.25);
+INSERT INTO wtwin VALUES (6, 1.0, 2, 18, 0.089);
+INSERT INTO wtwin VALUES (1, 1.0, 2, 5, 0.884);
+INSERT INTO wtwin VALUES (8, 3, 1, 0, 0.687);
+INSERT INTO wtwin VALUES (2, 2, 1, 19, -0.256);
+INSERT INTO wtwin VALUES (5, 2, 1, 18, -0.947);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE scale(wtwin.p) = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE scale(wtwin.p) = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE scale(wtwin.p) = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +52s
+window: PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id NULLS LAST)
+filter: scale(wtwin.p) > 1
+Q     -> 4 rows: [276159237, tid:(0,17), 0.6666666666666666] [276159237, tid:(0,2), 1.0] [276159237, tid:(0,4), 0.0] [276159237, tid:(0,6), 0.3333333333333333]
+truth -> 4 rows: [276159237, tid:(0,17), 0.8] [276159237, tid:(0,2), 1.0] [276159237, tid:(0,4), 0.2] [276159237, tid:(0,6), 0.6]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (7, 2, 2, -5, -0.053);
+INSERT INTO wtwin VALUES (18, 1.00, 1, -5, -0.051);
+INSERT INTO wtwin VALUES (10, 3, 4, 10, 0.148);
+INSERT INTO wtwin VALUES (3, 1.00, 3, 12, 0.768);
+INSERT INTO wtwin VALUES (2, 1, 4, 10, -0.217);
+INSERT INTO wtwin VALUES (16, 1.00, 2, 0, 0.892);
+INSERT INTO wtwin VALUES (1, 2.0, 2, 4, 0.384);
+INSERT INTO wtwin VALUES (11, 2, 1, 12, 0.316);
+INSERT INTO wtwin VALUES (5, 2.0, 4, NULL, -0.086);
+INSERT INTO wtwin VALUES (6, 2, 2, 8, 0.518);
+INSERT INTO wtwin VALUES (13, 3, 2, 10, 0.888);
+INSERT INTO wtwin VALUES (9, 2.0, 1, -4, -0.7);
+INSERT INTO wtwin VALUES (12, 3, 2, -1, 0.586);
+INSERT INTO wtwin VALUES (19, NULL, 4, 11, -0.331);
+INSERT INTO wtwin VALUES (15, 3, 4, 19, -0.975);
+INSERT INTO wtwin VALUES (8, 2.0, 1, 18, -0.315);
+INSERT INTO wtwin VALUES (17, 1.00, 4, 10, 0.994);
+INSERT INTO wtwin VALUES (4, 1.0, 4, -1, 0.754);
+INSERT INTO wtwin VALUES (14, 2, 4, 14, -0.625);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id NULLS LAST) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id NULLS LAST) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE scale(wtwin.p) > 1;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) > 1;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id NULLS LAST) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE scale(wtwin.p) > 1;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +52s
+window: AVG(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+filter: wtwin.p::text LIKE '-%'
+Q     -> 2 rows: [276159281, tid:(0,7), 17] [276159281, tid:(0,9), 17]
+truth -> 2 rows: [276159281, tid:(0,7), 7.666666666666667] [276159281, tid:(0,9), 7.666666666666667]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (10, 2, 1, -2, 0.374);
+INSERT INTO wtwin VALUES (5, '0'::float8, 4, -3, 0.858);
+INSERT INTO wtwin VALUES (8, 1, 3, 8, 0.845);
+INSERT INTO wtwin VALUES (6, '0'::float8, 1, 9, 0.004);
+INSERT INTO wtwin VALUES (4, 2, 2, NULL, 0.534);
+INSERT INTO wtwin VALUES (11, '-0'::float8, 2, 9, 0.299);
+INSERT INTO wtwin VALUES (3, '-0'::float8, 3, 17, 0.962);
+INSERT INTO wtwin VALUES (1, NULL, 4, 9, -0.163);
+INSERT INTO wtwin VALUES (14, '-0'::float8, 1, NULL, 0.575);
+INSERT INTO wtwin VALUES (13, '0'::float8, 2, NULL, -0.136);
+INSERT INTO wtwin VALUES (9, 2, 2, 12, -0.689);
+INSERT INTO wtwin VALUES (7, NULL, 4, 10, -0.255);
+INSERT INTO wtwin VALUES (12, '-0'::float8, 2, 10, 0.702);
+INSERT INTO wtwin VALUES (2, 2, 3, 0, 0.301);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, AVG(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE wtwin.p::text LIKE '-%';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE wtwin.p::text LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, AVG(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE wtwin.p::text LIKE '-%';
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +67s
+window: PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f NULLS LAST)
+filter: scale(wtwin.p) = 0
+Q     -> 7 rows: [276173664, tid:(0,1), 0.6666666666666666] [276173664, tid:(0,10), 1.0] [276173664, tid:(0,12), 0.0] [276173664, tid:(0,4), 1.0] [276173664, tid:(0,5), 0.3333333333333333] [276173664, tid:(0,7), 0.5] [276173664, tid:(0,8), 0.0]
+truth -> 7 rows: [276173664, tid:(0,1), 0.75] [276173664, tid:(0,10), 1.0] [276173664, tid:(0,12), 0.0] [276173664, tid:(0,4), 1.0] [276173664, tid:(0,5), 0.25] [276173664, tid:(0,7), 0.5] [276173664, tid:(0,8), 0.0]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p numeric, o int, v int, f float8);
+INSERT INTO wtwin VALUES (7, 2, 1, NULL, 0.474);
+INSERT INTO wtwin VALUES (13, 1.00, 4, 14, 0.488);
+INSERT INTO wtwin VALUES (16, 2.0, 1, -2, 0.0);
+INSERT INTO wtwin VALUES (18, 3, 3, -1, 0.62);
+INSERT INTO wtwin VALUES (9, 2, 4, 13, -0.506);
+INSERT INTO wtwin VALUES (17, NULL, 3, 2, -0.254);
+INSERT INTO wtwin VALUES (8, 3, 3, 10, 0.329);
+INSERT INTO wtwin VALUES (1, 3, 3, NULL, -0.076);
+INSERT INTO wtwin VALUES (12, 1.0, 1, 15, 0.951);
+INSERT INTO wtwin VALUES (2, 2, 1, 13, 0.972);
+INSERT INTO wtwin VALUES (6, 1.0, 4, 13, 0.906);
+INSERT INTO wtwin VALUES (5, 2, 3, 19, -0.99);
+INSERT INTO wtwin VALUES (3, 1.00, 3, 14, 0.858);
+INSERT INTO wtwin VALUES (4, 1, 2, -5, -0.655);
+INSERT INTO wtwin VALUES (11, 1.0, 2, 6, -0.629);
+INSERT INTO wtwin VALUES (10, 3, 2, 11, -0.398);
+INSERT INTO wtwin VALUES (15, NULL, 3, 1, -0.021);
+INSERT INTO wtwin VALUES (14, 1.0, 3, 15, 0.866);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f NULLS LAST) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f NULLS LAST) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE scale(wtwin.p) = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE scale(wtwin.p) = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f NULLS LAST) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE scale(wtwin.p) = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +67s
+window: LEAD(wtwin.o, 1) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid)
+filter: length(wtwin.p::text) % 2 = 0
+Q     -> 8 rows: [276173861, tid:(0,11), 2] [276173861, tid:(0,13), 4] [276173861, tid:(0,15), 2] [276173861, tid:(0,16), 4] [276173861, tid:(0,19), NULL] [276173861, tid:(0,5), 4] [276173861, tid:(0,7), 4] [276173861, tid:(0,9), 3]
+truth -> 8 rows: [276173861, tid:(0,11), 2] [276173861, tid:(0,13), 4] [276173861, tid:(0,15), 2] [276173861, tid:(0,16), 3] [276173861, tid:(0,19), NULL] [276173861, tid:(0,5), 4] [276173861, tid:(0,7), 4] [276173861, tid:(0,9), 3]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (9, NULL, 3, 15, 0.1);
+INSERT INTO wtwin VALUES (1, '0'::float8, 4, -5, -0.909);
+INSERT INTO wtwin VALUES (7, '0'::float8, 3, 2, 0.813);
+INSERT INTO wtwin VALUES (20, NULL, 4, 13, 0.008);
+INSERT INTO wtwin VALUES (6, '-0'::float8, 2, 2, 0.594);
+INSERT INTO wtwin VALUES (13, NULL, 1, 8, 0.676);
+INSERT INTO wtwin VALUES (19, '-0'::float8, 4, 11, -0.004);
+INSERT INTO wtwin VALUES (17, 1, 3, 5, 0.435);
+INSERT INTO wtwin VALUES (15, '-0'::float8, 4, 8, -0.191);
+INSERT INTO wtwin VALUES (8, NULL, 1, -1, -0.61);
+INSERT INTO wtwin VALUES (2, '-0'::float8, 3, 12, 0.716);
+INSERT INTO wtwin VALUES (10, NULL, 3, NULL, 0.89);
+INSERT INTO wtwin VALUES (5, '-0'::float8, 2, 2, -0.853);
+INSERT INTO wtwin VALUES (18, NULL, 1, 4, 0.719);
+INSERT INTO wtwin VALUES (12, '-0'::float8, 4, 16, -0.994);
+INSERT INTO wtwin VALUES (11, '-0'::float8, 2, 1, -0.421);
+INSERT INTO wtwin VALUES (14, '0'::float8, 3, 3, 0.318);
+INSERT INTO wtwin VALUES (16, 1, 1, -5, 0.489);
+INSERT INTO wtwin VALUES (3, '-0'::float8, 4, 5, -0.494);
+INSERT INTO wtwin VALUES (4, 2, 1, 3, -0.452);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, LEAD(wtwin.o, 1) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, LEAD(wtwin.o, 1) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE length(wtwin.p::text) % 2 = 0;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, LEAD(wtwin.o, 1) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE length(wtwin.p::text) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, LEAD(wtwin.o, 1) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.tableoid, wtwin.ctid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE length(wtwin.p::text) % 2 = 0;
+
+==== postgres FENCE | designed table / value-distinguishing filter on the partition column | +67s
+window: DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC)
+filter: wtwin.p::text LIKE '-%'
+Q     -> 5 rows: [276174145, tid:(0,1), 4] [276174145, tid:(0,11), 2] [276174145, tid:(0,16), 3] [276174145, tid:(0,3), 5] [276174145, tid:(0,8), 1]
+truth -> 5 rows: [276174145, tid:(0,1), 5] [276174145, tid:(0,11), 2] [276174145, tid:(0,16), 3] [276174145, tid:(0,3), 10] [276174145, tid:(0,8), 1]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id int PRIMARY KEY, p float8, o int, v int, f float8);
+INSERT INTO wtwin VALUES (15, '-0'::float8, 2, 5, 0.217);
+INSERT INTO wtwin VALUES (6, 2, 2, 2, 0.338);
+INSERT INTO wtwin VALUES (1, '-0'::float8, 2, -3, -0.832);
+INSERT INTO wtwin VALUES (11, 1, 3, 0, -0.569);
+INSERT INTO wtwin VALUES (5, '0'::float8, 4, 16, 0.209);
+INSERT INTO wtwin VALUES (4, 1, 4, 9, -0.739);
+INSERT INTO wtwin VALUES (16, 2, 2, 7, -0.86);
+INSERT INTO wtwin VALUES (12, '-0'::float8, 3, 6, 0.977);
+INSERT INTO wtwin VALUES (7, NULL, 3, 3, 0.279);
+INSERT INTO wtwin VALUES (10, '0'::float8, 2, 2, -0.336);
+INSERT INTO wtwin VALUES (18, '-0'::float8, 4, -4, 0.853);
+INSERT INTO wtwin VALUES (13, '0'::float8, 3, 19, 0.551);
+INSERT INTO wtwin VALUES (17, 1, 2, -5, -0.38);
+INSERT INTO wtwin VALUES (3, '0'::float8, 1, -2, -0.078);
+INSERT INTO wtwin VALUES (2, NULL, 4, 8, -0.907);
+INSERT INTO wtwin VALUES (14, '-0'::float8, 2, -4, 0.721);
+INSERT INTO wtwin VALUES (9, 1, 4, NULL, 0.138);
+INSERT INTO wtwin VALUES (8, '0'::float8, 2, 10, -0.107);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE wtwin.p::text LIKE '-%';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN wtwin ON wtwin.tableoid IS NOT DISTINCT FROM wfence.wk0 AND wtwin.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE wtwin.p::text LIKE '-%';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM wtwin WHERE wtwin.p::text LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.wk1, wtwin.w FROM (SELECT wtwin.tableoid AS wk0, wtwin.ctid AS wk1, wtwin.*, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE wtwin.p::text LIKE '-%';
+
+==== postgres FENCE | SQLancer table / value-distinguishing filter on the partition column | +47688s
+window: SUM(t0.c1) OVER (PARTITION BY t0.c0)
+filter: length(t0.c0::text) % 2 = 0
+Q     -> 13 rows: [321659144, tid:(0,10), 0.76767194] [321659144, tid:(0,11), -2.0050223E9] [321659144, tid:(0,13), -2.0050223E9] [321659144, tid:(0,14), -2.0050223E9] [321659144, tid:(0,15), -2.0050223E9] [321659144, tid:(0,16), -2.0050223E9] [321659144, tid:(0,3), -2.0050223E9] [321659144, tid:(0,4), -2.0050223E9] [321659144, tid:(0,5), -2.0050223E9] [321659144, tid:(0,6), -2.0050223E9] [321659144, tid:(0,7), -2.0050223E9] [321659144, tid:(0,8), -2.0050223E9] ...
+truth -> 13 rows: [321659144, tid:(0,10), 0.76767194] [321659144, tid:(0,11), -2.0050225E9] [321659144, tid:(0,13), -2.0050225E9] [321659144, tid:(0,14), -2.0050225E9] [321659144, tid:(0,15), -2.0050225E9] [321659144, tid:(0,16), -2.0050225E9] [321659144, tid:(0,3), -2.0050225E9] [321659144, tid:(0,4), -2.0050225E9] [321659144, tid:(0,5), -2.0050225E9] [321659144, tid:(0,6), -2.0050225E9] [321659144, tid:(0,7), -2.0050225E9] [321659144, tid:(0,8), -2.0050225E9] ...
+same rows, 12 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.tableoid AS wk0, t0.ctid AS wk1, SUM(t0.c1) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE inet_same_family('197.110.30.254', '109.45.30.113');
+SELECT t0.wk0, t0.wk1, t0.w FROM (SELECT t0.tableoid AS wk0, t0.ctid AS wk1, t0.*, SUM(t0.c1) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE inet_same_family('197.110.30.254', '109.45.30.113')) AS t0 WHERE length(t0.c0::text) % 2 = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN t0 ON t0.tableoid IS NOT DISTINCT FROM wfence.wk0 AND t0.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE length(t0.c0::text) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.wk1, t0.w FROM (SELECT t0.tableoid AS wk0, t0.ctid AS wk1, t0.*, SUM(t0.c1) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE inet_same_family('197.110.30.254', '109.45.30.113')) AS t0 WHERE length(t0.c0::text) % 2 = 0;
+
+==== postgres FENCE | SQLancer table / value-distinguishing filter on the partition column | +55949s
+window: COUNT(t3.c0) FILTER (WHERE t3.c0 IS NOT NULL) OVER (PARTITION BY t3.c0)
+filter: t3.c0::text LIKE '-%'
+Q     -> 3 rows: [329529265, tid:(0,15), 1] [329529265, tid:(0,5), 1] [329529265, tid:(0,6), 1]
+truth -> 3 rows: [329529265, tid:(0,15), 1] [329529265, tid:(0,5), 1] [329529265, tid:(0,6), 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t3.tableoid AS wk0, t3.ctid AS wk1, COUNT(t3.c0) FILTER (WHERE t3.c0 IS NOT NULL) OVER (PARTITION BY t3.c0) AS w FROM t3 WHERE 1=1;
+SELECT t3.wk0, t3.wk1, t3.w FROM (SELECT t3.tableoid AS wk0, t3.ctid AS wk1, t3.*, COUNT(t3.c0) FILTER (WHERE t3.c0 IS NOT NULL) OVER (PARTITION BY t3.c0) AS w FROM t3 WHERE 1=1) AS t3 WHERE t3.c0::text LIKE '-%';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN t3 ON t3.tableoid IS NOT DISTINCT FROM wfence.wk0 AND t3.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE t3.c0::text LIKE '-%';
+WITH t3 AS MATERIALIZED (SELECT t3.tableoid AS wk0, t3.ctid AS wk1, t3.*, COUNT(t3.c0) FILTER (WHERE t3.c0 IS NOT NULL) OVER (PARTITION BY t3.c0) AS w FROM t3 WHERE 1=1) SELECT t3.wk0, t3.wk1, t3.w FROM t3 WHERE t3.c0::text LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT t3.wk0, t3.wk1, t3.w FROM (SELECT t3.tableoid AS wk0, t3.ctid AS wk1, t3.*, COUNT(t3.c0) FILTER (WHERE t3.c0 IS NOT NULL) OVER (PARTITION BY t3.c0) AS w FROM t3 WHERE 1=1) AS t3 WHERE t3.c0::text LIKE '-%';
+
+==== postgres FENCE | SQLancer table / value-distinguishing filter on the partition column | +55949s
+window: COUNT(*) OVER (PARTITION BY t3.c0 ORDER BY t3.c0 GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+filter: t3.c0::text LIKE '-%'
+Q     -> 3 rows: [329529265, tid:(0,15), 1] [329529265, tid:(0,5), 1] [329529265, tid:(0,6), 1]
+truth -> 3 rows: [329529265, tid:(0,15), 1] [329529265, tid:(0,5), 1] [329529265, tid:(0,6), 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t3.tableoid AS wk0, t3.ctid AS wk1, COUNT(*) OVER (PARTITION BY t3.c0 ORDER BY t3.c0 GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS w FROM t3 WHERE 1=1;
+SELECT t3.wk0, t3.wk1, t3.w FROM (SELECT t3.tableoid AS wk0, t3.ctid AS wk1, t3.*, COUNT(*) OVER (PARTITION BY t3.c0 ORDER BY t3.c0 GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS w FROM t3 WHERE 1=1) AS t3 WHERE t3.c0::text LIKE '-%';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN t3 ON t3.tableoid IS NOT DISTINCT FROM wfence.wk0 AND t3.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE t3.c0::text LIKE '-%';
+WITH t3 AS MATERIALIZED (SELECT t3.tableoid AS wk0, t3.ctid AS wk1, t3.*, COUNT(*) OVER (PARTITION BY t3.c0 ORDER BY t3.c0 GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS w FROM t3 WHERE 1=1) SELECT t3.wk0, t3.wk1, t3.w FROM t3 WHERE t3.c0::text LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT t3.wk0, t3.wk1, t3.w FROM (SELECT t3.tableoid AS wk0, t3.ctid AS wk1, t3.*, COUNT(*) OVER (PARTITION BY t3.c0 ORDER BY t3.c0 GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS w FROM t3 WHERE 1=1) AS t3 WHERE t3.c0::text LIKE '-%';
+
+==== postgres FENCE | SQLancer table / value-distinguishing filter on the partition column | +55949s
+window: COUNT(t3.c0) OVER (PARTITION BY t3.c0 ORDER BY t3.c0)
+filter: length(t3.c0::text) % 2 = 0
+Q     -> 9 rows: [329529265, tid:(0,13), 1] [329529265, tid:(0,15), 1] [329529265, tid:(0,18), 1] [329529265, tid:(0,2), 1] [329529265, tid:(0,4), 1] [329529265, tid:(0,5), 1] [329529265, tid:(0,6), 1] [329529265, tid:(0,7), 1] [329529265, tid:(0,9), 1]
+truth -> 9 rows: [329529265, tid:(0,13), 1] [329529265, tid:(0,15), 1] [329529265, tid:(0,18), 1] [329529265, tid:(0,2), 1] [329529265, tid:(0,4), 1] [329529265, tid:(0,5), 1] [329529265, tid:(0,6), 2] [329529265, tid:(0,7), 1] [329529265, tid:(0,9), 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t3.tableoid AS wk0, t3.ctid AS wk1, COUNT(t3.c0) OVER (PARTITION BY t3.c0 ORDER BY t3.c0) AS w FROM t3 WHERE 1=1;
+SELECT t3.wk0, t3.wk1, t3.w FROM (SELECT t3.tableoid AS wk0, t3.ctid AS wk1, t3.*, COUNT(t3.c0) OVER (PARTITION BY t3.c0 ORDER BY t3.c0) AS w FROM t3 WHERE 1=1) AS t3 WHERE length(t3.c0::text) % 2 = 0;
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN t3 ON t3.tableoid IS NOT DISTINCT FROM wfence.wk0 AND t3.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE length(t3.c0::text) % 2 = 0;
+DROP TABLE IF EXISTS wfence;
+SELECT t3.wk0, t3.wk1, t3.w FROM (SELECT t3.tableoid AS wk0, t3.ctid AS wk1, t3.*, COUNT(t3.c0) OVER (PARTITION BY t3.c0 ORDER BY t3.c0) AS w FROM t3 WHERE 1=1) AS t3 WHERE length(t3.c0::text) % 2 = 0;
+
+==== postgres FENCE | SQLancer table / value-distinguishing filter on the partition column | +55949s
+window: LAG(t3.c0, 1) OVER (PARTITION BY t3.c0 ORDER BY t3.c0, t3.tableoid, t3.ctid)
+filter: t3.c0::text LIKE '-%'
+Q     -> 3 rows: [329529265, tid:(0,15), NULL] [329529265, tid:(0,5), NULL] [329529265, tid:(0,6), NULL]
+truth -> 3 rows: [329529265, tid:(0,15), NULL] [329529265, tid:(0,5), NULL] [329529265, tid:(0,6), 0.0]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t3.tableoid AS wk0, t3.ctid AS wk1, LAG(t3.c0, 1) OVER (PARTITION BY t3.c0 ORDER BY t3.c0, t3.tableoid, t3.ctid) AS w FROM t3 WHERE 1=1;
+SELECT t3.wk0, t3.wk1, t3.w FROM (SELECT t3.tableoid AS wk0, t3.ctid AS wk1, t3.*, LAG(t3.c0, 1) OVER (PARTITION BY t3.c0 ORDER BY t3.c0, t3.tableoid, t3.ctid) AS w FROM t3 WHERE 1=1) AS t3 WHERE t3.c0::text LIKE '-%';
+SELECT wfence.wk0, wfence.wk1, wfence.w FROM wfence JOIN t3 ON t3.tableoid IS NOT DISTINCT FROM wfence.wk0 AND t3.ctid IS NOT DISTINCT FROM wfence.wk1 WHERE t3.c0::text LIKE '-%';
+WITH t3 AS MATERIALIZED (SELECT t3.tableoid AS wk0, t3.ctid AS wk1, t3.*, LAG(t3.c0, 1) OVER (PARTITION BY t3.c0 ORDER BY t3.c0, t3.tableoid, t3.ctid) AS w FROM t3 WHERE 1=1) SELECT t3.wk0, t3.wk1, t3.w FROM t3 WHERE t3.c0::text LIKE '-%';
+DROP TABLE IF EXISTS wfence;
+SELECT t3.wk0, t3.wk1, t3.w FROM (SELECT t3.tableoid AS wk0, t3.ctid AS wk1, t3.*, LAG(t3.c0, 1) OVER (PARTITION BY t3.c0 ORDER BY t3.c0, t3.tableoid, t3.ctid) AS w FROM t3 WHERE 1=1) AS t3 WHERE t3.c0::text LIKE '-%';
+

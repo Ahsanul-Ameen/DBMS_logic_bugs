@@ -1,0 +1,12 @@
+
+==== window oracle summary (36326 s) ====
+53551200  sqlite3 PEER | attempted
+19805675  sqlite3 PEER | compared
+  161704  sqlite3 PEER | ignored (both sides fail)
+      21  sqlite3 PEER | ignored (expected error on one side)
+16085343  sqlite3 PEER | per-row result also equal
+ 3720332  sqlite3 PEER | per-row result differs (ties)
+ 4964148  sqlite3 PEER | rows 0
+ 1783502  sqlite3 PEER | rows 1
+ 7553377  sqlite3 PEER | rows 10+
+ 5504648  sqlite3 PEER | rows 2-9

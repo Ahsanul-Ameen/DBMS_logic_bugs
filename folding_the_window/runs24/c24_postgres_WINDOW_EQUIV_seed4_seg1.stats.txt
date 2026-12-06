@@ -1,0 +1,33 @@
+
+==== window oracle summary (76680 s) ====
+ 1631301  postgres EQUIV | attempted
+   51692  postgres EQUIV | checked: 3-row SUM = 2 preceding rows + current row
+   51564  postgres EQUIV | checked: AVG = SUM / COUNT
+   51789  postgres EQUIV | checked: COUNT(*) = SUM(1)
+   51781  postgres EQUIV | checked: CUME_DIST = running COUNT / n
+   51199  postgres EQUIV | checked: FILTER = CASE inside the aggregate
+   51652  postgres EQUIV | checked: FIRST_VALUE = LAST_VALUE in reverse order
+   51398  postgres EQUIV | checked: LAG = MAX over the previous row
+   52143  postgres EQUIV | checked: LEAD(v, 2) = MIN over the row 2 ahead
+   51755  postgres EQUIV | checked: MAX = -MIN(-v)
+   51717  postgres EQUIV | checked: NTH_VALUE(v, 1) = FIRST_VALUE
+   51725  postgres EQUIV | checked: PARTITION BY a = PARTITION BY a, a
+   51461  postgres EQUIV | checked: PARTITION BY a = PARTITION BY a, a beside PARTITION BY a, b
+   51743  postgres EQUIV | checked: PERCENT_RANK = (RANK - 1) / (n - 1)
+   51803  postgres EQUIV | checked: RANK = running COUNT - peers + 1
+   51699  postgres EQUIV | checked: ROW_NUMBER = running COUNT
+   51738  postgres EQUIV | checked: ROW_NUMBER forward + backward = n + 1
+   51903  postgres EQUIV | checked: default frame = GROUPS up to the current group
+   51851  postgres EQUIV | checked: empty frame: COUNT = 0
+   51898  postgres EQUIV | checked: inline window = named window
+   51653  postgres EQUIV | checked: partition SUM = SUM over the full ROWS frame
+   51783  postgres EQUIV | checked: partition SUM = running SUM + SUM of the following rows
+   51538  postgres EQUIV | checked: running SUM: RANGE = ROWS when the order is unique
+   51784  postgres EQUIV | checked: single-row frame = the row's own value
+ 1189269  postgres EQUIV | compared
+  149667  postgres EQUIV | ignored (both sides fail)
+  137264  postgres EQUIV | ignored (query error)
+  215755  postgres EQUIV | rows 0
+  243536  postgres EQUIV | rows 1
+  145875  postgres EQUIV | rows 10+
+  584103  postgres EQUIV | rows 2-9

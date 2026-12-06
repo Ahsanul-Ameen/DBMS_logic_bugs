@@ -1,0 +1,5 @@
+
+==== window oracle summary (230 s) ====
+    2200  postgres SELFJOIN | attempted
+    2000  postgres SELFJOIN | compared
+exit code 0, 265 s

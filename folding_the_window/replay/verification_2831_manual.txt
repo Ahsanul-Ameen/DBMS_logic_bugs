@@ -1,0 +1,10 @@
+﻿--- DuckDB 0.3.1
+oracle,rows_where_left_differs_from_right
+equivalence,8
+oracle,rows_where_window_differs_from_group_by
+folding,8
+--- DuckDB 1.1.3
+oracle,rows_where_left_differs_from_right
+equivalence,0
+oracle,rows_where_window_differs_from_group_by
+folding,0

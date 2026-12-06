@@ -1,0 +1,11 @@
+
+==== window oracle summary (673 s) ====
+    4272  postgres FOLD | attempted
+    2000  postgres FOLD | compared
+     302  postgres FOLD | helper rows 0
+     599  postgres FOLD | helper rows 1
+     246  postgres FOLD | helper rows 10+
+     853  postgres FOLD | helper rows 2-9
+     502  postgres FOLD | ignored (error in setup query)
+       9  postgres FOLD | side query failed
+exit code 0, 715 s

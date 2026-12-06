@@ -1,0 +1,34 @@
+
+==== window oracle summary (13503 s) ====
+20007500  sqlite3 EQUIV | attempted
+  323003  sqlite3 EQUIV | checked: 3-row SUM = 2 preceding rows + current row
+  321737  sqlite3 EQUIV | checked: AVG = SUM / COUNT
+  322001  sqlite3 EQUIV | checked: COUNT(*) = SUM(1)
+  322005  sqlite3 EQUIV | checked: CUME_DIST = running COUNT / n
+  321104  sqlite3 EQUIV | checked: FILTER = CASE inside the aggregate
+  322486  sqlite3 EQUIV | checked: FIRST_VALUE = LAST_VALUE in reverse order
+  322077  sqlite3 EQUIV | checked: LAG = MAX over the previous row
+  321724  sqlite3 EQUIV | checked: LEAD(v, 2) = MIN over the row 2 ahead
+  322611  sqlite3 EQUIV | checked: MAX = -MIN(-v)
+  321842  sqlite3 EQUIV | checked: NTH_VALUE(v, 1) = FIRST_VALUE
+  322792  sqlite3 EQUIV | checked: PARTITION BY a = PARTITION BY a, a
+  322138  sqlite3 EQUIV | checked: PARTITION BY a = PARTITION BY a, a beside PARTITION BY a, b
+  321394  sqlite3 EQUIV | checked: PERCENT_RANK = (RANK - 1) / (n - 1)
+  322256  sqlite3 EQUIV | checked: RANK = running COUNT - peers + 1
+  321585  sqlite3 EQUIV | checked: ROW_NUMBER = running COUNT
+  321844  sqlite3 EQUIV | checked: ROW_NUMBER forward + backward = n + 1
+  321509  sqlite3 EQUIV | checked: default frame = GROUPS up to the current group
+  321812  sqlite3 EQUIV | checked: empty frame: COUNT = 0
+  321918  sqlite3 EQUIV | checked: inline window = named window
+  321530  sqlite3 EQUIV | checked: partition SUM = SUM over the full ROWS frame
+  322520  sqlite3 EQUIV | checked: partition SUM = running SUM + SUM of the following rows
+  322686  sqlite3 EQUIV | checked: running SUM: RANGE = ROWS when the order is unique
+  322271  sqlite3 EQUIV | checked: single-row frame = the row's own value
+ 7406845  sqlite3 EQUIV | compared
+   31114  sqlite3 EQUIV | ignored (both sides fail)
+       1  sqlite3 EQUIV | ignored (expected error on one side)
+   29040  sqlite3 EQUIV | ignored (query error)
+ 1854228  sqlite3 EQUIV | rows 0
+  665435  sqlite3 EQUIV | rows 1
+ 2833803  sqlite3 EQUIV | rows 10+
+ 2053379  sqlite3 EQUIV | rows 2-9

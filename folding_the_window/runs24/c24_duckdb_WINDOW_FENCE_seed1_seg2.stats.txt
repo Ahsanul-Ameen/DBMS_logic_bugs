@@ -1,0 +1,22 @@
+
+==== window oracle summary (35789 s) ====
+   25028  duckdb FENCE | MATERIALIZED CTE DIFFERS from the real table
+  231524  duckdb FENCE | MATERIALIZED CTE agrees with the real table
+       7  duckdb FENCE | MISMATCH | SQLancer table / value-distinguishing filter on the partition column
+   36135  duckdb FENCE | MISMATCH | designed table / value-distinguishing filter on the partition column
+ 1074806  duckdb FENCE | attempted
+   73520  duckdb FENCE | checked: SQLancer table / filter on the window value
+   56268  duckdb FENCE | checked: SQLancer table / random predicate on the table's columns
+   77145  duckdb FENCE | checked: SQLancer table / value-distinguishing filter on the partition column
+   66273  duckdb FENCE | checked: designed table / filter on the window value
+  240112  duckdb FENCE | checked: designed table / value-distinguishing filter on the partition column
+  513318  duckdb FENCE | compared
+  142608  duckdb FENCE | ignored (both sides fail)
+  238722  duckdb FENCE | ignored (error in setup query)
+   44432  duckdb FENCE | ignored (expected error on one side)
+  213154  duckdb FENCE | truth rows 0
+   50717  duckdb FENCE | truth rows 1
+   72586  duckdb FENCE | truth rows 10+
+  176861  duckdb FENCE | truth rows 2-9
+    7859  duckdb FENCE | FIRST SEEN | SQLancer table / value-distinguishing filter on the partition column
+       0  duckdb FENCE | FIRST SEEN | designed table / value-distinguishing filter on the partition column

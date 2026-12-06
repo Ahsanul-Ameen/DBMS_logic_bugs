@@ -1,0 +1,2133 @@
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.p, wtwin.rowid)
+filter: typeof(wtwin.p) = 'real'
+Q     -> 6 rows: [2, 1] [3, 1] [7, 2] [11, 3] [12, 1] [15, 2]
+truth -> 6 rows: [2, 1] [3, 1] [7, 3] [11, 6] [12, 2] [15, 3]
+same rows, 4 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (12, 2.0, 4, 13, 0.741);
+INSERT INTO wtwin VALUES (8, 1, 3, 14, -0.552);
+INSERT INTO wtwin VALUES (10, 1, 1, 4, 0.002);
+INSERT INTO wtwin VALUES (1, NULL, 2, -4, -0.279);
+INSERT INTO wtwin VALUES (4, 2, 2, 4, -0.733);
+INSERT INTO wtwin VALUES (2, 1.0, 3, 16, 0.869);
+INSERT INTO wtwin VALUES (14, 3, 1, 2, 0.438);
+INSERT INTO wtwin VALUES (6, NULL, 4, 18, 0.632);
+INSERT INTO wtwin VALUES (16, 1, 4, 15, 0.501);
+INSERT INTO wtwin VALUES (17, 1, 4, 18, 0.979);
+INSERT INTO wtwin VALUES (9, NULL, 1, NULL, -0.796);
+INSERT INTO wtwin VALUES (18, 1, 4, 8, 0.391);
+INSERT INTO wtwin VALUES (15, 2.0, 1, -3, 0.42);
+INSERT INTO wtwin VALUES (13, 3, 3, 14, -0.746);
+INSERT INTO wtwin VALUES (7, 1.0, 2, 5, 0.323);
+INSERT INTO wtwin VALUES (5, 1, 1, 3, 0.462);
+INSERT INTO wtwin VALUES (11, 1.0, 3, 9, 0.91);
+INSERT INTO wtwin VALUES (3, 3.0, 2, NULL, 0.705);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.p, wtwin.rowid) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.p, wtwin.rowid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.p, wtwin.rowid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'real';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f, wtwin.rowid)
+filter: typeof(wtwin.p) = 'integer'
+Q     -> 5 rows: [5, 2] [6, 2] [7, 1] [8, 1] [13, 1]
+truth -> 5 rows: [5, 5] [6, 2] [7, 1] [8, 1] [13, 2]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (8, 3, 2, 17, 0.395);
+INSERT INTO wtwin VALUES (11, 1.0, 3, -4, 0.786);
+INSERT INTO wtwin VALUES (2, 2.0, 1, 10, 0.709);
+INSERT INTO wtwin VALUES (1, 2.0, 3, 3, -0.664);
+INSERT INTO wtwin VALUES (13, 2, 4, 2, -0.205);
+INSERT INTO wtwin VALUES (6, 3, 4, 0, 0.626);
+INSERT INTO wtwin VALUES (3, 1.0, 2, -5, 0.746);
+INSERT INTO wtwin VALUES (10, NULL, 3, 11, 0.886);
+INSERT INTO wtwin VALUES (9, 1.0, 4, 19, 0.899);
+INSERT INTO wtwin VALUES (12, 2.0, 3, NULL, 0.118);
+INSERT INTO wtwin VALUES (7, 1, 4, 10, -0.231);
+INSERT INTO wtwin VALUES (14, NULL, 4, 12, 0.567);
+INSERT INTO wtwin VALUES (4, 1.0, 4, 18, 0.021);
+INSERT INTO wtwin VALUES (5, 2, 2, 6, 0.842);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f, wtwin.rowid) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f, wtwin.rowid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f, wtwin.rowid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: SUM(wtwin.id) FILTER (WHERE wtwin.f IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p, wtwin.rowid ROWS BETWEEN 2 PRECEDING AND 2 PRECEDING EXCLUDE TIES)
+filter: typeof(wtwin.p) = 'integer'
+Q     -> 5 rows: [1, NULL] [3, NULL] [5, NULL] [10, NULL] [11, 1]
+truth -> 5 rows: [1, NULL] [3, NULL] [5, NULL] [10, 2] [11, 3]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (5, 3, 4, NULL, -0.212);
+INSERT INTO wtwin VALUES (1, 1, 1, NULL, -0.974);
+INSERT INTO wtwin VALUES (2, 2.0, 1, 4, -0.901);
+INSERT INTO wtwin VALUES (3, 1, 2, 13, 0.927);
+INSERT INTO wtwin VALUES (13, 3.0, 1, -5, -0.322);
+INSERT INTO wtwin VALUES (9, 1.0, 1, -1, 0.512);
+INSERT INTO wtwin VALUES (12, 1.0, 2, NULL, 0.153);
+INSERT INTO wtwin VALUES (8, 2.0, 3, -5, -0.983);
+INSERT INTO wtwin VALUES (6, NULL, 2, 1, -0.783);
+INSERT INTO wtwin VALUES (10, 2, 4, 7, 0.461);
+INSERT INTO wtwin VALUES (11, 1, 1, 9, 0.431);
+INSERT INTO wtwin VALUES (7, NULL, 2, 9, 0.397);
+INSERT INTO wtwin VALUES (4, 3.0, 2, 7, -0.857);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, SUM(wtwin.id) FILTER (WHERE wtwin.f IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p, wtwin.rowid ROWS BETWEEN 2 PRECEDING AND 2 PRECEDING EXCLUDE TIES) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.id) FILTER (WHERE wtwin.f IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p, wtwin.rowid ROWS BETWEEN 2 PRECEDING AND 2 PRECEDING EXCLUDE TIES) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'integer';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.id) FILTER (WHERE wtwin.f IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p, wtwin.rowid ROWS BETWEEN 2 PRECEDING AND 2 PRECEDING EXCLUDE TIES) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE typeof(wtwin.p) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.id) FILTER (WHERE wtwin.f IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p, wtwin.rowid ROWS BETWEEN 2 PRECEDING AND 2 PRECEDING EXCLUDE TIES) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: COUNT(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC, wtwin.f DESC)
+filter: (quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))) AND {W} IS NOT NULL
+Q     -> 7 rows: [2, 3] [4, 2] [5, 2] [7, 1] [12, 1] [15, 1] [18, 1]
+truth -> 7 rows: [2, 4] [4, 3] [5, 2] [7, 1] [12, 1] [15, 3] [18, 1]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (14, 3.0, 1, -5, -0.938);
+INSERT INTO wtwin VALUES (5, NULL, 4, NULL, 0.328);
+INSERT INTO wtwin VALUES (3, 1.0, 2, 3, -0.412);
+INSERT INTO wtwin VALUES (11, 1.0, 2, 5, 0.444);
+INSERT INTO wtwin VALUES (6, 3.0, 3, 17, -0.163);
+INSERT INTO wtwin VALUES (10, 1.0, 4, 17, -0.103);
+INSERT INTO wtwin VALUES (17, 2, 2, 7, -0.796);
+INSERT INTO wtwin VALUES (2, 1, 4, -5, -0.949);
+INSERT INTO wtwin VALUES (12, 1, 1, -4, 0.086);
+INSERT INTO wtwin VALUES (9, NULL, 2, 7, -0.103);
+INSERT INTO wtwin VALUES (13, 2.0, 1, 1, 0.554);
+INSERT INTO wtwin VALUES (1, NULL, 2, NULL, 0.393);
+INSERT INTO wtwin VALUES (18, 3, 1, NULL, 0.933);
+INSERT INTO wtwin VALUES (4, 1, 4, NULL, 0.616);
+INSERT INTO wtwin VALUES (16, 2.0, 3, 7, 0.28);
+INSERT INTO wtwin VALUES (7, NULL, 3, 5, 0.688);
+INSERT INTO wtwin VALUES (15, 2, 4, 18, -0.064);
+INSERT INTO wtwin VALUES (19, 2.0, 4, 4, -0.8);
+INSERT INTO wtwin VALUES (8, 3.0, 3, NULL, -0.613);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC, wtwin.f DESC) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC, wtwin.f DESC) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE (quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))) AND wtwin.w IS NOT NULL;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE (quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))) AND wfence.w IS NOT NULL;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC, wtwin.f DESC) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE (quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))) AND wtwin.w IS NOT NULL;
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: MIN((wtwin.id COLLATE BINARY)) OVER (PARTITION BY wtwin.p)
+filter: typeof(wtwin.p) = 'integer'
+Q     -> 4 rows: [1, 1] [4, 4] [12, 4] [15, 15]
+truth -> 4 rows: [1, 1] [4, 2] [12, 2] [15, 15]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (17, 2.0, 4, 9, 0.747);
+INSERT INTO wtwin VALUES (15, 1, 4, 5, 0.432);
+INSERT INTO wtwin VALUES (4, 2, 1, 14, 0.555);
+INSERT INTO wtwin VALUES (5, NULL, 1, NULL, -0.108);
+INSERT INTO wtwin VALUES (10, 3, 2, 14, -0.751);
+INSERT INTO wtwin VALUES (7, NULL, 2, -4, 0.764);
+INSERT INTO wtwin VALUES (1, 3, 4, 18, 0.77);
+INSERT INTO wtwin VALUES (8, 2, 2, -1, -0.152);
+INSERT INTO wtwin VALUES (13, 2.0, 3, -3, -0.35);
+INSERT INTO wtwin VALUES (16, NULL, 1, 4, -0.27);
+INSERT INTO wtwin VALUES (19, 2.0, 1, 14, -0.579);
+INSERT INTO wtwin VALUES (9, 1, 2, 14, -0.88);
+INSERT INTO wtwin VALUES (11, 2.0, 1, -3, -0.236);
+INSERT INTO wtwin VALUES (18, 3, 2, -2, -0.257);
+INSERT INTO wtwin VALUES (14, 3.0, 2, NULL, 0.201);
+INSERT INTO wtwin VALUES (2, 2.0, 4, NULL, 0.719);
+INSERT INTO wtwin VALUES (12, 2, 4, 2, -0.003);
+INSERT INTO wtwin VALUES (6, 3, 2, -5, 0.303);
+INSERT INTO wtwin VALUES (3, NULL, 2, -4, -0.744);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, MIN((wtwin.id COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN((wtwin.id COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'integer';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, MIN((wtwin.id COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE typeof(wtwin.p) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN((wtwin.id COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.v NULLS FIRST)
+filter: quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))
+Q     -> 7 rows: [5, 1] [6, 3] [8, 2] [9, 2] [11, 1] [12, 1] [14, 2]
+truth -> 7 rows: [5, 2] [6, 3] [8, 2] [9, 4] [11, 2] [12, 1] [14, 3]
+same rows, 4 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (18, 1.0, 2, 13, -0.252);
+INSERT INTO wtwin VALUES (12, NULL, 3, -4, -0.913);
+INSERT INTO wtwin VALUES (14, 2, 3, 13, 0.626);
+INSERT INTO wtwin VALUES (4, 3, 2, -1, 0.669);
+INSERT INTO wtwin VALUES (7, 3.0, 4, -1, 0.954);
+INSERT INTO wtwin VALUES (15, 2.0, 2, 10, 0.412);
+INSERT INTO wtwin VALUES (19, 1.0, 3, 17, -0.237);
+INSERT INTO wtwin VALUES (6, NULL, 3, 14, -0.48);
+INSERT INTO wtwin VALUES (10, 3.0, 3, -2, 0.926);
+INSERT INTO wtwin VALUES (1, 1.0, 1, 16, -0.412);
+INSERT INTO wtwin VALUES (13, 1.0, 4, 8, 0.86);
+INSERT INTO wtwin VALUES (5, 3, 1, -2, -0.243);
+INSERT INTO wtwin VALUES (2, 3, 2, 11, -0.319);
+INSERT INTO wtwin VALUES (9, 3, 4, 13, 0.205);
+INSERT INTO wtwin VALUES (8, NULL, 4, 12, -0.61);
+INSERT INTO wtwin VALUES (11, 2, 1, 9, 0.595);
+INSERT INTO wtwin VALUES (17, NULL, 2, -5, -0.599);
+INSERT INTO wtwin VALUES (16, 3.0, 1, -5, -0.912);
+INSERT INTO wtwin VALUES (3, 2.0, 4, -1, 0.402);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.v NULLS FIRST) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.v NULLS FIRST) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.v NULLS FIRST) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.v NULLS FIRST) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC)
+filter: typeof(wtwin.p) = 'integer'
+Q     -> 10 rows: [1, 0.5] [2, 1] [3, 0.75] [4, 1] [6, 1] [7, 0] [8, 0.25] [9, 0] [10, 0] [11, 0.5]
+truth -> 10 rows: [1, 0.3333333333333333] [2, 1] [3, 0.75] [4, 1] [6, 0.6666666666666666] [7, 0] [8, 0.25] [9, 0] [10, 0] [11, 0.5]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (4, 1, 1, 18, -0.982);
+INSERT INTO wtwin VALUES (7, 1, 3, 5, 0.954);
+INSERT INTO wtwin VALUES (5, 2.0, 4, NULL, -0.906);
+INSERT INTO wtwin VALUES (10, 2, 2, 15, 0.324);
+INSERT INTO wtwin VALUES (9, 3, 4, 11, 0.84);
+INSERT INTO wtwin VALUES (8, 1, 1, NULL, 0.381);
+INSERT INTO wtwin VALUES (2, 3, 2, 8, 0.136);
+INSERT INTO wtwin VALUES (11, 1, 3, 0, -0.006);
+INSERT INTO wtwin VALUES (1, 2, 3, 7, 0.284);
+INSERT INTO wtwin VALUES (3, 1, 2, 18, -0.585);
+INSERT INTO wtwin VALUES (6, 2, 2, 15, -0.084);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'integer';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE typeof(wtwin.p) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC)
+filter: typeof(wtwin.p) = 'real'
+Q     -> 4 rows: [3, 1] [4, 1] [7, 1] [8, 0.5]
+truth -> 4 rows: [3, 1] [4, 0.5] [7, 1] [8, 0.25]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (10, NULL, 3, 5, 0.453);
+INSERT INTO wtwin VALUES (7, 1.0, 4, -2, 0.622);
+INSERT INTO wtwin VALUES (1, 3, 2, 11, -0.422);
+INSERT INTO wtwin VALUES (6, NULL, 1, 13, -0.122);
+INSERT INTO wtwin VALUES (3, 3.0, 1, 9, 0.646);
+INSERT INTO wtwin VALUES (8, 3.0, 4, 11, -0.566);
+INSERT INTO wtwin VALUES (9, 2, 2, NULL, -0.932);
+INSERT INTO wtwin VALUES (12, 3, 3, 8, -0.989);
+INSERT INTO wtwin VALUES (4, 2.0, 3, 7, -0.303);
+INSERT INTO wtwin VALUES (5, 1, 4, 5, -0.445);
+INSERT INTO wtwin VALUES (2, NULL, 4, 19, 0.236);
+INSERT INTO wtwin VALUES (11, NULL, 1, 8, 0.853);
+INSERT INTO wtwin VALUES (13, NULL, 4, -4, -0.974);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'real';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE typeof(wtwin.p) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.o DESC) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'real';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: SUM(wtwin.v) OVER (PARTITION BY wtwin.p)
+filter: quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))
+Q     -> 7 rows: [1, 5] [5, 7] [8, 11] [9, 2] [10, 7] [11, 7] [12, 11]
+truth -> 7 rows: [1, 17] [5, 7] [8, 45] [9, 1] [10, 7] [11, 7] [12, 45]
+same rows, 4 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (2, 2.0, 2, NULL, 0.275);
+INSERT INTO wtwin VALUES (9, 1, 4, 2, 0.541);
+INSERT INTO wtwin VALUES (13, 3.0, 1, 17, 0.085);
+INSERT INTO wtwin VALUES (3, 1.0, 2, -1, 0.274);
+INSERT INTO wtwin VALUES (12, 3, 3, 5, -0.489);
+INSERT INTO wtwin VALUES (10, NULL, 4, 12, 0.036);
+INSERT INTO wtwin VALUES (7, 3.0, 2, 17, -0.8);
+INSERT INTO wtwin VALUES (4, 2.0, 2, 12, 0.556);
+INSERT INTO wtwin VALUES (6, 2.0, 1, NULL, 0.157);
+INSERT INTO wtwin VALUES (5, NULL, 4, -1, -0.367);
+INSERT INTO wtwin VALUES (1, 2, 3, 5, 0.054);
+INSERT INTO wtwin VALUES (11, NULL, 4, -4, 0.764);
+INSERT INTO wtwin VALUES (8, 3, 2, 6, -0.651);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, SUM(wtwin.v) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.v) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.v) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: MIN((wtwin.o COLLATE BINARY)) OVER (PARTITION BY wtwin.p)
+filter: typeof(wtwin.p) = 'real'
+Q     -> 4 rows: [5, 4] [9, 2] [14, 2] [16, 2]
+truth -> 4 rows: [5, 1] [9, 2] [14, 2] [16, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (16, 1.0, 3, 7, 0.032);
+INSERT INTO wtwin VALUES (1, 1, 2, -2, -0.293);
+INSERT INTO wtwin VALUES (13, NULL, 2, 0, -0.229);
+INSERT INTO wtwin VALUES (11, 1.0, 4, -3, -0.309);
+INSERT INTO wtwin VALUES (12, 2, 1, 11, -0.688);
+INSERT INTO wtwin VALUES (4, 2.0, 4, -1, -0.125);
+INSERT INTO wtwin VALUES (14, 1.0, 4, 16, -0.372);
+INSERT INTO wtwin VALUES (6, 2, 3, -4, -0.639);
+INSERT INTO wtwin VALUES (5, 2.0, 4, 8, -0.775);
+INSERT INTO wtwin VALUES (9, 1.0, 2, 5, 0.03);
+INSERT INTO wtwin VALUES (2, 2, 4, 17, 0.034);
+INSERT INTO wtwin VALUES (15, NULL, 2, 18, -0.727);
+INSERT INTO wtwin VALUES (10, 3, 2, 7, 0.082);
+INSERT INTO wtwin VALUES (8, 3, 2, 11, -0.606);
+INSERT INTO wtwin VALUES (7, 1.0, 1, NULL, -0.909);
+INSERT INTO wtwin VALUES (3, 2, 1, 14, -0.998);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, MIN((wtwin.o COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN((wtwin.o COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE typeof(wtwin.p) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN((wtwin.o COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE typeof(wtwin.p) = 'real';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: AVG(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f)
+filter: (CAST(wtwin.p AS TEXT) LIKE '%.0') AND {W} IS NOT NULL
+Q     -> 4 rows: [1, 3.5] [5, 3] [7, 3] [12, 1]
+truth -> 4 rows: [1, 2.8] [5, 2.6666666666666665] [7, 2.3333333333333335] [12, 1.6666666666666667]
+same rows, 4 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (12, 3.0, 1, 14, 0.157);
+INSERT INTO wtwin VALUES (13, 3, 2, NULL, -0.758);
+INSERT INTO wtwin VALUES (3, NULL, 1, 6, -0.528);
+INSERT INTO wtwin VALUES (8, 1, 1, 5, 0.561);
+INSERT INTO wtwin VALUES (10, 1, 2, 9, 0.574);
+INSERT INTO wtwin VALUES (2, 3, 2, 12, -0.573);
+INSERT INTO wtwin VALUES (6, NULL, 4, 12, 0.284);
+INSERT INTO wtwin VALUES (1, 2.0, 4, 7, 0.823);
+INSERT INTO wtwin VALUES (5, 2.0, 2, 10, 0.957);
+INSERT INTO wtwin VALUES (14, 2, 3, 18, -0.45);
+INSERT INTO wtwin VALUES (7, 2.0, 3, -1, 0.455);
+INSERT INTO wtwin VALUES (11, 1, 2, 9, 0.272);
+INSERT INTO wtwin VALUES (9, 2, 1, 13, 0.101);
+INSERT INTO wtwin VALUES (4, 2, 3, 5, 0.511);
+INSERT INTO wtwin VALUES (15, 1, 2, NULL, -0.366);
+INSERT INTO wtwin VALUES (16, NULL, 4, -5, -0.954);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, AVG(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, AVG(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE (CAST(wtwin.p AS TEXT) LIKE '%.0') AND wtwin.w IS NOT NULL;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE (CAST(wtwin.p AS TEXT) LIKE '%.0') AND wfence.w IS NOT NULL;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, AVG(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE (CAST(wtwin.p AS TEXT) LIKE '%.0') AND wtwin.w IS NOT NULL;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, AVG(wtwin.o) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE (CAST(wtwin.p AS TEXT) LIKE '%.0') AND wtwin.w IS NOT NULL;
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id)
+filter: typeof(wtwin.p) = 'real'
+Q     -> 4 rows: [1, 0.5] [2, 0.5] [5, 1] [7, 1]
+truth -> 4 rows: [1, 0.25] [2, 0.5] [5, 1] [7, 0.75]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (4, 3, 4, 18, -0.074);
+INSERT INTO wtwin VALUES (5, 1.0, 1, 2, 0.444);
+INSERT INTO wtwin VALUES (3, NULL, 3, -1, 0.996);
+INSERT INTO wtwin VALUES (2, 1.0, 3, 0, 0.29);
+INSERT INTO wtwin VALUES (8, 3, 1, 14, -0.983);
+INSERT INTO wtwin VALUES (1, 3.0, 4, 6, 0.061);
+INSERT INTO wtwin VALUES (6, 2, 2, 0, 0.08);
+INSERT INTO wtwin VALUES (7, 3.0, 2, 13, 0.443);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'real';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE typeof(wtwin.p) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'real';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: COUNT(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v)
+filter: typeof(wtwin.p) = 'real'
+Q     -> 3 rows: [1, 2] [6, 1] [7, 1]
+truth -> 3 rows: [1, 3] [6, 3] [7, 2]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (5, 3, 3, 13, -0.865);
+INSERT INTO wtwin VALUES (6, 3.0, 1, 18, 0.885);
+INSERT INTO wtwin VALUES (3, 3, 1, NULL, -0.795);
+INSERT INTO wtwin VALUES (7, 1.0, 1, 9, -0.097);
+INSERT INTO wtwin VALUES (4, NULL, 4, -5, 0.088);
+INSERT INTO wtwin VALUES (2, 1, 3, -2, 0.802);
+INSERT INTO wtwin VALUES (1, 1.0, 1, 10, 0.788);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE typeof(wtwin.p) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE typeof(wtwin.p) = 'real';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC RANGE BETWEEN CURRENT ROW AND 1 FOLLOWING)
+filter: typeof(wtwin.p) = 'integer'
+Q     -> 6 rows: [6, 1] [8, 1] [9, 1] [10, 1] [13, 1] [14, 1]
+truth -> 6 rows: [6, 2] [8, 1] [9, 1] [10, 1] [13, 1] [14, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (4, NULL, 4, 6, -0.209);
+INSERT INTO wtwin VALUES (12, NULL, 2, 5, 0.645);
+INSERT INTO wtwin VALUES (9, 2, 2, 7, -0.7);
+INSERT INTO wtwin VALUES (7, 3.0, 4, -2, -0.499);
+INSERT INTO wtwin VALUES (5, 3.0, 4, -5, 0.808);
+INSERT INTO wtwin VALUES (10, 1, 4, 6, -0.926);
+INSERT INTO wtwin VALUES (1, 1.0, 3, 9, -0.154);
+INSERT INTO wtwin VALUES (8, 2, 4, 9, -0.251);
+INSERT INTO wtwin VALUES (13, 3, 2, 14, 0.597);
+INSERT INTO wtwin VALUES (11, 3, 2, -5, 0.747);
+INSERT INTO wtwin VALUES (3, NULL, 3, 9, -0.531);
+INSERT INTO wtwin VALUES (2, 1.0, 1, NULL, -0.619);
+INSERT INTO wtwin VALUES (6, 1, 2, 10, 0.547);
+INSERT INTO wtwin VALUES (14, 1, 4, 18, 0.569);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC RANGE BETWEEN CURRENT ROW AND 1 FOLLOWING) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC RANGE BETWEEN CURRENT ROW AND 1 FOLLOWING) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC RANGE BETWEEN CURRENT ROW AND 1 FOLLOWING) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: SUM(wtwin.f) OVER (PARTITION BY wtwin.p)
+filter: quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))
+Q     -> 2 rows: [2, -0.4] [4, 0.691]
+truth -> 2 rows: [2, 0.36] [4, 0.691]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (4, NULL, 4, -3, 0.691);
+INSERT INTO wtwin VALUES (1, 2.0, 4, 14, 0.76);
+INSERT INTO wtwin VALUES (7, 1.0, 2, 9, -0.641);
+INSERT INTO wtwin VALUES (3, 1.0, 4, 16, 0.852);
+INSERT INTO wtwin VALUES (2, 2, 2, 0, -0.4);
+INSERT INTO wtwin VALUES (5, 3.0, 2, -4, -0.72);
+INSERT INTO wtwin VALUES (6, 1.0, 4, 4, -0.477);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.f) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: COUNT(*) OVER (PARTITION BY wtwin.p)
+filter: CAST(wtwin.p AS TEXT) LIKE '%.0'
+Q     -> 8 rows: [2, 4] [3, 4] [4, 2] [5, 4] [6, 2] [12, 4] [16, 2] [17, 2]
+truth -> 8 rows: [2, 6] [3, 6] [4, 4] [5, 6] [6, 2] [12, 6] [16, 2] [17, 4]
+same rows, 6 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (2, 1.0, 1, NULL, 0.129);
+INSERT INTO wtwin VALUES (16, 2.0, 3, 9, -0.63);
+INSERT INTO wtwin VALUES (10, 1.0, 2, -3, -0.622);
+INSERT INTO wtwin VALUES (8, 1, 3, 4, -0.929);
+INSERT INTO wtwin VALUES (4, 3.0, 3, NULL, 0.851);
+INSERT INTO wtwin VALUES (12, 1.0, 3, -4, -0.547);
+INSERT INTO wtwin VALUES (11, 3, 2, 15, -0.814);
+INSERT INTO wtwin VALUES (14, NULL, 3, 1, 0.223);
+INSERT INTO wtwin VALUES (13, NULL, 2, 7, -0.107);
+INSERT INTO wtwin VALUES (3, 1.0, 3, 7, 0.732);
+INSERT INTO wtwin VALUES (6, 2.0, 3, -3, -0.017);
+INSERT INTO wtwin VALUES (7, 2.0, 2, 3, -0.176);
+INSERT INTO wtwin VALUES (17, 3.0, 1, -3, 0.833);
+INSERT INTO wtwin VALUES (1, 3, 1, 16, 0.848);
+INSERT INTO wtwin VALUES (15, 1, 4, 7, -0.477);
+INSERT INTO wtwin VALUES (18, 3, 4, 3, -0.443);
+INSERT INTO wtwin VALUES (5, 1.0, 4, 9, 0.319);
+INSERT INTO wtwin VALUES (9, 3, 2, NULL, -0.368);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE CAST(wtwin.p AS TEXT) LIKE '%.0';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE CAST(wtwin.p AS TEXT) LIKE '%.0';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE CAST(wtwin.p AS TEXT) LIKE '%.0';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: MAX((wtwin.v COLLATE BINARY)) OVER (PARTITION BY wtwin.p)
+filter: quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))
+Q     -> 8 rows: [2, 16] [6, 7] [7, -5] [8, 16] [9, 3] [11, -5] [12, 3] [14, 16]
+truth -> 8 rows: [2, 18] [6, 7] [7, -5] [8, 18] [9, 3] [11, -5] [12, 3] [14, 18]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (1, 3, 2, 15, -0.392);
+INSERT INTO wtwin VALUES (12, 3, 3, 3, 0.067);
+INSERT INTO wtwin VALUES (13, 2.0, 2, 15, -0.791);
+INSERT INTO wtwin VALUES (14, 2, 4, 9, -0.844);
+INSERT INTO wtwin VALUES (15, 2, 2, -5, -0.017);
+INSERT INTO wtwin VALUES (9, 3, 1, -2, 0.093);
+INSERT INTO wtwin VALUES (11, NULL, 3, NULL, -0.932);
+INSERT INTO wtwin VALUES (7, NULL, 3, -5, -0.196);
+INSERT INTO wtwin VALUES (8, 2, 3, NULL, -0.808);
+INSERT INTO wtwin VALUES (5, 2.0, 1, 18, -0.885);
+INSERT INTO wtwin VALUES (10, 1, 2, -4, 0.211);
+INSERT INTO wtwin VALUES (3, 1.0, 3, -2, 0.527);
+INSERT INTO wtwin VALUES (4, NULL, 2, -4, 0.019);
+INSERT INTO wtwin VALUES (2, 2, 4, 16, -0.71);
+INSERT INTO wtwin VALUES (6, 1, 3, 7, -0.573);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, MAX((wtwin.v COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MAX((wtwin.v COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, MAX((wtwin.v COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MAX((wtwin.v COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.v)
+filter: quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))
+Q     -> 9 rows: [1, 4] [2, 2] [3, 3] [5, 2] [6, 1] [8, 1] [14, 2] [15, 1] [16, 1]
+truth -> 9 rows: [1, 5] [2, 3] [3, 3] [5, 2] [6, 1] [8, 1] [14, 2] [15, 2] [16, 1]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (12, 1.0, 1, 16, -0.536);
+INSERT INTO wtwin VALUES (11, 2.0, 4, -5, -0.003);
+INSERT INTO wtwin VALUES (7, 2, 2, NULL, -0.909);
+INSERT INTO wtwin VALUES (2, 2, 4, 14, -1.0);
+INSERT INTO wtwin VALUES (1, 3, 4, 14, -0.677);
+INSERT INTO wtwin VALUES (4, 3.0, 3, 10, 0.686);
+INSERT INTO wtwin VALUES (3, 3, 4, 7, -0.813);
+INSERT INTO wtwin VALUES (8, NULL, 4, 8, -0.356);
+INSERT INTO wtwin VALUES (13, 1.0, 3, 8, 0.653);
+INSERT INTO wtwin VALUES (6, 3, 3, NULL, 0.993);
+INSERT INTO wtwin VALUES (5, 3, 4, 5, -0.977);
+INSERT INTO wtwin VALUES (14, 1, 4, 8, -0.893);
+INSERT INTO wtwin VALUES (16, 1, 4, 1, 0.727);
+INSERT INTO wtwin VALUES (15, 2, 3, 11, -0.192);
+INSERT INTO wtwin VALUES (17, 3.0, 2, 14, -0.154);
+INSERT INTO wtwin VALUES (18, 3.0, 4, 17, 0.133);
+INSERT INTO wtwin VALUES (9, NULL, 2, 19, -0.223);
+INSERT INTO wtwin VALUES (10, 3.0, 2, 17, -0.074);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.v) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.v) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.v) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.p NULLS FIRST)
+filter: typeof(wtwin.p) = 'integer'
+Q     -> 6 rows: [1, 1] [3, 1] [4, 1] [5, 2] [6, 3] [7, 2]
+truth -> 6 rows: [1, 4] [3, 1] [4, 2] [5, 4] [6, 4] [7, 3]
+same rows, 5 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (3, 2, 4, 0, 0.986);
+INSERT INTO wtwin VALUES (7, 3, 4, 14, -0.833);
+INSERT INTO wtwin VALUES (1, 1, 1, 18, -0.87);
+INSERT INTO wtwin VALUES (8, 3.0, 3, 5, 0.757);
+INSERT INTO wtwin VALUES (10, 2.0, 4, 10, 0.766);
+INSERT INTO wtwin VALUES (12, 1.0, 3, NULL, -0.537);
+INSERT INTO wtwin VALUES (6, 3, 2, 19, 0.538);
+INSERT INTO wtwin VALUES (13, 2.0, 3, 9, -0.025);
+INSERT INTO wtwin VALUES (4, 3, 4, 10, 0.378);
+INSERT INTO wtwin VALUES (9, 1.0, 4, 4, 0.871);
+INSERT INTO wtwin VALUES (2, 2.0, 4, 18, 0.324);
+INSERT INTO wtwin VALUES (5, 2, 1, 15, -0.605);
+INSERT INTO wtwin VALUES (11, 1.0, 1, 3, 0.328);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.p NULLS FIRST) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.p NULLS FIRST) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'integer';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.p NULLS FIRST) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE typeof(wtwin.p) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.p NULLS FIRST) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f NULLS LAST, wtwin.rowid)
+filter: typeof(wtwin.p) = 'integer'
+Q     -> 3 rows: [1, 1] [6, 1] [7, 2]
+truth -> 3 rows: [1, 1] [6, 1] [7, 3]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (1, 1, 3, 19, -0.205);
+INSERT INTO wtwin VALUES (7, 1, 1, 19, 0.902);
+INSERT INTO wtwin VALUES (3, 3.0, 4, 6, 0.106);
+INSERT INTO wtwin VALUES (4, 1.0, 4, 15, 0.327);
+INSERT INTO wtwin VALUES (5, 3.0, 3, 1, -0.396);
+INSERT INTO wtwin VALUES (6, 3, 3, 9, -0.165);
+INSERT INTO wtwin VALUES (2, NULL, 1, 16, 0.193);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f NULLS LAST, wtwin.rowid) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f NULLS LAST, wtwin.rowid) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'integer';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f NULLS LAST, wtwin.rowid) AS w FROM wtwin WHERE wtwin.v > 3) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE typeof(wtwin.p) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, ROW_NUMBER() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f NULLS LAST, wtwin.rowid) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: LAG(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.rowid)
+filter: typeof(wtwin.p) = 'integer'
+Q     -> 4 rows: [2, NULL] [4, NULL] [5, 3] [6, 1]
+truth -> 4 rows: [2, 1] [4, NULL] [5, 3] [6, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (4, 3, 1, NULL, -0.72);
+INSERT INTO wtwin VALUES (1, NULL, 3, 19, 0.12);
+INSERT INTO wtwin VALUES (3, 1.0, 2, 0, -0.834);
+INSERT INTO wtwin VALUES (6, 1, 4, 12, 0.488);
+INSERT INTO wtwin VALUES (2, 1, 3, 5, 0.086);
+INSERT INTO wtwin VALUES (5, 3, 3, -2, 0.981);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, LAG(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.rowid) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, LAG(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.rowid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, LAG(wtwin.p) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v, wtwin.rowid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: LAG(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC, wtwin.rowid)
+filter: (typeof(wtwin.p) = 'integer') AND {W} IS NOT NULL
+Q     -> 2 rows: [3, 4] [4, 9]
+truth -> 2 rows: [3, 4] [4, 5]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (7, 2.0, 4, 10, 0.26);
+INSERT INTO wtwin VALUES (2, 2.0, 4, 1, 0.794);
+INSERT INTO wtwin VALUES (8, 2.0, 4, 7, -0.829);
+INSERT INTO wtwin VALUES (1, 2.0, 1, 1, 0.802);
+INSERT INTO wtwin VALUES (5, 3.0, 4, 10, 0.171);
+INSERT INTO wtwin VALUES (3, 3, 1, 14, -0.039);
+INSERT INTO wtwin VALUES (4, 3, 1, 15, 0.577);
+INSERT INTO wtwin VALUES (9, 3, 1, 6, 0.914);
+INSERT INTO wtwin VALUES (6, 3.0, 3, 8, 0.67);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, LAG(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, LAG(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE (typeof(wtwin.p) = 'integer') AND wtwin.w IS NOT NULL;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE (typeof(wtwin.p) = 'integer') AND wfence.w IS NOT NULL;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, LAG(wtwin.id) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE (typeof(wtwin.p) = 'integer') AND wtwin.w IS NOT NULL;
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC, wtwin.rowid ROWS BETWEEN CURRENT ROW AND 2 FOLLOWING)
+filter: typeof(wtwin.p) = 'integer'
+Q     -> 10 rows: [1, 3] [2, 3] [3, 2] [4, 2] [5, 3] [7, 1] [9, 1] [11, 3] [13, 3] [15, 3]
+truth -> 10 rows: [1, 3] [2, 3] [3, 3] [4, 3] [5, 3] [7, 2] [9, 1] [11, 3] [13, 3] [15, 3]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (14, 2.0, 1, -5, 0.51);
+INSERT INTO wtwin VALUES (2, 3, 1, 11, -0.094);
+INSERT INTO wtwin VALUES (4, 3, 3, 4, -0.249);
+INSERT INTO wtwin VALUES (7, 2, 2, -5, 0.596);
+INSERT INTO wtwin VALUES (1, 3, 3, 13, 0.963);
+INSERT INTO wtwin VALUES (3, 2, 4, -2, -0.22);
+INSERT INTO wtwin VALUES (11, 3, 4, 6, -0.287);
+INSERT INTO wtwin VALUES (10, 1.0, 2, 6, 0.284);
+INSERT INTO wtwin VALUES (15, 3, 1, 12, -0.524);
+INSERT INTO wtwin VALUES (6, 3.0, 2, -3, -0.12);
+INSERT INTO wtwin VALUES (13, 3, 4, 11, 0.29);
+INSERT INTO wtwin VALUES (9, 3, 2, -3, 0.661);
+INSERT INTO wtwin VALUES (8, NULL, 4, 0, -0.763);
+INSERT INTO wtwin VALUES (12, NULL, 2, 4, 0.567);
+INSERT INTO wtwin VALUES (5, 3, 4, 16, -0.328);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC, wtwin.rowid ROWS BETWEEN CURRENT ROW AND 2 FOLLOWING) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC, wtwin.rowid ROWS BETWEEN CURRENT ROW AND 2 FOLLOWING) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC, wtwin.rowid ROWS BETWEEN CURRENT ROW AND 2 FOLLOWING) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: AVG(wtwin.id) OVER (PARTITION BY wtwin.p)
+filter: quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))
+Q     -> 10 rows: [2, 7] [4, 6] [5, 6] [7, 11.75] [9, 6] [11, 11.75] [12, 7] [13, 13] [14, 11.75] [15, 11.75]
+truth -> 10 rows: [2, 5.666666666666667] [4, 6.166666666666667] [5, 6.166666666666667] [7, 10.6] [9, 6.166666666666667] [11, 10.6] [12, 5.666666666666667] [13, 13] [14, 10.6] [15, 10.6]
+same rows, 9 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (15, 1, 2, 0, 0.133);
+INSERT INTO wtwin VALUES (13, NULL, 1, -5, -0.425);
+INSERT INTO wtwin VALUES (1, 2.0, 2, 9, -0.71);
+INSERT INTO wtwin VALUES (8, 2.0, 4, -4, -0.151);
+INSERT INTO wtwin VALUES (4, 2, 2, 1, 0.054);
+INSERT INTO wtwin VALUES (10, 2.0, 4, NULL, 0.037);
+INSERT INTO wtwin VALUES (6, 1.0, 3, 3, 0.645);
+INSERT INTO wtwin VALUES (12, 3, 4, NULL, -0.129);
+INSERT INTO wtwin VALUES (11, 1, 4, 8, -0.163);
+INSERT INTO wtwin VALUES (5, 2, 1, 17, 0.756);
+INSERT INTO wtwin VALUES (14, 1, 2, 11, -0.832);
+INSERT INTO wtwin VALUES (3, 3.0, 2, 19, -0.709);
+INSERT INTO wtwin VALUES (7, 1, 2, -3, -0.089);
+INSERT INTO wtwin VALUES (9, 2, 4, 5, 0.423);
+INSERT INTO wtwin VALUES (2, 3, 2, 9, 0.058);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, AVG(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, AVG(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, AVG(wtwin.id) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: COUNT(*) OVER (PARTITION BY wtwin.p)
+filter: typeof(wtwin.p) = 'integer'
+Q     -> 5 rows: [2, 2] [5, 3] [8, 3] [9, 3] [11, 2]
+truth -> 5 rows: [2, 3] [5, 5] [8, 5] [9, 5] [11, 3]
+same rows, 5 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (5, 3, 2, 2, -0.161);
+INSERT INTO wtwin VALUES (10, NULL, 3, 19, -0.384);
+INSERT INTO wtwin VALUES (6, 1.0, 4, -2, -0.311);
+INSERT INTO wtwin VALUES (9, 3, 1, 19, -0.07);
+INSERT INTO wtwin VALUES (11, 2, 3, 14, -0.295);
+INSERT INTO wtwin VALUES (7, 2.0, 1, -4, -0.415);
+INSERT INTO wtwin VALUES (3, NULL, 3, 10, 0.609);
+INSERT INTO wtwin VALUES (2, 2, 3, NULL, -0.271);
+INSERT INTO wtwin VALUES (4, 3.0, 3, -2, -0.771);
+INSERT INTO wtwin VALUES (1, 1.0, 3, 19, 0.262);
+INSERT INTO wtwin VALUES (8, 3, 4, -4, -0.269);
+INSERT INTO wtwin VALUES (12, 3.0, 2, 12, -0.841);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v)
+filter: CAST(wtwin.p AS TEXT) LIKE '%.0'
+Q     -> 6 rows: [2, 1] [3, 2] [4, 3] [5, 1] [9, 1] [11, 4]
+truth -> 6 rows: [2, 1] [3, 3] [4, 4] [5, 1] [9, 2] [11, 5]
+same rows, 4 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (4, 3.0, 3, 9, -0.006);
+INSERT INTO wtwin VALUES (3, 3.0, 1, 7, 0.37);
+INSERT INTO wtwin VALUES (10, NULL, 2, NULL, 0.761);
+INSERT INTO wtwin VALUES (9, 3.0, 4, 6, -0.834);
+INSERT INTO wtwin VALUES (7, 3, 2, 18, 0.514);
+INSERT INTO wtwin VALUES (8, 3, 3, NULL, 0.597);
+INSERT INTO wtwin VALUES (6, 1, 4, 5, 0.073);
+INSERT INTO wtwin VALUES (2, 2.0, 1, 10, -0.601);
+INSERT INTO wtwin VALUES (1, 1, 2, 13, 0.684);
+INSERT INTO wtwin VALUES (11, 3.0, 1, 14, -0.001);
+INSERT INTO wtwin VALUES (5, 1.0, 3, NULL, -0.728);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE CAST(wtwin.p AS TEXT) LIKE '%.0';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE CAST(wtwin.p AS TEXT) LIKE '%.0';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE CAST(wtwin.p AS TEXT) LIKE '%.0';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE CAST(wtwin.p AS TEXT) LIKE '%.0';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: LAG(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.rowid)
+filter: typeof(wtwin.p) = 'real'
+Q     -> 5 rows: [4, 0.318] [6, 0.485] [7, NULL] [8, 0.125] [12, NULL]
+truth -> 5 rows: [4, 0.318] [6, 0.485] [7, NULL] [8, 0.125] [12, 0.487]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (9, 1, 3, NULL, 0.623);
+INSERT INTO wtwin VALUES (11, 3, 1, 5, 0.487);
+INSERT INTO wtwin VALUES (10, NULL, 3, -2, -0.589);
+INSERT INTO wtwin VALUES (3, 2.0, 4, NULL, -0.222);
+INSERT INTO wtwin VALUES (6, 2.0, 4, 17, 0.318);
+INSERT INTO wtwin VALUES (12, 3.0, 1, 15, 0.352);
+INSERT INTO wtwin VALUES (4, 2.0, 3, 6, 0.125);
+INSERT INTO wtwin VALUES (1, 1, 4, 14, 0.216);
+INSERT INTO wtwin VALUES (8, 2.0, 1, 7, -0.548);
+INSERT INTO wtwin VALUES (7, 2.0, 3, 4, 0.485);
+INSERT INTO wtwin VALUES (2, 1, 4, 4, -0.561);
+INSERT INTO wtwin VALUES (5, NULL, 1, 8, 0.09);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, LAG(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.rowid) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, LAG(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.rowid) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE typeof(wtwin.p) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, LAG(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.rowid) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE typeof(wtwin.p) = 'real';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: MAX((wtwin.f COLLATE BINARY)) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.v, wtwin.rowid ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
+filter: typeof(wtwin.p) = 'integer'
+Q     -> 7 rows: [3, 0.972] [4, 0.017] [9, -0.513] [12, 0.972] [14, -0.513] [15, 0.972] [19, 0.972]
+truth -> 7 rows: [3, 0.977] [4, 0.944] [9, -0.096] [12, 0.977] [14, -0.096] [15, 0.977] [19, 0.977]
+same rows, 7 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (10, 1.0, 3, 16, -0.865);
+INSERT INTO wtwin VALUES (13, 2.0, 3, -2, 0.702);
+INSERT INTO wtwin VALUES (7, 2.0, 2, 8, 0.464);
+INSERT INTO wtwin VALUES (16, NULL, 4, 3, 0.349);
+INSERT INTO wtwin VALUES (1, 1.0, 4, 7, -0.442);
+INSERT INTO wtwin VALUES (8, NULL, 4, 7, 0.012);
+INSERT INTO wtwin VALUES (11, 3.0, 2, NULL, -0.096);
+INSERT INTO wtwin VALUES (4, 2, 3, 13, 0.017);
+INSERT INTO wtwin VALUES (6, NULL, 4, -5, -0.799);
+INSERT INTO wtwin VALUES (15, 1, 3, 7, 0.897);
+INSERT INTO wtwin VALUES (5, 2.0, 4, 11, -0.683);
+INSERT INTO wtwin VALUES (9, 3, 2, 18, -0.528);
+INSERT INTO wtwin VALUES (3, 1, 4, 17, 0.972);
+INSERT INTO wtwin VALUES (14, 3, 2, 11, -0.513);
+INSERT INTO wtwin VALUES (17, 1.0, 2, 2, -0.758);
+INSERT INTO wtwin VALUES (18, 1.0, 4, 6, 0.977);
+INSERT INTO wtwin VALUES (19, 1, 1, 19, 0.232);
+INSERT INTO wtwin VALUES (2, 2.0, 3, 3, 0.944);
+INSERT INTO wtwin VALUES (12, 1, 2, 5, 0.085);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, MAX((wtwin.f COLLATE BINARY)) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.v, wtwin.rowid ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MAX((wtwin.f COLLATE BINARY)) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.v, wtwin.rowid ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'integer';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, MAX((wtwin.f COLLATE BINARY)) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.v, wtwin.rowid ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE typeof(wtwin.p) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MAX((wtwin.f COLLATE BINARY)) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p DESC, wtwin.v, wtwin.rowid ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v GROUPS BETWEEN 1 FOLLOWING AND 2 FOLLOWING)
+filter: quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))
+Q     -> 5 rows: [2, 1] [6, 0] [8, 0] [11, 1] [13, 0]
+truth -> 5 rows: [2, 1] [6, 1] [8, 0] [11, 2] [13, 0]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (11, 3, 3, -3, -0.852);
+INSERT INTO wtwin VALUES (6, 2, 4, 2, 0.919);
+INSERT INTO wtwin VALUES (7, 2.0, 2, 13, -0.135);
+INSERT INTO wtwin VALUES (9, 1.0, 3, NULL, -0.508);
+INSERT INTO wtwin VALUES (8, 3, 3, 19, 0.057);
+INSERT INTO wtwin VALUES (2, 1, 4, -4, 0.552);
+INSERT INTO wtwin VALUES (13, 1, 3, 7, -0.065);
+INSERT INTO wtwin VALUES (3, 2.0, 1, 13, 0.778);
+INSERT INTO wtwin VALUES (4, 1, 2, 7, -0.452);
+INSERT INTO wtwin VALUES (10, 1.0, 4, -4, 0.065);
+INSERT INTO wtwin VALUES (1, 2, 2, 8, -0.777);
+INSERT INTO wtwin VALUES (5, 2.0, 2, -3, 0.69);
+INSERT INTO wtwin VALUES (12, 3.0, 1, 12, 0.76);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v GROUPS BETWEEN 1 FOLLOWING AND 2 FOLLOWING) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v GROUPS BETWEEN 1 FOLLOWING AND 2 FOLLOWING) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v GROUPS BETWEEN 1 FOLLOWING AND 2 FOLLOWING) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v GROUPS BETWEEN 1 FOLLOWING AND 2 FOLLOWING) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +0s
+window: MIN((wtwin.v COLLATE BINARY)) OVER (PARTITION BY wtwin.p)
+filter: typeof(wtwin.p) = 'real'
+Q     -> 5 rows: [1, 2] [5, 2] [6, 10] [11, 6] [14, 6]
+truth -> 5 rows: [1, 2] [5, 2] [6, 5] [11, 6] [14, 6]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (15, 2, 1, 16, 0.832);
+INSERT INTO wtwin VALUES (3, 1, 2, 16, -0.996);
+INSERT INTO wtwin VALUES (10, 2, 4, 9, 0.836);
+INSERT INTO wtwin VALUES (5, 2.0, 4, NULL, -0.119);
+INSERT INTO wtwin VALUES (7, NULL, 4, 0, 0.144);
+INSERT INTO wtwin VALUES (12, NULL, 4, 5, -0.342);
+INSERT INTO wtwin VALUES (2, 3.0, 2, -3, -0.206);
+INSERT INTO wtwin VALUES (9, 3, 3, 5, 0.486);
+INSERT INTO wtwin VALUES (4, 1.0, 2, 8, 0.154);
+INSERT INTO wtwin VALUES (6, 3.0, 1, 10, 0.206);
+INSERT INTO wtwin VALUES (8, 3, 2, 12, 0.797);
+INSERT INTO wtwin VALUES (11, 1.0, 3, 6, 0.051);
+INSERT INTO wtwin VALUES (13, NULL, 4, -3, 0.928);
+INSERT INTO wtwin VALUES (14, 1.0, 3, 6, -0.647);
+INSERT INTO wtwin VALUES (1, 2.0, 4, 2, -0.06);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, MIN((wtwin.v COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN((wtwin.v COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE typeof(wtwin.p) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'real';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, MIN((wtwin.v COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE typeof(wtwin.p) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN((wtwin.v COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE typeof(wtwin.p) = 'real';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f)
+filter: typeof(wtwin.p) = 'integer'
+Q     -> 3 rows: [2, 1] [6, 0] [7, 0]
+truth -> 3 rows: [2, 0.25] [6, 0] [7, 0]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (3, 3.0, 2, NULL, 0.724);
+INSERT INTO wtwin VALUES (5, 3.0, 2, 1, 0.42);
+INSERT INTO wtwin VALUES (4, 3.0, 2, 18, 0.445);
+INSERT INTO wtwin VALUES (2, 3, 4, -1, 0.363);
+INSERT INTO wtwin VALUES (6, 3, 1, 7, 0.09);
+INSERT INTO wtwin VALUES (7, 1, 2, 18, 0.857);
+INSERT INTO wtwin VALUES (1, NULL, 3, 2, 0.26);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'integer';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE typeof(wtwin.p) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: NTH_VALUE(wtwin.f, 2) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p NULLS FIRST, wtwin.rowid ROWS BETWEEN 3 PRECEDING AND 2 FOLLOWING)
+filter: quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))
+Q     -> 9 rows: [1, -0.41] [2, -0.921] [3, -0.921] [4, -0.453] [5, NULL] [9, -0.41] [10, -0.921] [12, -0.41] [13, -0.453]
+truth -> 9 rows: [1, -0.41] [2, -0.921] [3, -0.921] [4, 0.717] [5, NULL] [9, -0.41] [10, -0.921] [12, -0.41] [13, -0.719]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (5, 3, 4, 4, 0.731);
+INSERT INTO wtwin VALUES (14, 2.0, 1, 18, 0.489);
+INSERT INTO wtwin VALUES (3, NULL, 1, 19, -0.921);
+INSERT INTO wtwin VALUES (6, 1.0, 4, 1, 0.717);
+INSERT INTO wtwin VALUES (7, 1.0, 1, 10, -0.871);
+INSERT INTO wtwin VALUES (8, 1.0, 3, 16, -0.719);
+INSERT INTO wtwin VALUES (2, NULL, 1, 7, 0.54);
+INSERT INTO wtwin VALUES (10, NULL, 1, 7, 0.841);
+INSERT INTO wtwin VALUES (13, 1, 1, 0, -0.453);
+INSERT INTO wtwin VALUES (1, 2, 4, 1, -0.078);
+INSERT INTO wtwin VALUES (12, 2, 1, 1, 0.057);
+INSERT INTO wtwin VALUES (11, 1.0, 3, 10, 0.665);
+INSERT INTO wtwin VALUES (4, 1, 4, 3, 0.18);
+INSERT INTO wtwin VALUES (9, 2, 3, NULL, -0.41);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, NTH_VALUE(wtwin.f, 2) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p NULLS FIRST, wtwin.rowid ROWS BETWEEN 3 PRECEDING AND 2 FOLLOWING) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, NTH_VALUE(wtwin.f, 2) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p NULLS FIRST, wtwin.rowid ROWS BETWEEN 3 PRECEDING AND 2 FOLLOWING) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, NTH_VALUE(wtwin.f, 2) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p NULLS FIRST, wtwin.rowid ROWS BETWEEN 3 PRECEDING AND 2 FOLLOWING) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, NTH_VALUE(wtwin.f, 2) OVER (PARTITION BY wtwin.p ORDER BY wtwin.p NULLS FIRST, wtwin.rowid ROWS BETWEEN 3 PRECEDING AND 2 FOLLOWING) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: MAX((wtwin.o COLLATE BINARY)) OVER (PARTITION BY wtwin.p)
+filter: quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))
+Q     -> 4 rows: [2, 1] [6, 1] [7, 4] [8, 3]
+truth -> 4 rows: [2, 4] [6, 1] [7, 4] [8, 3]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (4, 1.0, 1, 9, 0.644);
+INSERT INTO wtwin VALUES (1, 2.0, 4, 13, -0.176);
+INSERT INTO wtwin VALUES (5, 2.0, 2, NULL, 0.204);
+INSERT INTO wtwin VALUES (8, NULL, 3, 17, 0.671);
+INSERT INTO wtwin VALUES (7, 3, 4, 5, 0.219);
+INSERT INTO wtwin VALUES (2, 2, 1, -1, 0.868);
+INSERT INTO wtwin VALUES (6, 1, 1, -4, 0.952);
+INSERT INTO wtwin VALUES (10, 2.0, 3, 12, 0.076);
+INSERT INTO wtwin VALUES (3, 1.0, 2, 3, -0.241);
+INSERT INTO wtwin VALUES (9, 1.0, 2, 2, 0.701);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, MAX((wtwin.o COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MAX((wtwin.o COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MAX((wtwin.o COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: FIRST_VALUE(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.rowid)
+filter: typeof(wtwin.p) = 'integer'
+Q     -> 6 rows: [1, 0.721] [2, 0.648] [6, 0.648] [8, -0.012] [9, 0.648] [10, 0.721]
+truth -> 6 rows: [1, 0.721] [2, 0.959] [6, 0.959] [8, -0.012] [9, 0.959] [10, 0.721]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (10, 2, 2, -4, -0.72);
+INSERT INTO wtwin VALUES (2, 3, 3, -4, -0.742);
+INSERT INTO wtwin VALUES (11, 2.0, 3, 11, 0.479);
+INSERT INTO wtwin VALUES (5, 3.0, 3, -4, 0.486);
+INSERT INTO wtwin VALUES (9, 3, 2, -1, -0.682);
+INSERT INTO wtwin VALUES (1, 2, 1, 6, 0.721);
+INSERT INTO wtwin VALUES (7, 3.0, 1, 11, 0.959);
+INSERT INTO wtwin VALUES (6, 3, 2, 1, 0.648);
+INSERT INTO wtwin VALUES (3, 3.0, 3, 14, -0.078);
+INSERT INTO wtwin VALUES (8, 1, 2, 10, -0.012);
+INSERT INTO wtwin VALUES (4, 3.0, 4, 15, -0.588);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, FIRST_VALUE(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, FIRST_VALUE(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, FIRST_VALUE(wtwin.f) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC, wtwin.rowid) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: MIN((wtwin.o COLLATE BINARY)) OVER (PARTITION BY wtwin.p)
+filter: typeof(wtwin.p) = 'integer'
+Q     -> 5 rows: [3, 3] [7, 4] [8, 4] [12, 3] [13, 3]
+truth -> 5 rows: [3, 3] [7, 3] [8, 1] [12, 3] [13, 3]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (1, 1, 2, 17, -0.885);
+INSERT INTO wtwin VALUES (8, 3, 4, 0, -0.068);
+INSERT INTO wtwin VALUES (5, 3, 2, 5, 0.719);
+INSERT INTO wtwin VALUES (10, 3.0, 3, 14, 0.316);
+INSERT INTO wtwin VALUES (7, 1, 4, -4, 0.443);
+INSERT INTO wtwin VALUES (4, 3.0, 4, 5, -0.609);
+INSERT INTO wtwin VALUES (11, 3.0, 3, 0, -0.396);
+INSERT INTO wtwin VALUES (2, 1.0, 2, NULL, -0.426);
+INSERT INTO wtwin VALUES (6, 1.0, 3, 10, -0.103);
+INSERT INTO wtwin VALUES (3, 2, 4, 2, -0.353);
+INSERT INTO wtwin VALUES (14, 3.0, 1, 10, -0.576);
+INSERT INTO wtwin VALUES (9, 1, 2, 6, 0.274);
+INSERT INTO wtwin VALUES (13, 2, 3, 2, -0.494);
+INSERT INTO wtwin VALUES (12, 2, 3, 9, -0.027);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, MIN((wtwin.o COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN((wtwin.o COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN((wtwin.o COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC)
+filter: quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))
+Q     -> 4 rows: [2, 0] [6, 0] [7, 1] [10, 1]
+truth -> 4 rows: [2, 0] [6, 0] [7, 0.5] [10, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (1, 3.0, 3, 0, -0.921);
+INSERT INTO wtwin VALUES (2, 2, 4, 19, 0.689);
+INSERT INTO wtwin VALUES (11, 3.0, 3, NULL, 0.795);
+INSERT INTO wtwin VALUES (10, 1, 1, -5, 0.056);
+INSERT INTO wtwin VALUES (8, NULL, 2, 11, -0.228);
+INSERT INTO wtwin VALUES (3, 3.0, 4, 0, -0.385);
+INSERT INTO wtwin VALUES (7, 2, 1, NULL, 0.633);
+INSERT INTO wtwin VALUES (9, 3.0, 3, 10, -0.784);
+INSERT INTO wtwin VALUES (4, 3.0, 3, 9, 0.512);
+INSERT INTO wtwin VALUES (5, 2.0, 1, -4, -0.769);
+INSERT INTO wtwin VALUES (6, 1, 1, 12, 0.573);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, PERCENT_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: SUM(wtwin.f) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p)
+filter: typeof(wtwin.p) = 'integer'
+Q     -> 5 rows: [2, -0.599] [3, -1.685] [6, 0.424] [9, -1.685] [10, -0.599]
+truth -> 5 rows: [2, -1.255] [3, -1.685] [6, -0.9910000000000001] [9, -1.685] [10, -1.255]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (9, 3, 1, -3, -0.969);
+INSERT INTO wtwin VALUES (13, 1.0, 4, 10, 0.048);
+INSERT INTO wtwin VALUES (12, 1.0, 1, -5, -0.611);
+INSERT INTO wtwin VALUES (4, 2.0, 3, 18, 0.125);
+INSERT INTO wtwin VALUES (2, 1, 2, 16, -0.572);
+INSERT INTO wtwin VALUES (3, 3, 1, 11, -0.716);
+INSERT INTO wtwin VALUES (11, 2.0, 4, -2, -0.55);
+INSERT INTO wtwin VALUES (10, 1, 3, 2, -0.027);
+INSERT INTO wtwin VALUES (8, 1.0, 4, 12, -0.323);
+INSERT INTO wtwin VALUES (6, 2, 1, 1, 0.424);
+INSERT INTO wtwin VALUES (5, 1.0, 3, 12, 0.23);
+INSERT INTO wtwin VALUES (7, 2.0, 1, -1, -0.99);
+INSERT INTO wtwin VALUES (1, NULL, 3, 14, 0.829);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, SUM(wtwin.f) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.f) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'integer';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.f) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE typeof(wtwin.p) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.f) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: SUM(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC)
+filter: typeof(wtwin.p) = 'real'
+Q     -> 2 rows: [2, 7] [5, 7]
+truth -> 2 rows: [2, 33] [5, 33]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (7, 3, 4, 10, -0.503);
+INSERT INTO wtwin VALUES (4, 3.0, 2, NULL, 0.501);
+INSERT INTO wtwin VALUES (6, 3.0, 2, 6, 0.384);
+INSERT INTO wtwin VALUES (1, 3, 4, 16, 0.998);
+INSERT INTO wtwin VALUES (5, 3.0, 3, 7, -0.46);
+INSERT INTO wtwin VALUES (8, 1, 4, 17, 0.849);
+INSERT INTO wtwin VALUES (3, 1, 1, 9, 0.313);
+INSERT INTO wtwin VALUES (2, 1.0, 4, 7, 0.799);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, SUM(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE typeof(wtwin.p) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v DESC) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE typeof(wtwin.p) = 'real';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: MIN((wtwin.id COLLATE BINARY)) OVER (PARTITION BY wtwin.p)
+filter: (quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))) AND {W} IS NOT NULL
+Q     -> 5 rows: [1, 1] [5, 5] [6, 6] [8, 6] [9, 1]
+truth -> 5 rows: [1, 1] [5, 3] [6, 4] [8, 4] [9, 1]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (8, 1, 4, 18, 0.997);
+INSERT INTO wtwin VALUES (2, 3.0, 1, 6, -0.619);
+INSERT INTO wtwin VALUES (4, 1.0, 2, 5, -0.112);
+INSERT INTO wtwin VALUES (10, 2.0, 2, -5, -0.985);
+INSERT INTO wtwin VALUES (3, 2.0, 4, 8, 0.291);
+INSERT INTO wtwin VALUES (1, NULL, 2, 8, -0.207);
+INSERT INTO wtwin VALUES (6, 1, 1, 1, 0.48);
+INSERT INTO wtwin VALUES (7, 1.0, 2, -5, -0.455);
+INSERT INTO wtwin VALUES (9, NULL, 3, 13, 0.702);
+INSERT INTO wtwin VALUES (5, 2, 3, 12, -0.061);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, MIN((wtwin.id COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN((wtwin.id COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE (quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))) AND wtwin.w IS NOT NULL;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE (quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))) AND wfence.w IS NOT NULL;
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, MIN((wtwin.id COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE (quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))) AND wtwin.w IS NOT NULL;
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MIN((wtwin.id COLLATE BINARY)) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE (quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))) AND wtwin.w IS NOT NULL;
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: COUNT(*) FILTER (WHERE wtwin.o IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v GROUPS BETWEEN CURRENT ROW AND CURRENT ROW)
+filter: typeof(wtwin.p) = 'integer'
+Q     -> 2 rows: [1, 1] [8, 1]
+truth -> 2 rows: [1, 1] [8, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (6, 3.0, 2, 3, 0.3);
+INSERT INTO wtwin VALUES (7, 1.0, 2, 5, 0.641);
+INSERT INTO wtwin VALUES (3, 2.0, 4, 11, 0.859);
+INSERT INTO wtwin VALUES (8, 2, 2, 11, 0.884);
+INSERT INTO wtwin VALUES (1, 1, 3, 16, 0.655);
+INSERT INTO wtwin VALUES (2, 1, 4, 3, -0.817);
+INSERT INTO wtwin VALUES (5, 3, 4, -1, -0.911);
+INSERT INTO wtwin VALUES (4, NULL, 1, 19, -0.529);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(*) FILTER (WHERE wtwin.o IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v GROUPS BETWEEN CURRENT ROW AND CURRENT ROW) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) FILTER (WHERE wtwin.o IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v GROUPS BETWEEN CURRENT ROW AND CURRENT ROW) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'integer';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) FILTER (WHERE wtwin.o IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v GROUPS BETWEEN CURRENT ROW AND CURRENT ROW) AS w FROM wtwin WHERE wtwin.v > 3) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE typeof(wtwin.p) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) FILTER (WHERE wtwin.o IS NOT NULL) OVER (PARTITION BY wtwin.p ORDER BY wtwin.v GROUPS BETWEEN CURRENT ROW AND CURRENT ROW) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: NTILE(4) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id NULLS LAST, wtwin.rowid)
+filter: typeof(wtwin.p) = 'real'
+Q     -> 7 rows: [6, 1] [10, 1] [11, 1] [13, 2] [14, 3] [15, 2] [16, 3]
+truth -> 7 rows: [6, 1] [10, 2] [11, 2] [13, 3] [14, 4] [15, 3] [16, 4]
+same rows, 6 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (15, 3.0, 4, 11, -0.986);
+INSERT INTO wtwin VALUES (14, 2.0, 3, 17, 0.763);
+INSERT INTO wtwin VALUES (4, NULL, 1, 16, -0.472);
+INSERT INTO wtwin VALUES (8, 3, 3, 11, 0.325);
+INSERT INTO wtwin VALUES (10, 3.0, 4, 4, 0.654);
+INSERT INTO wtwin VALUES (16, 3.0, 1, NULL, -0.491);
+INSERT INTO wtwin VALUES (11, 2.0, 4, 8, 0.758);
+INSERT INTO wtwin VALUES (9, 1, 1, 10, 0.747);
+INSERT INTO wtwin VALUES (3, 1, 2, 8, -0.138);
+INSERT INTO wtwin VALUES (2, 2.0, 2, 15, -0.333);
+INSERT INTO wtwin VALUES (12, NULL, 3, 4, -0.928);
+INSERT INTO wtwin VALUES (5, 2, 3, 9, 0.562);
+INSERT INTO wtwin VALUES (13, 2.0, 1, 11, 0.492);
+INSERT INTO wtwin VALUES (6, 1.0, 3, 14, -0.527);
+INSERT INTO wtwin VALUES (1, 2, 2, 9, -0.075);
+INSERT INTO wtwin VALUES (7, 1, 4, 10, 0.635);
+INSERT INTO wtwin VALUES (17, 3.0, 2, 6, 0.87);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, NTILE(4) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id NULLS LAST, wtwin.rowid) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, NTILE(4) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id NULLS LAST, wtwin.rowid) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE typeof(wtwin.p) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, NTILE(4) OVER (PARTITION BY wtwin.p ORDER BY wtwin.id NULLS LAST, wtwin.rowid) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE typeof(wtwin.p) = 'real';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: COUNT(*) OVER (PARTITION BY wtwin.p)
+filter: CAST(wtwin.p AS TEXT) LIKE '%.0'
+Q     -> 1 rows: [7, 1]
+truth -> 1 rows: [7, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (8, 2.0, 3, NULL, -0.771);
+INSERT INTO wtwin VALUES (6, NULL, 1, 13, 0.154);
+INSERT INTO wtwin VALUES (1, 3, 3, NULL, -0.981);
+INSERT INTO wtwin VALUES (7, 1.0, 2, 10, 0.425);
+INSERT INTO wtwin VALUES (4, NULL, 1, 15, 0.591);
+INSERT INTO wtwin VALUES (2, 3.0, 2, NULL, -0.049);
+INSERT INTO wtwin VALUES (5, 1, 3, 5, 0.977);
+INSERT INTO wtwin VALUES (9, 2, 4, 10, 0.98);
+INSERT INTO wtwin VALUES (3, 3.0, 1, 3, 0.314);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE CAST(wtwin.p AS TEXT) LIKE '%.0';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE CAST(wtwin.p AS TEXT) LIKE '%.0';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE CAST(wtwin.p AS TEXT) LIKE '%.0';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: MAX((wtwin.f COLLATE BINARY)) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC)
+filter: quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))
+Q     -> 4 rows: [2, 0.065] [11, 0.103] [17, -0.361] [19, 0.103]
+truth -> 4 rows: [2, 0.2] [11, 0.242] [17, 0.535] [19, 0.242]
+same rows, 4 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (17, 2, 4, 8, -0.361);
+INSERT INTO wtwin VALUES (8, NULL, 4, NULL, 0.971);
+INSERT INTO wtwin VALUES (13, 2.0, 2, 18, -0.886);
+INSERT INTO wtwin VALUES (14, NULL, 3, NULL, 0.173);
+INSERT INTO wtwin VALUES (19, 3, 2, 18, -0.384);
+INSERT INTO wtwin VALUES (6, 1, 4, 1, -0.171);
+INSERT INTO wtwin VALUES (12, NULL, 3, -1, 0.137);
+INSERT INTO wtwin VALUES (20, NULL, 1, -1, -0.25);
+INSERT INTO wtwin VALUES (5, 1, 1, NULL, -0.737);
+INSERT INTO wtwin VALUES (11, 3, 2, 18, 0.103);
+INSERT INTO wtwin VALUES (7, 1.0, 2, 3, -0.668);
+INSERT INTO wtwin VALUES (9, 2.0, 1, NULL, -0.932);
+INSERT INTO wtwin VALUES (15, 3.0, 3, 4, 0.242);
+INSERT INTO wtwin VALUES (10, 2.0, 1, -2, 0.844);
+INSERT INTO wtwin VALUES (18, 2.0, 3, 6, 0.129);
+INSERT INTO wtwin VALUES (3, 2.0, 4, 4, 0.535);
+INSERT INTO wtwin VALUES (2, 1, 3, 16, 0.065);
+INSERT INTO wtwin VALUES (16, 3, 3, 1, 0.466);
+INSERT INTO wtwin VALUES (4, 1.0, 1, 16, 0.2);
+INSERT INTO wtwin VALUES (1, 2, 3, 2, 0.02);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, MAX((wtwin.f COLLATE BINARY)) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE wtwin.v > 3;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MAX((wtwin.f COLLATE BINARY)) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, MAX((wtwin.f COLLATE BINARY)) OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE wtwin.v > 3) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC)
+filter: typeof(wtwin.p) = 'integer'
+Q     -> 3 rows: [2, 1] [5, 0.5] [7, 1]
+truth -> 3 rows: [2, 1] [5, 0.3333333333333333] [7, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (4, NULL, 3, 12, -0.949);
+INSERT INTO wtwin VALUES (8, 1, 2, NULL, 0.415);
+INSERT INTO wtwin VALUES (5, 1, 1, -5, 0.878);
+INSERT INTO wtwin VALUES (1, 2.0, 1, -1, 0.55);
+INSERT INTO wtwin VALUES (3, NULL, 4, 17, 0.973);
+INSERT INTO wtwin VALUES (6, 1.0, 3, 4, -0.237);
+INSERT INTO wtwin VALUES (7, 2, 1, 11, -0.612);
+INSERT INTO wtwin VALUES (2, 1, 1, 15, -0.698);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'integer';
+WITH wtwin AS MATERIALIZED (SELECT wtwin.rowid AS wk0, wtwin.*, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE wtwin.o <> 2) SELECT wtwin.wk0, wtwin.w FROM wtwin WHERE typeof(wtwin.p) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, CUME_DIST() OVER (PARTITION BY wtwin.p ORDER BY wtwin.f DESC) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: SUM(wtwin.v) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p)
+filter: quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))
+Q     -> 14 rows: [3, 23] [4, NULL] [5, 30] [6, 6] [8, 23] [10, 23] [11, 30] [12, 23] [14, NULL] [15, 6] [17, NULL] [18, NULL] ...
+truth -> 14 rows: [3, 33] [4, NULL] [5, 26] [6, 24] [8, 33] [10, 33] [11, 26] [12, 33] [14, NULL] [15, 24] [17, NULL] [18, NULL] ...
+same rows, 9 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (4, NULL, 1, 15, 0.518);
+INSERT INTO wtwin VALUES (3, 2, 4, 16, -0.202);
+INSERT INTO wtwin VALUES (17, NULL, 1, -2, 0.279);
+INSERT INTO wtwin VALUES (2, 2.0, 4, 0, 0.126);
+INSERT INTO wtwin VALUES (5, 1, 2, 1, 0.924);
+INSERT INTO wtwin VALUES (8, 2, 1, 10, 0.78);
+INSERT INTO wtwin VALUES (16, 2.0, 3, 10, -0.453);
+INSERT INTO wtwin VALUES (19, NULL, 2, -3, 0.609);
+INSERT INTO wtwin VALUES (18, NULL, 3, -1, 0.046);
+INSERT INTO wtwin VALUES (20, 1, 3, 17, 0.04);
+INSERT INTO wtwin VALUES (6, 3, 2, 4, -0.615);
+INSERT INTO wtwin VALUES (10, 2, 4, -3, -0.203);
+INSERT INTO wtwin VALUES (15, 3, 4, 2, 0.736);
+INSERT INTO wtwin VALUES (11, 1, 3, 12, 0.15);
+INSERT INTO wtwin VALUES (14, NULL, 3, -4, -0.073);
+INSERT INTO wtwin VALUES (1, 3.0, 4, 18, -0.399);
+INSERT INTO wtwin VALUES (13, 1.0, 4, NULL, -0.833);
+INSERT INTO wtwin VALUES (12, 2, 4, NULL, 0.4);
+INSERT INTO wtwin VALUES (7, 2.0, 1, NULL, 0.539);
+INSERT INTO wtwin VALUES (9, 1.0, 3, -4, -0.645);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, SUM(wtwin.v) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.v) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, SUM(wtwin.v) FILTER (WHERE wtwin.p IS NOT NULL) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: COUNT(*) OVER (PARTITION BY wtwin.p)
+filter: CAST(wtwin.p AS TEXT) LIKE '%.0'
+Q     -> 1 rows: [2, 1]
+truth -> 1 rows: [2, 3]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (7, 2.0, 2, -4, 0.773);
+INSERT INTO wtwin VALUES (5, 2, 4, 2, 0.222);
+INSERT INTO wtwin VALUES (4, 3, 4, 19, 0.364);
+INSERT INTO wtwin VALUES (8, 3, 4, 4, -0.651);
+INSERT INTO wtwin VALUES (2, 2.0, 1, 6, -0.263);
+INSERT INTO wtwin VALUES (6, NULL, 1, -3, -0.868);
+INSERT INTO wtwin VALUES (1, NULL, 4, -2, -0.332);
+INSERT INTO wtwin VALUES (9, NULL, 1, 0, 0.32);
+INSERT INTO wtwin VALUES (3, 2, 3, -4, -0.065);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE CAST(wtwin.p AS TEXT) LIKE '%.0';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE CAST(wtwin.p AS TEXT) LIKE '%.0';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE CAST(wtwin.p AS TEXT) LIKE '%.0';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o)
+filter: quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))
+Q     -> 10 rows: [1, 3] [2, 3] [4, 1] [5, 3] [6, 2] [7, 2] [9, 1] [11, 3] [12, 1] [14, 4]
+truth -> 10 rows: [1, 4] [2, 3] [4, 2] [5, 4] [6, 2] [7, 5] [9, 1] [11, 4] [12, 1] [14, 5]
+same rows, 6 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (11, 2, 2, 3, -0.422);
+INSERT INTO wtwin VALUES (8, 1.0, 3, 6, 0.725);
+INSERT INTO wtwin VALUES (13, 3.0, 2, 6, -0.426);
+INSERT INTO wtwin VALUES (14, 2, 4, 8, -0.695);
+INSERT INTO wtwin VALUES (9, NULL, 1, 19, 0.359);
+INSERT INTO wtwin VALUES (12, 1, 2, 5, -0.875);
+INSERT INTO wtwin VALUES (10, 2.0, 1, -2, 0.256);
+INSERT INTO wtwin VALUES (1, 2, 2, -1, -0.475);
+INSERT INTO wtwin VALUES (4, 3, 4, 19, -0.81);
+INSERT INTO wtwin VALUES (15, 1.0, 4, 14, -0.305);
+INSERT INTO wtwin VALUES (3, 1.0, 3, -4, -0.203);
+INSERT INTO wtwin VALUES (2, NULL, 4, 1, 0.229);
+INSERT INTO wtwin VALUES (7, 1, 4, -5, 0.511);
+INSERT INTO wtwin VALUES (5, 2, 2, 4, -0.206);
+INSERT INTO wtwin VALUES (6, NULL, 3, -3, 0.296);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id)
+filter: quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER))
+Q     -> 7 rows: [1, 1] [4, 1] [5, 1] [8, 2] [12, 2] [13, 3] [15, 2]
+truth -> 7 rows: [1, 1] [4, 1] [5, 1] [8, 3] [12, 4] [13, 5] [15, 2]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (7, 1.0, 3, 18, 0.801);
+INSERT INTO wtwin VALUES (2, 3.0, 1, 18, 0.861);
+INSERT INTO wtwin VALUES (15, NULL, 3, 18, 0.511);
+INSERT INTO wtwin VALUES (13, 1, 4, -5, 0.497);
+INSERT INTO wtwin VALUES (1, 3, 3, 16, 0.173);
+INSERT INTO wtwin VALUES (17, 3.0, 3, 16, -0.513);
+INSERT INTO wtwin VALUES (10, 3.0, 3, 18, 0.167);
+INSERT INTO wtwin VALUES (12, 1, 4, NULL, -0.391);
+INSERT INTO wtwin VALUES (11, 1.0, 2, 15, -0.533);
+INSERT INTO wtwin VALUES (8, 3, 1, 1, 0.991);
+INSERT INTO wtwin VALUES (6, 2.0, 2, -4, -0.819);
+INSERT INTO wtwin VALUES (16, 1, 2, 8, -0.148);
+INSERT INTO wtwin VALUES (14, 3, 2, 5, 0.447);
+INSERT INTO wtwin VALUES (5, NULL, 1, -1, 0.923);
+INSERT INTO wtwin VALUES (9, 1.0, 3, 14, 0.149);
+INSERT INTO wtwin VALUES (3, 2.0, 1, -4, 0.812);
+INSERT INTO wtwin VALUES (4, 1, 4, 13, 0.09);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, DENSE_RANK() OVER (PARTITION BY wtwin.p ORDER BY wtwin.id) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE quote(wtwin.p) = quote(CAST(wtwin.p AS INTEGER));
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o GROUPS BETWEEN 2 PRECEDING AND CURRENT ROW)
+filter: typeof(wtwin.p) = 'real'
+Q     -> 8 rows: [1, 2] [4, 3] [7, 1] [11, 2] [14, 2] [15, 1] [16, 3] [18, 1]
+truth -> 8 rows: [1, 4] [4, 6] [7, 3] [11, 3] [14, 5] [15, 1] [16, 3] [18, 4]
+same rows, 6 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (3, NULL, 4, 18, -0.822);
+INSERT INTO wtwin VALUES (15, 1.0, 2, 5, -0.528);
+INSERT INTO wtwin VALUES (8, 2, 2, 16, -0.894);
+INSERT INTO wtwin VALUES (11, 1.0, 3, 15, 0.621);
+INSERT INTO wtwin VALUES (6, NULL, 2, 16, -0.057);
+INSERT INTO wtwin VALUES (7, 3.0, 1, 16, -0.543);
+INSERT INTO wtwin VALUES (4, 2.0, 4, 5, 0.526);
+INSERT INTO wtwin VALUES (10, 2, 2, 0, -0.584);
+INSERT INTO wtwin VALUES (1, 3.0, 2, 2, -0.865);
+INSERT INTO wtwin VALUES (17, NULL, 3, 4, 0.255);
+INSERT INTO wtwin VALUES (2, 3, 1, 11, -0.287);
+INSERT INTO wtwin VALUES (5, 2, 2, NULL, 0.415);
+INSERT INTO wtwin VALUES (12, 1, 3, 1, 0.312);
+INSERT INTO wtwin VALUES (16, 3.0, 4, 16, 0.965);
+INSERT INTO wtwin VALUES (18, 2.0, 2, NULL, 0.553);
+INSERT INTO wtwin VALUES (14, 2.0, 3, 11, 0.38);
+INSERT INTO wtwin VALUES (13, 3, 1, NULL, 0.852);
+INSERT INTO wtwin VALUES (9, 3, 3, 4, -0.838);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o GROUPS BETWEEN 2 PRECEDING AND CURRENT ROW) AS w FROM wtwin WHERE 1=1;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o GROUPS BETWEEN 2 PRECEDING AND CURRENT ROW) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(*) OVER (PARTITION BY wtwin.p ORDER BY wtwin.o GROUPS BETWEEN 2 PRECEDING AND CURRENT ROW) AS w FROM wtwin WHERE 1=1) AS wtwin WHERE typeof(wtwin.p) = 'real';
+
+==== sqlite3 FENCE | designed table / value-distinguishing filter on the partition column | +1s
+window: COUNT(wtwin.v) OVER (PARTITION BY wtwin.p)
+filter: typeof(wtwin.p) = 'integer'
+Q     -> 8 rows: [4, 3] [5, 3] [10, 4] [13, 4] [15, 4] [16, 3] [17, 1] [19, 4]
+truth -> 8 rows: [4, 4] [5, 4] [10, 5] [13, 5] [15, 5] [16, 4] [17, 3] [19, 5]
+same rows, 8 wrong window value(s)
+DROP TABLE IF EXISTS wtwin;
+CREATE TEMP TABLE wtwin(id INTEGER PRIMARY KEY, p, o INTEGER, v INTEGER, f REAL);
+INSERT INTO wtwin VALUES (13, 2, 4, 18, 0.308);
+INSERT INTO wtwin VALUES (4, 1, 4, 2, 0.052);
+INSERT INTO wtwin VALUES (11, 3, 2, 12, 0.037);
+INSERT INTO wtwin VALUES (16, 1, 1, -1, 0.227);
+INSERT INTO wtwin VALUES (14, 3.0, 2, 13, -0.967);
+INSERT INTO wtwin VALUES (3, 3.0, 2, 10, 0.572);
+INSERT INTO wtwin VALUES (19, 2, 1, 15, -0.392);
+INSERT INTO wtwin VALUES (15, 2, 3, 8, -0.125);
+INSERT INTO wtwin VALUES (9, 3.0, 1, -4, 0.468);
+INSERT INTO wtwin VALUES (5, 1, 3, 13, 0.835);
+INSERT INTO wtwin VALUES (6, 2.0, 2, 5, 0.63);
+INSERT INTO wtwin VALUES (10, 2, 4, 8, 0.205);
+INSERT INTO wtwin VALUES (7, 3.0, 4, 11, 0.386);
+INSERT INTO wtwin VALUES (1, 3.0, 2, 17, 0.581);
+INSERT INTO wtwin VALUES (8, 2.0, 1, 6, -0.582);
+INSERT INTO wtwin VALUES (18, 3, 2, 14, -0.673);
+INSERT INTO wtwin VALUES (2, NULL, 1, 1, 0.86);
+INSERT INTO wtwin VALUES (12, 1.0, 4, -1, 0.605);
+INSERT INTO wtwin VALUES (17, 3, 3, 5, -0.99);
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT wtwin.rowid AS wk0, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN wtwin ON wtwin.rowid IS wfence.wk0 WHERE typeof(wtwin.p) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT wtwin.wk0, wtwin.w FROM (SELECT wtwin.rowid AS wk0, wtwin.*, COUNT(wtwin.v) OVER (PARTITION BY wtwin.p) AS w FROM wtwin WHERE wtwin.o <> 2) AS wtwin WHERE typeof(wtwin.p) = 'integer';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +224s
+window: COUNT(t1.c0) OVER (PARTITION BY t1.c0)
+filter: (typeof(t1.c0) = 'integer') AND {W} IS NOT NULL
+Q     -> 2 rows: [3, 1] [5, 1]
+truth -> 2 rows: [3, 1] [5, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t1.rowid AS wk0, COUNT(t1.c0) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(t1.c0) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1) AS t1 WHERE (typeof(t1.c0) = 'integer') AND t1.w IS NOT NULL;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t1 ON t1.rowid IS wfence.wk0 WHERE (typeof(t1.c0) = 'integer') AND wfence.w IS NOT NULL;
+DROP TABLE IF EXISTS wfence;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(t1.c0) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1) AS t1 WHERE (typeof(t1.c0) = 'integer') AND t1.w IS NOT NULL;
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +224s
+window: COUNT(*) OVER (PARTITION BY t1.c0)
+filter: CAST(t1.c0 AS TEXT) LIKE '%.0'
+Q     -> 1 rows: [7, 1]
+truth -> 1 rows: [7, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t1.rowid AS wk0, COUNT(*) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(*) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1) AS t1 WHERE CAST(t1.c0 AS TEXT) LIKE '%.0';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t1 ON t1.rowid IS wfence.wk0 WHERE CAST(t1.c0 AS TEXT) LIKE '%.0';
+WITH t1 AS MATERIALIZED (SELECT t1.rowid AS wk0, t1.*, COUNT(*) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1) SELECT t1.wk0, t1.w FROM t1 WHERE CAST(t1.c0 AS TEXT) LIKE '%.0';
+DROP TABLE IF EXISTS wfence;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(*) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1) AS t1 WHERE CAST(t1.c0 AS TEXT) LIKE '%.0';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +298s
+window: SUM(t0.c0) FILTER (WHERE t0.c0 IS NOT NULL) OVER (PARTITION BY t0.c0)
+filter: typeof(t0.c0) = 'integer'
+Q     -> 3 rows: [13, 1825748713] [15, 2065610502] [19, 1968965376]
+truth -> 3 rows: [13, 3651497426] [15, 2065610502] [19, 1968965376]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, SUM(t0.c0) FILTER (WHERE t0.c0 IS NOT NULL) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c0) FILTER (WHERE t0.c0 IS NOT NULL) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c0) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE typeof(t0.c0) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c0) FILTER (WHERE t0.c0 IS NOT NULL) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c0) = 'integer';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +298s
+window: COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC RANGE BETWEEN 0 FOLLOWING AND 3 FOLLOWING)
+filter: typeof(t0.c0) = 'real'
+Q     -> 2 rows: [17, 1] [23, 1]
+truth -> 2 rows: [17, 2] [23, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC RANGE BETWEEN 0 FOLLOWING AND 3 FOLLOWING) AS w FROM t0 WHERE t0.c0;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC RANGE BETWEEN 0 FOLLOWING AND 3 FOLLOWING) AS w FROM t0 WHERE t0.c0) AS t0 WHERE typeof(t0.c0) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE typeof(t0.c0) = 'real';
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC RANGE BETWEEN 0 FOLLOWING AND 3 FOLLOWING) AS w FROM t0 WHERE t0.c0) SELECT t0.wk0, t0.w FROM t0 WHERE typeof(t0.c0) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC RANGE BETWEEN 0 FOLLOWING AND 3 FOLLOWING) AS w FROM t0 WHERE t0.c0) AS t0 WHERE typeof(t0.c0) = 'real';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +298s
+window: COUNT(t0.c0) OVER (PARTITION BY t0.c0)
+filter: quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER))
+Q     -> 3 rows: [13, 1] [15, 1] [19, 1]
+truth -> 3 rows: [13, 2] [15, 1] [19, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE (((t0.c0, t0.c0, t0.c0, t0.c0, 0x5ce0c302)) NOT BETWEEN ((CAST(t0.c0 AS BLOB), (t0.c0 IN ()), ((t0.c0) IS FALSE), LENGTH(t0.c0), ((t0.c0)<>(t0.c0)))) AND ((0.4359744938111567, ((x'81e2')<<(t0.c0)), (((t0.c0))<=((t0.c0))), t0.c0, '413128623')));
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE (((t0.c0, t0.c0, t0.c0, t0.c0, 0x5ce0c302)) NOT BETWEEN ((CAST(t0.c0 AS BLOB), (t0.c0 IN ()), ((t0.c0) IS FALSE), LENGTH(t0.c0), ((t0.c0)<>(t0.c0)))) AND ((0.4359744938111567, ((x'81e2')<<(t0.c0)), (((t0.c0))<=((t0.c0))), t0.c0, '413128623')))) AS t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE (((t0.c0, t0.c0, t0.c0, t0.c0, 0x5ce0c302)) NOT BETWEEN ((CAST(t0.c0 AS BLOB), (t0.c0 IN ()), ((t0.c0) IS FALSE), LENGTH(t0.c0), ((t0.c0)<>(t0.c0)))) AND ((0.4359744938111567, ((x'81e2')<<(t0.c0)), (((t0.c0))<=((t0.c0))), t0.c0, '413128623')))) AS t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +405s
+window: COUNT(t0.c0) OVER (PARTITION BY t0.c0)
+filter: typeof(t0.c0) = 'integer'
+Q     -> 1 rows: [11, 1]
+truth -> 1 rows: [11, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c0) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE typeof(t0.c0) = 'integer';
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) SELECT t0.wk0, t0.w FROM t0 WHERE typeof(t0.c0) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c0) = 'integer';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +405s
+window: COUNT(t0.c0) OVER (PARTITION BY t0.c0)
+filter: typeof(t0.c0) = 'integer'
+Q     -> 1 rows: [11, 1]
+truth -> 1 rows: [11, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE ((0.614018906211849) NOT BETWEEN (((t0.c0)+(t0.c0))) AND (((t0.c0) NOT BETWEEN (t0.c0) AND (t0.c0))));
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE ((0.614018906211849) NOT BETWEEN (((t0.c0)+(t0.c0))) AND (((t0.c0) NOT BETWEEN (t0.c0) AND (t0.c0))))) AS t0 WHERE typeof(t0.c0) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE typeof(t0.c0) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE ((0.614018906211849) NOT BETWEEN (((t0.c0)+(t0.c0))) AND (((t0.c0) NOT BETWEEN (t0.c0) AND (t0.c0))))) AS t0 WHERE typeof(t0.c0) = 'integer';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +441s
+window: COUNT(t0.c2) OVER (PARTITION BY t0.c2)
+filter: typeof(t0.c2) = 'real'
+Q     -> 1 rows: [4, 1]
+truth -> 1 rows: [4, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(t0.c2) OVER (PARTITION BY t0.c2) AS w FROM t0 WHERE SUBSTR(((((t0.c2)OR(t0.c4)))AND(t0.c0)), ((t0.c3)>(t0.c3)));
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c2) OVER (PARTITION BY t0.c2) AS w FROM t0 WHERE SUBSTR(((((t0.c2)OR(t0.c4)))AND(t0.c0)), ((t0.c3)>(t0.c3)))) AS t0 WHERE typeof(t0.c2) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE typeof(t0.c2) = 'real';
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c2) OVER (PARTITION BY t0.c2) AS w FROM t0 WHERE SUBSTR(((((t0.c2)OR(t0.c4)))AND(t0.c0)), ((t0.c3)>(t0.c3)))) SELECT t0.wk0, t0.w FROM t0 WHERE typeof(t0.c2) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c2) OVER (PARTITION BY t0.c2) AS w FROM t0 WHERE SUBSTR(((((t0.c2)OR(t0.c4)))AND(t0.c0)), ((t0.c3)>(t0.c3)))) AS t0 WHERE typeof(t0.c2) = 'real';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +441s
+window: COUNT(*) OVER (PARTITION BY t0.c2)
+filter: typeof(t0.c2) = 'integer'
+Q     -> 1 rows: [2, 1]
+truth -> 1 rows: [2, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(*) OVER (PARTITION BY t0.c2) AS w FROM t0 WHERE CASE ((((t0.c2)AND(t0.c1)))OR('F-'))  WHEN ((t0.c2)AND(x'')) THEN ((t0.c2)<=(t0.c1)) ELSE ((t0.c0)+(t0.c1)) END;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c2) AS w FROM t0 WHERE CASE ((((t0.c2)AND(t0.c1)))OR('F-'))  WHEN ((t0.c2)AND(x'')) THEN ((t0.c2)<=(t0.c1)) ELSE ((t0.c0)+(t0.c1)) END) AS t0 WHERE typeof(t0.c2) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE typeof(t0.c2) = 'integer';
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c2) AS w FROM t0 WHERE CASE ((((t0.c2)AND(t0.c1)))OR('F-'))  WHEN ((t0.c2)AND(x'')) THEN ((t0.c2)<=(t0.c1)) ELSE ((t0.c0)+(t0.c1)) END) SELECT t0.wk0, t0.w FROM t0 WHERE typeof(t0.c2) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c2) AS w FROM t0 WHERE CASE ((((t0.c2)AND(t0.c1)))OR('F-'))  WHEN ((t0.c2)AND(x'')) THEN ((t0.c2)<=(t0.c1)) ELSE ((t0.c0)+(t0.c1)) END) AS t0 WHERE typeof(t0.c2) = 'integer';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +462s
+window: COUNT(*) OVER (PARTITION BY t0.c2)
+filter: typeof(t0.c2) = 'integer'
+Q     -> 2 rows: [5, 1] [9, 1]
+truth -> 2 rows: [5, 2] [9, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(*) OVER (PARTITION BY t0.c2) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c2) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c2) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE typeof(t0.c2) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c2) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c2) = 'integer';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +467s
+window: COUNT(t1.c0) OVER (PARTITION BY t1.c0)
+filter: typeof(t1.c0) = 'real'
+Q     -> 6 rows: [1, 1] [2, 4] [3, 1] [5, 4] [6, 4] [8, 4]
+truth -> 6 rows: [1, 1] [2, 4] [3, 2] [5, 4] [6, 4] [8, 4]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t1.rowid AS wk0, COUNT(t1.c0) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(t1.c0) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1) AS t1 WHERE typeof(t1.c0) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t1 ON t1.rowid IS wfence.wk0 WHERE typeof(t1.c0) = 'real';
+WITH t1 AS MATERIALIZED (SELECT t1.rowid AS wk0, t1.*, COUNT(t1.c0) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1) SELECT t1.wk0, t1.w FROM t1 WHERE typeof(t1.c0) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(t1.c0) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1) AS t1 WHERE typeof(t1.c0) = 'real';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +740s
+window: COUNT(t1.c0) OVER (PARTITION BY t1.c0 ORDER BY t1.c0)
+filter: quote(t1.c0) = quote(CAST(t1.c0 AS INTEGER))
+Q     -> 3 rows: [1, 0] [4, 1] [6, 0]
+truth -> 3 rows: [1, 0] [4, 2] [6, 0]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t1.rowid AS wk0, COUNT(t1.c0) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) AS w FROM t1 WHERE 1=1;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(t1.c0) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) AS w FROM t1 WHERE 1=1) AS t1 WHERE quote(t1.c0) = quote(CAST(t1.c0 AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t1 ON t1.rowid IS wfence.wk0 WHERE quote(t1.c0) = quote(CAST(t1.c0 AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(t1.c0) OVER (PARTITION BY t1.c0 ORDER BY t1.c0) AS w FROM t1 WHERE 1=1) AS t1 WHERE quote(t1.c0) = quote(CAST(t1.c0 AS INTEGER));
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +740s
+window: SUM(t1.c0) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.c0)
+filter: quote(t1.c0) = quote(CAST(t1.c0 AS INTEGER))
+Q     -> 3 rows: [1, NULL] [4, 414990900] [6, NULL]
+truth -> 3 rows: [1, NULL] [4, 829981800] [6, NULL]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t1.rowid AS wk0, SUM(t1.c0) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.c0) AS w FROM t1 WHERE 1=1;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, SUM(t1.c0) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.c0) AS w FROM t1 WHERE 1=1) AS t1 WHERE quote(t1.c0) = quote(CAST(t1.c0 AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t1 ON t1.rowid IS wfence.wk0 WHERE quote(t1.c0) = quote(CAST(t1.c0 AS INTEGER));
+WITH t1 AS MATERIALIZED (SELECT t1.rowid AS wk0, t1.*, SUM(t1.c0) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.c0) AS w FROM t1 WHERE 1=1) SELECT t1.wk0, t1.w FROM t1 WHERE quote(t1.c0) = quote(CAST(t1.c0 AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, SUM(t1.c0) OVER (PARTITION BY t1.c0 ORDER BY t1.c0, t1.c0) AS w FROM t1 WHERE 1=1) AS t1 WHERE quote(t1.c0) = quote(CAST(t1.c0 AS INTEGER));
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +740s
+window: SUM(t1.c0) FILTER (WHERE t1.c0 IS NOT NULL) OVER (PARTITION BY t1.c0)
+filter: (quote(t1.c0) = quote(CAST(t1.c0 AS INTEGER))) AND {W} IS NOT NULL
+Q     -> 1 rows: [4, 414990900]
+truth -> 1 rows: [4, 829981800]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t1.rowid AS wk0, SUM(t1.c0) FILTER (WHERE t1.c0 IS NOT NULL) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE '-1746359679';
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, SUM(t1.c0) FILTER (WHERE t1.c0 IS NOT NULL) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE '-1746359679') AS t1 WHERE (quote(t1.c0) = quote(CAST(t1.c0 AS INTEGER))) AND t1.w IS NOT NULL;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t1 ON t1.rowid IS wfence.wk0 WHERE (quote(t1.c0) = quote(CAST(t1.c0 AS INTEGER))) AND wfence.w IS NOT NULL;
+WITH t1 AS MATERIALIZED (SELECT t1.rowid AS wk0, t1.*, SUM(t1.c0) FILTER (WHERE t1.c0 IS NOT NULL) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE '-1746359679') SELECT t1.wk0, t1.w FROM t1 WHERE (quote(t1.c0) = quote(CAST(t1.c0 AS INTEGER))) AND t1.w IS NOT NULL;
+DROP TABLE IF EXISTS wfence;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, SUM(t1.c0) FILTER (WHERE t1.c0 IS NOT NULL) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE '-1746359679') AS t1 WHERE (quote(t1.c0) = quote(CAST(t1.c0 AS INTEGER))) AND t1.w IS NOT NULL;
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +740s
+window: SUM(t1.c0) OVER (PARTITION BY t1.c0)
+filter: (typeof(t1.c0) = 'real') AND {W} IS NOT NULL
+Q     -> 3 rows: [2, 0.7687237903348727] [3, 0.11617164552193804] [5, 414990900]
+truth -> 3 rows: [2, 0.7687237903348727] [3, 0.11617164552193804] [5, 829981800]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t1.rowid AS wk0, SUM(t1.c0) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE CASE (+ (t1.c0))  WHEN (((t1.c0))>=((t1.c0))) THEN (((t1.c0, t1.c0, t1.c0)) NOT BETWEEN ((t1.c0, t1.c0, t1.c0)) AND ((t1.c0, t1.c0, 0Xffffffffd6c5eec5))) ELSE NULLIF(t1.c0, 0X71b0d438) END;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, SUM(t1.c0) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE CASE (+ (t1.c0))  WHEN (((t1.c0))>=((t1.c0))) THEN (((t1.c0, t1.c0, t1.c0)) NOT BETWEEN ((t1.c0, t1.c0, t1.c0)) AND ((t1.c0, t1.c0, 0Xffffffffd6c5eec5))) ELSE NULLIF(t1.c0, 0X71b0d438) END) AS t1 WHERE (typeof(t1.c0) = 'real') AND t1.w IS NOT NULL;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t1 ON t1.rowid IS wfence.wk0 WHERE (typeof(t1.c0) = 'real') AND wfence.w IS NOT NULL;
+DROP TABLE IF EXISTS wfence;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, SUM(t1.c0) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE CASE (+ (t1.c0))  WHEN (((t1.c0))>=((t1.c0))) THEN (((t1.c0, t1.c0, t1.c0)) NOT BETWEEN ((t1.c0, t1.c0, t1.c0)) AND ((t1.c0, t1.c0, 0Xffffffffd6c5eec5))) ELSE NULLIF(t1.c0, 0X71b0d438) END) AS t1 WHERE (typeof(t1.c0) = 'real') AND t1.w IS NOT NULL;
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +859s
+window: COUNT(*) OVER (PARTITION BY t1.c0)
+filter: typeof(t1.c0) = 'real'
+Q     -> 8 rows: [2, 1] [7, 1] [8, 1] [11, 2] [12, 2] [19, 1] [21, 1] [25, 1]
+truth -> 8 rows: [2, 1] [7, 1] [8, 1] [11, 3] [12, 3] [19, 1] [21, 1] [25, 1]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t1.rowid AS wk0, COUNT(*) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(*) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1) AS t1 WHERE typeof(t1.c0) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t1 ON t1.rowid IS wfence.wk0 WHERE typeof(t1.c0) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(*) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1) AS t1 WHERE typeof(t1.c0) = 'real';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +940s
+window: COUNT(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0)
+filter: typeof(t0.c0) = 'integer'
+Q     -> 3 rows: [4, 1] [20, 1] [33, 1]
+truth -> 3 rows: [4, 2] [20, 1] [33, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c0) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE typeof(t0.c0) = 'integer';
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0) AS w FROM t0 WHERE 1=1) SELECT t0.wk0, t0.w FROM t0 WHERE typeof(t0.c0) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c0) = 'integer';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +940s
+window: COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC RANGE BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING)
+filter: CAST(t0.c0 AS TEXT) LIKE '%.0'
+Q     -> 1 rows: [36, 1]
+truth -> 1 rows: [36, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC RANGE BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC RANGE BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING) AS w FROM t0 WHERE 1=1) AS t0 WHERE CAST(t0.c0 AS TEXT) LIKE '%.0';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE CAST(t0.c0 AS TEXT) LIKE '%.0';
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC RANGE BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING) AS w FROM t0 WHERE 1=1) SELECT t0.wk0, t0.w FROM t0 WHERE CAST(t0.c0 AS TEXT) LIKE '%.0';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC RANGE BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING) AS w FROM t0 WHERE 1=1) AS t0 WHERE CAST(t0.c0 AS TEXT) LIKE '%.0';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +940s
+window: SUM(t0.c0) OVER (PARTITION BY t0.c0)
+filter: typeof(t0.c0) = 'integer'
+Q     -> 3 rows: [4, 1935988270] [20, -360792559] [33, -289130777]
+truth -> 3 rows: [4, 3871976540] [20, -360792559] [33, -289130777]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, SUM(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c0) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE typeof(t0.c0) = 'integer';
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) SELECT t0.wk0, t0.w FROM t0 WHERE typeof(t0.c0) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c0) = 'integer';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +940s
+window: COUNT(t0.c0) OVER (PARTITION BY t0.c0)
+filter: typeof(t0.c0) = 'integer'
+Q     -> 3 rows: [4, 1] [20, 1] [33, 1]
+truth -> 3 rows: [4, 2] [20, 1] [33, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c0) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE typeof(t0.c0) = 'integer';
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) SELECT t0.wk0, t0.w FROM t0 WHERE typeof(t0.c0) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c0) = 'integer';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +940s
+window: COUNT(t0.c0) FILTER (WHERE t0.c0 IS NOT NULL) OVER (PARTITION BY t0.c0)
+filter: CAST(t0.c0 AS TEXT) LIKE '%.0'
+Q     -> 1 rows: [36, 1]
+truth -> 1 rows: [36, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(t0.c0) FILTER (WHERE t0.c0 IS NOT NULL) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) FILTER (WHERE t0.c0 IS NOT NULL) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE CAST(t0.c0 AS TEXT) LIKE '%.0';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE CAST(t0.c0 AS TEXT) LIKE '%.0';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) FILTER (WHERE t0.c0 IS NOT NULL) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE CAST(t0.c0 AS TEXT) LIKE '%.0';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +1118s
+window: COUNT(*) OVER (PARTITION BY t0.c0)
+filter: quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER))
+Q     -> 14 rows: [3, 8] [5, 8] [12, 8] [13, 8] [18, 1] [21, 1] [24, 8] [27, 2] [28, 8] [29, 8] [32, 8] [34, 2] ...
+truth -> 14 rows: [3, 8] [5, 8] [12, 8] [13, 8] [18, 1] [21, 1] [24, 8] [27, 3] [28, 8] [29, 8] [32, 8] [34, 3] ...
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +1118s
+window: SUM(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0)
+filter: typeof(t0.c0) = 'real'
+Q     -> 6 rows: [4, 0.988654680914556] [10, 0.20122430932559876] [15, 0.2450036375180087] [25, -483534336] [31, 0.9082941101993143] [40, 581925050]
+truth -> 6 rows: [4, 0.988654680914556] [10, 0.20122430932559876] [15, 0.2450036375180087] [25, -483534336] [31, 0.9082941101993143] [40, 1745775150]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, SUM(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c0) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE typeof(t0.c0) = 'real';
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0) AS w FROM t0 WHERE 1=1) SELECT t0.wk0, t0.w FROM t0 WHERE typeof(t0.c0) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c0) = 'real';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +1118s
+window: COUNT(t0.c0) OVER (PARTITION BY t0.c0)
+filter: (typeof(t0.c0) = 'real') AND {W} IS NOT NULL
+Q     -> 6 rows: [4, 1] [10, 1] [15, 1] [25, 1] [31, 1] [40, 1]
+truth -> 6 rows: [4, 1] [10, 1] [15, 1] [25, 1] [31, 1] [40, 3]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE (typeof(t0.c0) = 'real') AND t0.w IS NOT NULL;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE (typeof(t0.c0) = 'real') AND wfence.w IS NOT NULL;
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) SELECT t0.wk0, t0.w FROM t0 WHERE (typeof(t0.c0) = 'real') AND t0.w IS NOT NULL;
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE (typeof(t0.c0) = 'real') AND t0.w IS NOT NULL;
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +1118s
+window: SUM(t0.c0) OVER (PARTITION BY t0.c0)
+filter: quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER))
+Q     -> 6 rows: [18, -976678335] [21, 760793705] [27, 1163850100] [34, 1163850100] [37, -1553135687] [39, 1103580613]
+truth -> 6 rows: [18, -976678335] [21, 760793705] [27, 1745775150] [34, 1745775150] [37, -1553135687] [39, 1103580613]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, SUM(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE (((((t0.c0, t0.c0, t0.c0))==((t0.c0, t0.c0, t0.c0)))) NOT NULL);
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE (((((t0.c0, t0.c0, t0.c0))==((t0.c0, t0.c0, t0.c0)))) NOT NULL)) AS t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE (((((t0.c0, t0.c0, t0.c0))==((t0.c0, t0.c0, t0.c0)))) NOT NULL)) SELECT t0.wk0, t0.w FROM t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE (((((t0.c0, t0.c0, t0.c0))==((t0.c0, t0.c0, t0.c0)))) NOT NULL)) AS t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +1119s
+window: ROW_NUMBER() OVER (PARTITION BY t0.c2 ORDER BY t0.c0 NULLS LAST, t0.rowid)
+filter: quote(t0.c2) = quote(CAST(t0.c2 AS INTEGER))
+Q     -> 16 rows: [2, 1] [3, 6] [6, 4] [7, 7] [8, 8] [9, 9] [10, 10] [11, 11] [12, 12] [13, 13] [16, 5] [17, 14] ...
+truth -> 16 rows: [2, 2] [3, 6] [6, 4] [7, 7] [8, 8] [9, 9] [10, 10] [11, 11] [12, 12] [13, 13] [16, 5] [17, 14] ...
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, ROW_NUMBER() OVER (PARTITION BY t0.c2 ORDER BY t0.c0 NULLS LAST, t0.rowid) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, ROW_NUMBER() OVER (PARTITION BY t0.c2 ORDER BY t0.c0 NULLS LAST, t0.rowid) AS w FROM t0 WHERE 1=1) AS t0 WHERE quote(t0.c2) = quote(CAST(t0.c2 AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE quote(t0.c2) = quote(CAST(t0.c2 AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, ROW_NUMBER() OVER (PARTITION BY t0.c2 ORDER BY t0.c0 NULLS LAST, t0.rowid) AS w FROM t0 WHERE 1=1) AS t0 WHERE quote(t0.c2) = quote(CAST(t0.c2 AS INTEGER));
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +1300s
+window: COUNT(t0.c0) OVER (PARTITION BY t0.c0)
+filter: quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER))
+Q     -> 5 rows: [19, 1] [24, 1] [37, 2] [40, 1] [42, 2]
+truth -> 5 rows: [19, 3] [24, 1] [37, 2] [40, 1] [42, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE (+ (((t0.c0) NOT BETWEEN ('1513151719') AND (t0.c0))));
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE (+ (((t0.c0) NOT BETWEEN ('1513151719') AND (t0.c0))))) AS t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE (+ (((t0.c0) NOT BETWEEN ('1513151719') AND (t0.c0))))) SELECT t0.wk0, t0.w FROM t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE (+ (((t0.c0) NOT BETWEEN ('1513151719') AND (t0.c0))))) AS t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +1300s
+window: SUM(t0.c0) OVER (PARTITION BY t0.c0)
+filter: CAST(t0.c0 AS TEXT) LIKE '%.0'
+Q     -> 4 rows: [18, 214007926] [22, -1220458030] [28, -1220458030] [33, 0]
+truth -> 4 rows: [18, 214007926] [22, -1830687045] [28, -1830687045] [33, 0]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, SUM(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE CAST(t0.c0 AS TEXT) LIKE '%.0';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE CAST(t0.c0 AS TEXT) LIKE '%.0';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE CAST(t0.c0 AS TEXT) LIKE '%.0';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +1300s
+window: SUM(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)
+filter: typeof(t0.c0) = 'integer'
+Q     -> 5 rows: [19, -610229015] [24, -1860132847] [37, -978880582] [40, -1449748187] [42, -489440291]
+truth -> 5 rows: [19, -1830687045] [24, -1860132847] [37, -978880582] [40, -1449748187] [42, -489440291]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, SUM(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c0) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE typeof(t0.c0) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c0) = 'integer';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +1400s
+window: ROW_NUMBER() OVER (PARTITION BY t1.c2 ORDER BY t1.c1, t1.rowid)
+filter: CAST(t1.c2 AS TEXT) LIKE '%.0'
+Q     -> 1 rows: [9, 1]
+truth -> 1 rows: [9, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t1.rowid AS wk0, ROW_NUMBER() OVER (PARTITION BY t1.c2 ORDER BY t1.c1, t1.rowid) AS w FROM t1 WHERE ((((x'')>>(t1.c1))) NOT NULL);
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, ROW_NUMBER() OVER (PARTITION BY t1.c2 ORDER BY t1.c1, t1.rowid) AS w FROM t1 WHERE ((((x'')>>(t1.c1))) NOT NULL)) AS t1 WHERE CAST(t1.c2 AS TEXT) LIKE '%.0';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t1 ON t1.rowid IS wfence.wk0 WHERE CAST(t1.c2 AS TEXT) LIKE '%.0';
+WITH t1 AS MATERIALIZED (SELECT t1.rowid AS wk0, t1.*, ROW_NUMBER() OVER (PARTITION BY t1.c2 ORDER BY t1.c1, t1.rowid) AS w FROM t1 WHERE ((((x'')>>(t1.c1))) NOT NULL)) SELECT t1.wk0, t1.w FROM t1 WHERE CAST(t1.c2 AS TEXT) LIKE '%.0';
+DROP TABLE IF EXISTS wfence;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, ROW_NUMBER() OVER (PARTITION BY t1.c2 ORDER BY t1.c1, t1.rowid) AS w FROM t1 WHERE ((((x'')>>(t1.c1))) NOT NULL)) AS t1 WHERE CAST(t1.c2 AS TEXT) LIKE '%.0';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +1400s
+window: COUNT(*) OVER (PARTITION BY t1.c2)
+filter: quote(t1.c2) = quote(CAST(t1.c2 AS INTEGER))
+Q     -> 4 rows: [1, 2] [2, 1] [4, 2] [8, 1]
+truth -> 4 rows: [1, 2] [2, 2] [4, 2] [8, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t1.rowid AS wk0, COUNT(*) OVER (PARTITION BY t1.c2) AS w FROM t1 WHERE 1=1;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(*) OVER (PARTITION BY t1.c2) AS w FROM t1 WHERE 1=1) AS t1 WHERE quote(t1.c2) = quote(CAST(t1.c2 AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t1 ON t1.rowid IS wfence.wk0 WHERE quote(t1.c2) = quote(CAST(t1.c2 AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(*) OVER (PARTITION BY t1.c2) AS w FROM t1 WHERE 1=1) AS t1 WHERE quote(t1.c2) = quote(CAST(t1.c2 AS INTEGER));
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +1425s
+window: COUNT(*) OVER (PARTITION BY t1.c0)
+filter: (typeof(t1.c0) = 'real') AND {W} IS NOT NULL
+Q     -> 9 rows: [3, 1] [7, 1] [8, 2] [9, 1] [22, 1] [24, 1] [27, 2] [30, 1] [31, 1]
+truth -> 9 rows: [3, 1] [7, 2] [8, 2] [9, 1] [22, 1] [24, 1] [27, 2] [30, 1] [31, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t1.rowid AS wk0, COUNT(*) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE -728550025;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(*) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE -728550025) AS t1 WHERE (typeof(t1.c0) = 'real') AND t1.w IS NOT NULL;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t1 ON t1.rowid IS wfence.wk0 WHERE (typeof(t1.c0) = 'real') AND wfence.w IS NOT NULL;
+DROP TABLE IF EXISTS wfence;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(*) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE -728550025) AS t1 WHERE (typeof(t1.c0) = 'real') AND t1.w IS NOT NULL;
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +1425s
+window: COUNT(*) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC)
+filter: CAST(t1.c0 AS TEXT) LIKE '%.0'
+Q     -> 1 rows: [7, 1]
+truth -> 1 rows: [7, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t1.rowid AS wk0, COUNT(*) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC) AS w FROM t1 WHERE ((((t1.c0)OR(((t1.c0) BETWEEN (t1.c0) AND (t1.c0)))))AND(CAST(t1.c0 AS REAL)));
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(*) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC) AS w FROM t1 WHERE ((((t1.c0)OR(((t1.c0) BETWEEN (t1.c0) AND (t1.c0)))))AND(CAST(t1.c0 AS REAL)))) AS t1 WHERE CAST(t1.c0 AS TEXT) LIKE '%.0';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t1 ON t1.rowid IS wfence.wk0 WHERE CAST(t1.c0 AS TEXT) LIKE '%.0';
+WITH t1 AS MATERIALIZED (SELECT t1.rowid AS wk0, t1.*, COUNT(*) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC) AS w FROM t1 WHERE ((((t1.c0)OR(((t1.c0) BETWEEN (t1.c0) AND (t1.c0)))))AND(CAST(t1.c0 AS REAL)))) SELECT t1.wk0, t1.w FROM t1 WHERE CAST(t1.c0 AS TEXT) LIKE '%.0';
+DROP TABLE IF EXISTS wfence;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(*) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC) AS w FROM t1 WHERE ((((t1.c0)OR(((t1.c0) BETWEEN (t1.c0) AND (t1.c0)))))AND(CAST(t1.c0 AS REAL)))) AS t1 WHERE CAST(t1.c0 AS TEXT) LIKE '%.0';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +1425s
+window: COUNT(t1.c0) OVER (PARTITION BY t1.c0)
+filter: typeof(t1.c0) = 'integer'
+Q     -> 4 rows: [4, 1] [10, 1] [23, 1] [32, 1]
+truth -> 4 rows: [4, 2] [10, 1] [23, 1] [32, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t1.rowid AS wk0, COUNT(t1.c0) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(t1.c0) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1) AS t1 WHERE typeof(t1.c0) = 'integer';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t1 ON t1.rowid IS wfence.wk0 WHERE typeof(t1.c0) = 'integer';
+DROP TABLE IF EXISTS wfence;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(t1.c0) OVER (PARTITION BY t1.c0) AS w FROM t1 WHERE 1=1) AS t1 WHERE typeof(t1.c0) = 'integer';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +1443s
+window: COUNT(t0.c1) OVER (PARTITION BY t0.c0)
+filter: typeof(t0.c0) = 'real'
+Q     -> 13 rows: [1, 11] [2, 11] [3, 11] [4, 11] [5, 11] [6, 11] [7, 11] [8, 11] [9, 11] [10, 11] [11, 11] [15, 1] ...
+truth -> 13 rows: [1, 11] [2, 11] [3, 11] [4, 11] [5, 11] [6, 11] [7, 11] [8, 11] [9, 11] [10, 11] [11, 11] [15, 1] ...
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(t0.c1) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE (NOT ((t0.c0 IN ())));
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c1) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE (NOT ((t0.c0 IN ())))) AS t0 WHERE typeof(t0.c0) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE typeof(t0.c0) = 'real';
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c1) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE (NOT ((t0.c0 IN ())))) SELECT t0.wk0, t0.w FROM t0 WHERE typeof(t0.c0) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c1) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE (NOT ((t0.c0 IN ())))) AS t0 WHERE typeof(t0.c0) = 'real';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +1726s
+window: COUNT(t0.c0) OVER (PARTITION BY t0.c0)
+filter: quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER))
+Q     -> 7 rows: [1, 6] [2, 6] [3, 6] [4, 6] [5, 6] [6, 6] [7, 0]
+truth -> 7 rows: [1, 7] [2, 7] [3, 7] [4, 7] [5, 7] [6, 7] [7, 0]
+same rows, 6 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +1876s
+window: COUNT(t0.c0) OVER (PARTITION BY t0.c1)
+filter: quote(t0.c1) = quote(CAST(t0.c1 AS INTEGER))
+Q     -> 23 rows: [2, 20] [3, 20] [4, 1] [5, 20] [6, 20] [7, 20] [14, 20] [15, 20] [18, 20] [19, 1] [20, 20] [22, 20] ...
+truth -> 23 rows: [2, 20] [3, 20] [4, 2] [5, 20] [6, 20] [7, 20] [14, 20] [15, 20] [18, 20] [19, 1] [20, 20] [22, 20] ...
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(t0.c0) OVER (PARTITION BY t0.c1) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c1) AS w FROM t0 WHERE 1=1) AS t0 WHERE quote(t0.c1) = quote(CAST(t0.c1 AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE quote(t0.c1) = quote(CAST(t0.c1 AS INTEGER));
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c1) AS w FROM t0 WHERE 1=1) SELECT t0.wk0, t0.w FROM t0 WHERE quote(t0.c1) = quote(CAST(t0.c1 AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c1) AS w FROM t0 WHERE 1=1) AS t0 WHERE quote(t0.c1) = quote(CAST(t0.c1 AS INTEGER));
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +2213s
+window: COUNT(*) OVER (PARTITION BY t0.c0)
+filter: quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER))
+Q     -> 3 rows: [3, 2] [10, 2] [19, 1]
+truth -> 3 rows: [3, 2] [10, 2] [19, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE CAST((t0.c0 IN (t0.c0)) AS REAL);
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE CAST((t0.c0 IN (t0.c0)) AS REAL)) AS t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE CAST((t0.c0 IN (t0.c0)) AS REAL)) SELECT t0.wk0, t0.w FROM t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE CAST((t0.c0 IN (t0.c0)) AS REAL)) AS t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +2241s
+window: NTILE(3) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.c0 DESC, t0.rowid)
+filter: CAST(t0.c0 AS TEXT) LIKE '%.0'
+Q     -> 2 rows: [5, 1] [13, 1]
+truth -> 2 rows: [5, 1] [13, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, NTILE(3) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.c0 DESC, t0.rowid) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, NTILE(3) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.c0 DESC, t0.rowid) AS w FROM t0 WHERE 1=1) AS t0 WHERE CAST(t0.c0 AS TEXT) LIKE '%.0';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE CAST(t0.c0 AS TEXT) LIKE '%.0';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, NTILE(3) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.c0 DESC, t0.rowid) AS w FROM t0 WHERE 1=1) AS t0 WHERE CAST(t0.c0 AS TEXT) LIKE '%.0';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +2241s
+window: COUNT(t0.c0) OVER (PARTITION BY t0.c0)
+filter: typeof(t0.c0) = 'real'
+Q     -> 8 rows: [5, 1] [9, 1] [13, 1] [17, 3] [21, 3] [23, 3] [26, 1] [34, 1]
+truth -> 8 rows: [5, 1] [9, 1] [13, 2] [17, 3] [21, 3] [23, 3] [26, 1] [34, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c0) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE typeof(t0.c0) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c0) = 'real';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +2337s
+window: COUNT(t0.c0) OVER (PARTITION BY t0.c0)
+filter: (typeof(t0.c0) = 'real') AND {W} IS NOT NULL
+Q     -> 8 rows: [20, 1] [22, 1] [23, 2] [27, 1] [30, 1] [36, 1] [37, 2] [41, 1]
+truth -> 8 rows: [20, 1] [22, 1] [23, 5] [27, 1] [30, 1] [36, 1] [37, 5] [41, 1]
+same rows, 2 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE CASE WHEN x'' THEN t0.c0 COLLATE BINARY WHEN ((t0.c0)>>(t0.c0)) THEN 0.4470384642307542 WHEN t0.c0 THEN t0.c0 WHEN (((t0.c0))<((t0.c0))) THEN ((t0.c0)>=(t0.c0)) WHEN t0.c0 THEN json_array_length(t0.c0) END;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE CASE WHEN x'' THEN t0.c0 COLLATE BINARY WHEN ((t0.c0)>>(t0.c0)) THEN 0.4470384642307542 WHEN t0.c0 THEN t0.c0 WHEN (((t0.c0))<((t0.c0))) THEN ((t0.c0)>=(t0.c0)) WHEN t0.c0 THEN json_array_length(t0.c0) END) AS t0 WHERE (typeof(t0.c0) = 'real') AND t0.w IS NOT NULL;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE (typeof(t0.c0) = 'real') AND wfence.w IS NOT NULL;
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE CASE WHEN x'' THEN t0.c0 COLLATE BINARY WHEN ((t0.c0)>>(t0.c0)) THEN 0.4470384642307542 WHEN t0.c0 THEN t0.c0 WHEN (((t0.c0))<((t0.c0))) THEN ((t0.c0)>=(t0.c0)) WHEN t0.c0 THEN json_array_length(t0.c0) END) SELECT t0.wk0, t0.w FROM t0 WHERE (typeof(t0.c0) = 'real') AND t0.w IS NOT NULL;
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE CASE WHEN x'' THEN t0.c0 COLLATE BINARY WHEN ((t0.c0)>>(t0.c0)) THEN 0.4470384642307542 WHEN t0.c0 THEN t0.c0 WHEN (((t0.c0))<((t0.c0))) THEN ((t0.c0)>=(t0.c0)) WHEN t0.c0 THEN json_array_length(t0.c0) END) AS t0 WHERE (typeof(t0.c0) = 'real') AND t0.w IS NOT NULL;
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +2337s
+window: LAG(t0.c0, 3) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid)
+filter: quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER))
+Q     -> 12 rows: [7, NULL] [14, NULL] [18, NULL] [24, NULL] [25, NULL] [28, NULL] [31, NULL] [33, NULL] [40, NULL] [42, NULL] [45, NULL] [47, NULL]
+truth -> 12 rows: [7, NULL] [14, NULL] [18, NULL] [24, NULL] [25, NULL] [28, NULL] [31, NULL] [33, 511269465] [40, NULL] [42, NULL] [45, NULL] [47, NULL]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, LAG(t0.c0, 3) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, LAG(t0.c0, 3) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid) AS w FROM t0 WHERE 1=1) AS t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, LAG(t0.c0, 3) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid) AS w FROM t0 WHERE 1=1) AS t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +2337s
+window: COUNT(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC)
+filter: quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER))
+Q     -> 12 rows: [7, 0] [14, 0] [18, 0] [24, 3] [25, 3] [28, 0] [31, 1] [33, 3] [40, 0] [42, 1] [45, 1] [47, 0]
+truth -> 12 rows: [7, 0] [14, 0] [18, 0] [24, 5] [25, 5] [28, 0] [31, 1] [33, 5] [40, 0] [42, 1] [45, 1] [47, 0]
+same rows, 3 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) AS w FROM t0 WHERE 1=1) AS t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC) AS w FROM t0 WHERE 1=1) AS t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +2340s
+window: LAG(t0.c1, 1) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.c2 DESC, t0.rowid)
+filter: typeof(t0.c0) = 'real'
+Q     -> 2 rows: [9, NULL] [10, NULL]
+truth -> 2 rows: [9, NULL] [10, T:]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, LAG(t0.c1, 1) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.c2 DESC, t0.rowid) AS w FROM t0 WHERE (((t0.c1)) BETWEEN ((t0.c0 COLLATE NOCASE)) AND ((HEX(DISTINCT t0.c1))));
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, LAG(t0.c1, 1) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.c2 DESC, t0.rowid) AS w FROM t0 WHERE (((t0.c1)) BETWEEN ((t0.c0 COLLATE NOCASE)) AND ((HEX(DISTINCT t0.c1))))) AS t0 WHERE typeof(t0.c0) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE typeof(t0.c0) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, LAG(t0.c1, 1) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.c2 DESC, t0.rowid) AS w FROM t0 WHERE (((t0.c1)) BETWEEN ((t0.c0 COLLATE NOCASE)) AND ((HEX(DISTINCT t0.c1))))) AS t0 WHERE typeof(t0.c0) = 'real';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +2340s
+window: COUNT(t0.c1) OVER (PARTITION BY t0.c0 ORDER BY t0.c1)
+filter: quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER))
+Q     -> 19 rows: [4, 1] [5, 12] [7, 12] [8, 12] [11, 12] [12, 12] [13, 12] [14, 12] [15, 12] [16, 12] [19, 12] [21, 1] ...
+truth -> 19 rows: [4, 2] [5, 12] [7, 12] [8, 12] [11, 12] [12, 12] [13, 12] [14, 12] [15, 12] [16, 12] [19, 12] [21, 1] ...
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(t0.c1) OVER (PARTITION BY t0.c0 ORDER BY t0.c1) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c1) OVER (PARTITION BY t0.c0 ORDER BY t0.c1) AS w FROM t0 WHERE 1=1) AS t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(t0.c1) OVER (PARTITION BY t0.c0 ORDER BY t0.c1) AS w FROM t0 WHERE 1=1) AS t0 WHERE quote(t0.c0) = quote(CAST(t0.c0 AS INTEGER));
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +2823s
+window: COUNT(*) OVER (PARTITION BY t0.c0)
+filter: typeof(t0.c0) = 'real'
+Q     -> 4 rows: [1, 3] [2, 3] [8, 1] [16, 3]
+truth -> 4 rows: [1, 3] [2, 3] [8, 2] [16, 3]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c0) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE typeof(t0.c0) = 'real';
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) SELECT t0.wk0, t0.w FROM t0 WHERE typeof(t0.c0) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE typeof(t0.c0) = 'real';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +2823s
+window: NTILE(2) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid)
+filter: (typeof(t0.c0) = 'real') AND {W} IS NOT NULL
+Q     -> 4 rows: [1, 1] [2, 1] [8, 1] [16, 2]
+truth -> 4 rows: [1, 1] [2, 1] [8, 2] [16, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, NTILE(2) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, NTILE(2) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) AS w FROM t0 WHERE 1=1) AS t0 WHERE (typeof(t0.c0) = 'real') AND t0.w IS NOT NULL;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE (typeof(t0.c0) = 'real') AND wfence.w IS NOT NULL;
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, NTILE(2) OVER (PARTITION BY t0.c0 ORDER BY t0.c0 DESC, t0.rowid) AS w FROM t0 WHERE 1=1) AS t0 WHERE (typeof(t0.c0) = 'real') AND t0.w IS NOT NULL;
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +2823s
+window: SUM(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 2 PRECEDING AND UNBOUNDED FOLLOWING EXCLUDE CURRENT ROW)
+filter: typeof(t0.c0) = 'real'
+Q     -> 4 rows: [1, 0.8753369717430513] [2, 0.8753369717430513] [8, NULL] [16, 0.8753369717430513]
+truth -> 4 rows: [1, 0.8753369717430513] [2, 0.8753369717430513] [8, 1746704431] [16, 0.8753369717430513]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, SUM(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 2 PRECEDING AND UNBOUNDED FOLLOWING EXCLUDE CURRENT ROW) AS w FROM t0 WHERE HEX(t0.c0) COLLATE BINARY;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 2 PRECEDING AND UNBOUNDED FOLLOWING EXCLUDE CURRENT ROW) AS w FROM t0 WHERE HEX(t0.c0) COLLATE BINARY) AS t0 WHERE typeof(t0.c0) = 'real';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE typeof(t0.c0) = 'real';
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c0) OVER (PARTITION BY t0.c0 ORDER BY t0.c0, t0.rowid ROWS BETWEEN 2 PRECEDING AND UNBOUNDED FOLLOWING EXCLUDE CURRENT ROW) AS w FROM t0 WHERE HEX(t0.c0) COLLATE BINARY) AS t0 WHERE typeof(t0.c0) = 'real';
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +2970s
+window: SUM(t0.c1) OVER (PARTITION BY t0.c1)
+filter: (typeof(t0.c1) = 'integer') AND {W} IS NOT NULL
+Q     -> 2 rows: [13, -259055050] [27, 398327897]
+truth -> 2 rows: [13, -518110100] [27, 398327897]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, SUM(t0.c1) OVER (PARTITION BY t0.c1) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c1) OVER (PARTITION BY t0.c1) AS w FROM t0 WHERE 1=1) AS t0 WHERE (typeof(t0.c1) = 'integer') AND t0.w IS NOT NULL;
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE (typeof(t0.c1) = 'integer') AND wfence.w IS NOT NULL;
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, SUM(t0.c1) OVER (PARTITION BY t0.c1) AS w FROM t0 WHERE 1=1) AS t0 WHERE (typeof(t0.c1) = 'integer') AND t0.w IS NOT NULL;
+
+==== sqlite3 FENCE | SQLancer table / value-distinguishing filter on the partition column | +3008s
+window: COUNT(*) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid ROWS BETWEEN 3 PRECEDING AND CURRENT ROW EXCLUDE CURRENT ROW)
+filter: CAST(t1.c0 AS TEXT) LIKE '%.0'
+Q     -> 1 rows: [6, 0]
+truth -> 1 rows: [6, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t1.rowid AS wk0, COUNT(*) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid ROWS BETWEEN 3 PRECEDING AND CURRENT ROW EXCLUDE CURRENT ROW) AS w FROM t1 WHERE ((0.823255257523573)||(((t1.c0) NOTNULL)));
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(*) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid ROWS BETWEEN 3 PRECEDING AND CURRENT ROW EXCLUDE CURRENT ROW) AS w FROM t1 WHERE ((0.823255257523573)||(((t1.c0) NOTNULL)))) AS t1 WHERE CAST(t1.c0 AS TEXT) LIKE '%.0';
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t1 ON t1.rowid IS wfence.wk0 WHERE CAST(t1.c0 AS TEXT) LIKE '%.0';
+DROP TABLE IF EXISTS wfence;
+SELECT t1.wk0, t1.w FROM (SELECT t1.rowid AS wk0, t1.*, COUNT(*) OVER (PARTITION BY t1.c0 ORDER BY t1.c0 DESC, t1.rowid ROWS BETWEEN 3 PRECEDING AND CURRENT ROW EXCLUDE CURRENT ROW) AS w FROM t1 WHERE ((0.823255257523573)||(((t1.c0) NOTNULL)))) AS t1 WHERE CAST(t1.c0 AS TEXT) LIKE '%.0';
+
+==== sqlite3 FENCE | SQLancer table / random predicate on the table's columns | +7496s
+window: COUNT(*) OVER (PARTITION BY t0.c0)
+filter: ((t0.c0)GLOB(CAST(t0.c0 AS REAL)))
+Q     -> 9 rows: [1, 1] [5, 1] [7, 2] [10, 2] [14, 1] [21, 1] [27, 1] [29, 1] [30, 1]
+truth -> 9 rows: [1, 1] [5, 1] [7, 2] [10, 2] [14, 1] [21, 1] [27, 1] [29, 1] [30, 2]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE (('' COLLATE NOCASE) NOT BETWEEN (((t0.c0)IS NOT(t0.c0))) AND (t0.c0));
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE (('' COLLATE NOCASE) NOT BETWEEN (((t0.c0)IS NOT(t0.c0))) AND (t0.c0))) AS t0 WHERE ((t0.c0)GLOB(CAST(t0.c0 AS REAL)));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE ((t0.c0)GLOB(CAST(t0.c0 AS REAL)));
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE (('' COLLATE NOCASE) NOT BETWEEN (((t0.c0)IS NOT(t0.c0))) AND (t0.c0))) AS t0 WHERE ((t0.c0)GLOB(CAST(t0.c0 AS REAL)));
+
+==== sqlite3 FENCE | SQLancer table / random predicate on the table's columns | +40974s
+window: COUNT(*) OVER (PARTITION BY t0.c0)
+filter: ((((((t0.c0)AND(t0.c0)))OR(t0.c0)))GLOB(((t0.c0)/(t0.c0))))
+Q     -> 11 rows: [14, 1] [18, 1] [21, 2] [23, 3] [25, 2] [27, 1] [29, 1] [30, 3] [31, 1] [32, 3] [37, 1]
+truth -> 11 rows: [14, 1] [18, 2] [21, 2] [23, 3] [25, 2] [27, 1] [29, 1] [30, 3] [31, 1] [32, 3] [37, 1]
+same rows, 1 wrong window value(s)
+DROP TABLE IF EXISTS wfence;
+CREATE TEMP TABLE wfence AS SELECT t0.rowid AS wk0, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE ((((((t0.c0)AND(t0.c0)))OR(t0.c0)))GLOB(((t0.c0)/(t0.c0))));
+SELECT wfence.wk0, wfence.w FROM wfence JOIN t0 ON t0.rowid IS wfence.wk0 WHERE ((((((t0.c0)AND(t0.c0)))OR(t0.c0)))GLOB(((t0.c0)/(t0.c0))));
+WITH t0 AS MATERIALIZED (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) SELECT t0.wk0, t0.w FROM t0 WHERE ((((((t0.c0)AND(t0.c0)))OR(t0.c0)))GLOB(((t0.c0)/(t0.c0))));
+DROP TABLE IF EXISTS wfence;
+SELECT t0.wk0, t0.w FROM (SELECT t0.rowid AS wk0, t0.*, COUNT(*) OVER (PARTITION BY t0.c0) AS w FROM t0 WHERE 1=1) AS t0 WHERE ((((((t0.c0)AND(t0.c0)))OR(t0.c0)))GLOB(((t0.c0)/(t0.c0))));
+

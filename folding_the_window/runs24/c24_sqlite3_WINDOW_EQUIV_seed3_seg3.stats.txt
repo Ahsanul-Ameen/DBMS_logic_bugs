@@ -1,0 +1,33 @@
+
+==== window oracle summary (13288 s) ====
+19624800  sqlite3 EQUIV | attempted
+  316145  sqlite3 EQUIV | checked: 3-row SUM = 2 preceding rows + current row
+  317418  sqlite3 EQUIV | checked: AVG = SUM / COUNT
+  316556  sqlite3 EQUIV | checked: COUNT(*) = SUM(1)
+  316021  sqlite3 EQUIV | checked: CUME_DIST = running COUNT / n
+  316726  sqlite3 EQUIV | checked: FILTER = CASE inside the aggregate
+  317582  sqlite3 EQUIV | checked: FIRST_VALUE = LAST_VALUE in reverse order
+  315520  sqlite3 EQUIV | checked: LAG = MAX over the previous row
+  316790  sqlite3 EQUIV | checked: LEAD(v, 2) = MIN over the row 2 ahead
+  317299  sqlite3 EQUIV | checked: MAX = -MIN(-v)
+  316968  sqlite3 EQUIV | checked: NTH_VALUE(v, 1) = FIRST_VALUE
+  316770  sqlite3 EQUIV | checked: PARTITION BY a = PARTITION BY a, a
+  316277  sqlite3 EQUIV | checked: PARTITION BY a = PARTITION BY a, a beside PARTITION BY a, b
+  316808  sqlite3 EQUIV | checked: PERCENT_RANK = (RANK - 1) / (n - 1)
+  316991  sqlite3 EQUIV | checked: RANK = running COUNT - peers + 1
+  316594  sqlite3 EQUIV | checked: ROW_NUMBER = running COUNT
+  316797  sqlite3 EQUIV | checked: ROW_NUMBER forward + backward = n + 1
+  318303  sqlite3 EQUIV | checked: default frame = GROUPS up to the current group
+  316564  sqlite3 EQUIV | checked: empty frame: COUNT = 0
+  316277  sqlite3 EQUIV | checked: inline window = named window
+  318359  sqlite3 EQUIV | checked: partition SUM = SUM over the full ROWS frame
+  317213  sqlite3 EQUIV | checked: partition SUM = running SUM + SUM of the following rows
+  316981  sqlite3 EQUIV | checked: running SUM: RANGE = ROWS when the order is unique
+  317718  sqlite3 EQUIV | checked: single-row frame = the row's own value
+ 7288677  sqlite3 EQUIV | compared
+   30924  sqlite3 EQUIV | ignored (both sides fail)
+   28199  sqlite3 EQUIV | ignored (query error)
+ 1829009  sqlite3 EQUIV | rows 0
+  657600  sqlite3 EQUIV | rows 1
+ 2759034  sqlite3 EQUIV | rows 10+
+ 2043034  sqlite3 EQUIV | rows 2-9

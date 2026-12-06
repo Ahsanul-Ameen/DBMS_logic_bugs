@@ -1,0 +1,5 @@
+
+==== window oracle summary (305 s) ====
+    2100  postgres PEER | attempted
+    2000  postgres PEER | compared
+exit code 0, 340 s

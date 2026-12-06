@@ -1,0 +1,6 @@
+
+==== window oracle summary (272 s) ====
+    2200  postgres EQUIV | attempted
+    2000  postgres EQUIV | compared
+     377  postgres EQUIV | side query failed
+exit code 0, 306 s
