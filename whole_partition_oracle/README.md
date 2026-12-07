@@ -27,7 +27,8 @@ Q = `SELECT k, <expr with window W> FROM t [WHERE phi]`; H evaluates W with the 
 * **Rule 1:** helper keeps Q's WHERE. **Rule 2:** `IS`, not `=`, so NULL partitions match. **Rule 4:** floats folded with `repr()` (exact round trip; 0 mismatches on 200,000 random doubles). Floats compared with tolerance `1e-12 * (1 + sum|numeric values|)`; the bound is justified in `oracle.py`.
 * **Rule 5 (collation):** in SQLite a window `MIN/MAX` result has no collation, so the folded text literal must *not* get `COLLATE`. Adding it is a false alarm. This is SQLite-specific; PostgreSQL derives collation through aggregates, so a port has to re-check it.
 * **Rule 5b (safety condition):** `MIN/MAX` over a non-BINARY text column returns *some* value among those equal under the collation, so the query is dropped if the extreme value has byte-different ties.
-* Out of scope (as in Phase 2): joins, grouping, DISTINCT, LIMIT, subqueries, offset RANGE, GROUPS, NTILE. Row-dependent and tie-sensitive classes belong to Dung.
+* Out of scope: joins, grouping, DISTINCT, LIMIT and subqueries. Offset `RANGE`, `GROUPS` and `NTILE` were out of scope in Phase 2; they are now covered by the row-dependent and tie-sensitive classes (below).
+* **Rule numbers in the paper.** The paper numbers the rules R1–R12. This prototype's rules map to them as follows: rule 1 = R1, rule 2 = R2, rule 4 (exact floats) = R3, tiebreaker = R4, rule 5b (text tie check) = R6, rule 5 (collation) = R7. Rows are matched on the key `k`, so there is no R5; R8–R12 belong to the SQLancer oracles.
 
 ## Results (SQLite 3.45.3 via Python 3.12; E2 seeds 1-5, ablation seeds 1-10)
 **E1 validation:** whole table 15/15, partition 15/15, collation case 1/1, safety case 1/1. The DBMS answer equals the hand answer in all 32 cases and Q' = Q. Cases that fail when a rule is switched off: rule 1 -> WT06, WT12, PT07; rule 2 -> 14 of 15 partition cases; rule 4 -> WT04; rule 5 -> CL01; rule 5b -> SC01.

@@ -29,11 +29,16 @@ follows the goals of the proposal (G1–G6) and answers its research questions (
 - **One PostgreSQL regression found independently:** `to_char(1, '9.')` returns text with a zero byte on
   master. Folding found it on 9–12 October; it was reported by someone else on 18 October (bug #19771) and
   fixed on 20 October.
+- **One SQLite bug not reported before, found by the Python prototype** (`../whole_partition_oracle/`, not
+  by the SQLancer oracles): with two differently defined windows, a window result compared with a text column
+  is compared with `BINARY` instead of the column's collation (3.43.2, 3.45.3, 3.53.3 and trunk 3.55.0). Not
+  posted yet.
 - **Known behaviours found again:** DuckDB's −0.0 sign loss (#25417) and filter push-down below a window in
   all three engines. On old DuckDB releases the oracles re-found three known window bugs, each within 9
   seconds in at least two of three seeds.
-- **Limits:** one new bug, against 45 for CODDTest and 66 for EET in their papers; two DuckDB findings could
-  not be reproduced; none of the baselines' 9 reports is a confirmed bug (`results/baseline_classification.md`).
+- **Limits:** two bugs not reported before (DuckDB here, SQLite in the prototype), against 45 for CODDTest and
+  66 for EET in their papers; two DuckDB findings could not be reproduced; none of the baselines' 9 reports is a
+  confirmed bug (`results/baseline_classification.md`).
 
 ## G1 Setup, soundness rules, replay corpus
 
@@ -220,7 +225,8 @@ PostgreSQL 16.15, DuckDB 1.5.6): 228,169 comparisons, 0 false alarms, and six kn
   because the current release and main no longer show it), one
   regression a week before its public report (PostgreSQL `to_char`), and known behaviours in all three
   engines, in code that NoREC, TLP and PQS do not check. Folding found both of the bugs; the window-changing
-  oracles found most known behaviours and re-found the replayed bugs within seconds. The number of new bugs is
+  oracles found most known behaviours and re-found the replayed bugs within seconds. The Python prototype
+  (`../whole_partition_oracle/`) found a SQLite collation bug not reported before. The number of new bugs is
   small compared with CODDTest and EET.
 
 ## Deviations from the proposal, and what is not done

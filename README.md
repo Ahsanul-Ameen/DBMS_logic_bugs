@@ -18,11 +18,15 @@ engines, October 2026; 1,910 run-hours with the control and baselines):
   longer show it, so it was not filed.
 - **One PostgreSQL regression, found independently:** `to_char(1, '9.')` returned a zero byte on master
   (#19771; reported by someone else on 18 October, fixed on 20 October).
+- **One SQLite bug not reported before, found by the Python prototype** (`whole_partition_oracle/`): in a
+  query with two differently defined windows, a window result compared with a text column is compared with
+  `BINARY` instead of the column's collation. Reproduces on 3.43.2, 3.45.3, 3.53.3 and trunk 3.55.0; not posted
+  yet (draft in `whole_partition_oracle/results/sqlite_bug_report_draft.md`).
 - **Known behaviours found again:** DuckDB's −0.0 sign loss (#25417), filters pushed below a window in all three
   engines, and three old DuckDB window bugs, each re-found within 9 seconds in at least two of three seeds.
-- **Limits:** one new bug, against 45 for CODDTest and 66 for EET in their papers; two DuckDB findings could not
-  be reproduced; none of the baselines' 9 reports is a confirmed bug (6 false alarms, 1 internal error, 2 not
-  classifiable; `folding_the_window/results/baseline_classification.md`).
+- **Limits:** two bugs not reported before (DuckDB and SQLite), against 45 for CODDTest and 66 for EET in their
+  papers; two DuckDB findings could not be reproduced; none of the baselines' 9 reports is a confirmed bug
+  (6 false alarms, 1 internal error, 2 not classifiable; `folding_the_window/results/baseline_classification.md`).
 
 Full results and the answers to the research questions: [`folding_the_window/REPORT.md`](folding_the_window/REPORT.md).
 
@@ -54,6 +58,9 @@ folding_the_window/
   investigations/             the findings and their reproducers
   replay/                     the known-bug corpus
   runs/, runs24/              raw counters (*.stats.txt) and logged mismatches (*.findings.log)
+whole_partition_oracle/       the Python prototype of folding for the four window classes on SQLite
+evaluation_extra/             comparison overhead (throughput) and the baseline report classification
+reports/                      the Phase 1-4 course reports
 ```
 
 Both platforms write their runs to the same `runs/` and `runs24/` and their tables to the same `results/`.
@@ -204,6 +211,7 @@ have not been run since.
 | DuckDB: `RANGE ... 0 PRECEDING` splits peers intermittently (not filed; not seen in 2.0.0 or main of 30 October) | `investigations/duckdb_range0_report.md` (a shell loop with the DuckDB CLI); fails on 1.5.5 on Windows with `EXCLUDE TIES` |
 | PostgreSQL master: `to_char(1, '9.')` returns a zero byte (bug #19771, fixed 2026-10-20) | `investigations/postgres_to_char_zero_byte.sql` (psql) |
 | DuckDB `EXCLUDE TIES` variant of the first | `investigations/duckdb_exclude_ties_minimal.sql` |
+| SQLite: with two differently defined windows, a window result is compared with a text column under `BINARY` instead of the column's collation (not posted yet) | `whole_partition_oracle/results/repro_two_windows_collation.sql` (sqlite3 shell) |
 
 ## Licence
 
