@@ -6,10 +6,12 @@ Raya Jahan's runs (PR #9). Coverage of the main window operator of PostgreSQL 18
 
 | Engine | Five window oracles (3,000 comparisons) | TLP | NoREC |
 |---|---|---|---|
-| PostgreSQL 18.0, `nodeWindowAgg.c` | 481 / 1,257 lines (38.3%), 17 / 31 functions | 0 (1 h, 60,294 queries) | 0 (1 h, 49,030 queries) |
+| PostgreSQL 18.0, `nodeWindowAgg.c` | 1,060 / 1,257 lines (84.3%), rerun in `../pg_five_oracles/` | 0 (1 h, 60,294 queries) | 0 (1 h, 49,030 queries) |
 | DuckDB v2.1.0-alpha, `physical_window.cpp` | 570 / 695 lines (82.0%), 58 / 67 functions | 0 (10 min) | 0 (10 min) |
 
-The DuckDB table per oracle is in `summary_duckdb_rq3.md`.
+The DuckDB table per oracle is in `summary_duckdb_rq3.md`. The PostgreSQL value of the five window oracles
+comes from the rerun in `../pg_five_oracles/`, whose trace is committed. The first run reported 481 / 1,257
+lines (38.3%) and 17 / 31 functions, but its trace was not saved, so that figure is not used.
 
 ## Files
 
@@ -24,12 +26,10 @@ The DuckDB table per oracle is in `summary_duckdb_rq3.md`.
 ## Checking the numbers
 
 The DuckDB numbers and the PostgreSQL baseline zeros follow from the committed traces
-(`lcov --list window_<name>.info --ignore-errors inconsistent,corrupt`). Not in this directory:
-
-* the PostgreSQL trace of the five window oracles (481 / 1,257 lines),
-* the unfiltered traces (`full_*.info`), from which the overall engine percentages come.
-
-These numbers are as reported by the runs and cannot be recomputed from the repository.
+(`lcov --list window_<name>.info --ignore-errors inconsistent,corrupt`). The PostgreSQL value of the five
+window oracles follows from `../pg_five_oracles/nodeWindowAgg.c.gcov`. Not in this repository: the unfiltered
+traces (`full_*.info`), from which the overall engine percentages come. These are as reported by the runs and
+cannot be recomputed from the repository.
 
 `validate_pg_findings.py` compares the text that psql prints for the two queries, so a case also
 counts as reproduced when only the printed form of a value differs. The 300 reproduced cases were
